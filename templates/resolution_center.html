@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+{% block title %}Resolution Center — SupportNova{% endblock %}
+
+{% block content %}
+<div style="margin-bottom:16px;">
+  <h1 style="font-size:23px;font-weight:800;margin:0;">Resolution Center &amp; Knowledge Base</h1>
+  <p style="font-size:12.5px;color:var(--text-secondary);margin:3px 0 0;">Manual review queue, PDF/DOCX policy ingestion, version control, impact analysis &amp; {{ total_rules }} ground-truth rules.</p>
+</div>
+
+{% if msg %}<div class="sn-alert {% if 'Error' in msg %}error{% else %}success{% endif %}">{{ msg }}</div>{% endif %}
+
+<div style="display:grid;grid-template-columns:1.25fr 0.75fr;gap:16px;margin-bottom:16px;align-items:start;">
+  <!-- Manual Review Queue -->
+  <div class="sn-table-card">
+    <div class="sn-card-title" style="margin-bottom:10px;">Manual Review &amp; Escalation Queue ({{ queue|length }})</div>
+    <div class="sn-table-wrap">
+      <table class="sn-table" style="min-width:520px;">
+        <thead><tr><th>#</th><th>Issue</th><th>Priority</th><th>Dept</th><th>Score</th><th>Action</th></tr></thead>
+        <tbody>
+          {% for c in queue %}
+          <tr>
+            <td style="font-weight:700;white-space:nowrap;">{{ c.complaint_id }}</td>
+            <td class="sn-col-desc" title="{{ c.title }}">{{ c.title }}</td>
+            <td><span class="sn-prio"><span class="sn-prio-dot {{ c.priority|lower }}"></span>{{ c.priority }}</span></td>
+            <td>{{ c.department }}</td>
+            <td style="font-weight:700;">{{ c.verification_score }}%</td>
+            <td><a href="/complaints/{{ c.complaint_id }}" class="sn-view-btn">Review</a></td>
+          </tr>
+          {% else %}
+          <tr><td colspan="6" class="sn-empty">No cases awaiting manual review.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Upload PDF / DOCX Policy (triggers Impact Analyzer!) -->
+  <div class="sn-card" style="padding:18px;">
+    <div class="sn-card-title" style="margin-bottom:10px;">Upload Company Policy (PDF / DOCX)</div>
+    <form method="post" action="/api/policies/upload" enctype="multipart/form-data" style="display:flex;flex-direction:column;gap:9px;">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+      <input name="document_id" required placeholder="Document ID (e.g., POL-REF-02)" class="sn-filter-select" />
+      <input name="title" required placeholder="Policy Title" class="sn-filter-select" />
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <select name="category" class="sn-filter-select">
+          {% for cat in categories %}<option value="{{ cat }}">{{ cat }}</option>{% endfor %}
+        </select>
+        <input name="version" required value="2.0" placeholder="2.0" class="sn-filter-select" />
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <select name="doc_type" class="sn-filter-select">
+          <option>Active Policy</option><option>Compliance Guideline</option><option>Active SOP</option><option>Product Guideline</option><option>FAQ</option>
+        </select>
+        <select name="status" class="sn-filter-select">
+          <option>Active</option><option>Draft</option><option>Previous</option><option>Superseded</option>
+        </select>
+      </div>
+      <input name="effective_date" type="date" required value="2026-12-21" class="sn-filter-select" />
+      <input name="supersedes_document_id" placeholder="Supersedes Doc ID (optional, e.g. POL-REF-01)" class="sn-filter-select" />
+      <input name="file" type="file" accept=".pdf,.docx,.txt,.md,.csv" required class="sn-filter-select" />
+      <button type="submit" class="sn-btn-primary" style="justify-content:center;">Validate, Parse &amp; Run Impact Analysis</button>
+    </form>
+  </div>
+</div>
+
+<!-- Knowledge Base Registry -->
+<div class="sn-table-card" style="margin-bottom:16px;">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+    <div class="sn-card-title">Knowledge-Base Documents ({{ policies|length }})</div>
+    <form method="get" action="/resolution-center" style="display:flex;gap:6px;flex-wrap:wrap;">
+      <input name="kb_search" value="{{ kb_filters.search if kb_filters else '' }}" placeholder="Search ID, title, category..." class="sn-filter-select" style="font-size:11.5px;min-width:170px;" />
+      <select name="kb_status" class="sn-filter-select" style="font-size:11.5px;">
+        <option value="">All Status</option>
+        {% for st in ['Active', 'Previous', 'Superseded', 'Draft'] %}<option value="{{ st }}" {% if kb_filters and kb_filters.status == st %}selected{% endif %}>{{ st }}</option>{% endfor %}
+      </select>
+      <select name="kb_type" class="sn-filter-select" style="font-size:11.5px;">
+        <option value="">All Types</option>
+        {% for tp in ['Active Policy', 'Compliance Guideline', 'Active SOP', 'Product Guideline', 'FAQ'] %}<option value="{{ tp }}" {% if kb_filters and kb_filters.doc_type == tp %}selected{% endif %}>{{ tp }}</option>{% endfor %}
+      </select>
+      <button type="submit" class="sn-btn-dark" style="padding:5px 11px;font-size:11.5px;">Filter</button>
+    </form>
+  </div>
+  <div class="sn-table-wrap">
+    <table class="sn-table">
+      <thead><tr><th>Doc ID</th><th>Title</th><th>Type</th><th>Version</th><th>Status</th><th>Rank</th><th>Format</th><th>Effective</th><th>Security</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for p in policies %}
+        <tr>
+          <td style="font-weight:700;white-space:nowrap;">{{ p.document_id }}</td>
+          <td>{{ p.title }}</td>
+          <td>{{ p.doc_type }}</td>
+          <td>v{{ p.version }}</td>
+          <td><span class="sn-status {% if p.status == 'Active' %}resolved{% elif p.status == 'Superseded' %}escalated{% else %}awaiting-customer{% endif %}">{{ p.status }}</span></td>
+          <td>#{{ p.precedence_rank }}</td>
+          <td style="text-transform:uppercase;font-size:11px;font-weight:700;">{{ p.file_format }}</td>
+          <td style="white-space:nowrap;">{{ p.effective_date }}</td>
+          <td>{% if p.has_injection_warning %}<span class="sn-status escalated">Injection Flag</span>{% else %}<span class="sn-status resolved">Clean</span>{% endif %}</td>
+          <td style="white-space:nowrap;">
+            <a href="/api/policies/{{ p.document_id }}/download" class="sn-btn-outline" style="padding:3px 7px;font-size:10.5px;">Download</a>
+            <button type="button" class="sn-btn-outline" style="padding:3px 7px;font-size:10.5px;" onclick="previewPolicy('{{ p.document_id }}')">Preview</button>
+            {% if user.role == 'admin' %}
+            <form method="post" action="/api/policies/{{ p.document_id }}/status" style="display:inline;">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+              <input type="hidden" name="new_status" value="{{ 'Superseded' if p.status == 'Active' else 'Active' }}" />
+              <button type="submit" class="sn-btn-outline" style="padding:3px 7px;font-size:10.5px;color:{% if p.status == 'Active' %}var(--red){% else %}var(--green){% endif %};">
+                {{ 'Deactivate' if p.status == 'Active' else 'Activate' }}
+              </button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Rule Matrix Summary -->
+<div class="sn-table-card">
+  <div class="sn-card-title" style="margin-bottom:10px;">Complaint Resolution Rule Matrix ({{ total_rules }} Rules · {{ total_escalation_rules }} Escalation · {{ total_routing_rules }} Routing)</div>
+  <div class="sn-table-wrap">
+    <table class="sn-table">
+      <thead><tr><th>Rule ID</th><th>Category</th><th>Subcategory</th><th>Department</th><th>Priority</th><th>Policy</th><th>Escalation</th><th>Refund</th><th>Replace</th></tr></thead>
+      <tbody>
+        {% for r in rules %}
+        <tr>
+          <td style="font-weight:700;">{{ r.rule_id }}</td>
+          <td>{{ r.category }}</td>
+          <td>{{ r.subcategory }}</td>
+          <td>{{ r.department }}</td>
+          <td><span class="sn-prio"><span class="sn-prio-dot {{ r.priority|lower }}"></span>{{ r.priority }}</span></td>
+          <td>{{ r.policy_id }} §{{ r.policy_section }}</td>
+          <td>{{ r.escalation_level }}</td>
+          <td>{{ 'Yes' if r.refund_eligible else 'No' }}</td>
+          <td>{{ 'Yes' if r.replacement_eligible else 'No' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Policy Chunk Preview Modal -->
+<div id="kbModal" class="sn-modal-backdrop" style="display:none;" onclick="if(event.target===this)this.style.display='none'">
+  <div class="sn-modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+      <strong id="kbModalTitle" style="font-size:15px;">Policy Preview</strong>
+      <button type="button" class="sn-btn-outline" style="padding:3px 9px;" onclick="document.getElementById('kbModal').style.display='none'">Close</button>
+    </div>
+    <div id="kbModalBody" style="max-height:60vh;overflow-y:auto;font-size:12.5px;line-height:1.5;"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  async function previewPolicy(docId) {
+    const modal = document.getElementById("kbModal");
+    const title = document.getElementById("kbModalTitle");
+    const body = document.getElementById("kbModalBody");
+    modal.style.display = "flex";
+    title.textContent = docId + " — Loading…";
+    body.textContent = "Fetching parsed chunks…";
+    const r = await fetch(`/api/policies/${encodeURIComponent(docId)}/chunks`);
+    if (!r.ok) { body.textContent = "Unable to load policy preview."; return; }
+    const d = await r.json();
+    title.textContent = `${d.document_id} v${d.version} · ${d.title} (${d.status})`;
+    body.innerHTML = (d.chunks || []).map((c) => `
+      <div style="padding:9px 11px;border-radius:9px;background:var(--soft-white);margin-bottom:8px;border-left:3px solid var(--champagne);">
+        <div style="font-size:11px;font-weight:700;color:var(--text-secondary);margin-bottom:3px;">${c.chunk_id} · §${c.section} · p.${c.page} · ${c.heading}</div>
+        <div>${c.text.replace(/</g,'&lt;')}</div>
+      </div>`).join("") || "No chunks found.";
+  }
+</script>
+{% endblock %}

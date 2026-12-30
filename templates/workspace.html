@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Agent Workspace — SupportNova{% endblock %}
+
+{% block content %}
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+  <div>
+    <h1 style="font-size:23px;font-weight:800;margin:0;">Agent Workspace</h1>
+    <p style="font-size:12.5px;color:var(--text-secondary);margin:3px 0 0;">Daily queue for {{ user.full_name }} ({{ user.department }}) — assigned cases, urgent tickets, SLA warnings, and follow-ups.</p>
+  </div>
+  <a href="/follow-ups" class="sn-btn-outline">Follow-Up Queue</a>
+</div>
+
+<div class="sn-kpi-grid" style="margin-bottom:16px;">
+  <a href="/complaints?filter=pending" class="sn-kpi-card"><div class="sn-kpi-body"><div class="sn-kpi-label">My Assigned Open</div><div class="sn-kpi-val" style="margin-top:4px;">{{ my_assigned|length }}</div></div></a>
+  <a href="/complaints?filter=urgent" class="sn-kpi-card is-urgent"><div class="sn-kpi-body"><div class="sn-kpi-label">Urgent Queue (P0/P1)</div><div class="sn-kpi-val" style="margin-top:4px;color:var(--red);">{{ urgent_queue|length }}</div></div></a>
+  <a href="/complaints?sort=sla" class="sn-kpi-card"><div class="sn-kpi-body"><div class="sn-kpi-label">SLA Risk / Breached</div><div class="sn-kpi-val" style="margin-top:4px;color:var(--amber);">{{ sla_warnings|length }}</div></div></a>
+  <a href="/complaints?filter=pending" class="sn-kpi-card"><div class="sn-kpi-body"><div class="sn-kpi-label">Unassigned Open</div><div class="sn-kpi-val" style="margin-top:4px;">{{ unassigned_count }}</div></div></a>
+</div>
+
+<div class="sn-detail-grid" style="margin-bottom:16px;">
+  <div class="sn-table-card">
+    <div class="sn-card-title" style="margin-bottom:10px;">My Assigned Complaints ({{ my_assigned|length }})</div>
+    <div class="sn-table-wrap">
+      <table class="sn-table">
+        <thead><tr><th>#</th><th>Issue</th><th>Priority</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody>
+          {% for c in my_assigned %}
+          <tr>
+            <td style="font-weight:700;white-space:nowrap;">{{ c.complaint_id }}</td>
+            <td class="sn-col-desc">{{ c.title }}</td>
+            <td><span class="sn-prio"><span class="sn-prio-dot {{ c.priority|lower }}"></span>{{ c.priority }}</span></td>
+            <td><span class="sn-status {{ c.status|lower|replace(' ','-') }}">{{ c.status }}</span></td>
+            <td><a href="/complaints/{{ c.complaint_id }}" class="sn-view-btn">Open</a></td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" class="sn-empty">No open complaints assigned to you yet. Open any ticket to assign yourself.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="sn-card" style="padding:18px;">
+    <div class="sn-card-title" style="margin-bottom:10px;">Department Open Workload</div>
+    <div style="display:flex;flex-direction:column;gap:8px;font-size:12.5px;">
+      {% for dept, cnt in workload %}
+      <a href="/complaints?department={{ dept }}&filter=pending" class="sn-hover-row" style="display:flex;justify-content:space-between;align-items:center;padding:6px 9px;border-radius:8px;background:var(--soft-white);">
+        <strong>{{ dept }}</strong>
+        <span class="sn-cat-chip">{{ cnt }} open</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<div class="sn-detail-grid">
+  <div class="sn-table-card">
+    <div class="sn-card-title" style="margin-bottom:10px;">SLA Warnings &amp; Breached Cases</div>
+    <div class="sn-table-wrap">
+      <table class="sn-table">
+        <thead><tr><th>#</th><th>Dept</th><th>Priority</th><th>SLA Status</th><th>Action</th></tr></thead>
+        <tbody>
+          {% for row in sla_warnings %}
+          <tr>
+            <td style="font-weight:700;white-space:nowrap;">{{ row.c.complaint_id }}</td>
+            <td>{{ row.c.department }}</td>
+            <td><span class="sn-prio"><span class="sn-prio-dot {{ row.c.priority|lower }}"></span>{{ row.c.priority }}</span></td>
+            <td><span class="sn-status {% if row.sla.state == 'breached' %}escalated{% else %}in-progress{% endif %}">{{ row.sla.status_label }}</span></td>
+            <td><a href="/complaints/{{ row.c.complaint_id }}" class="sn-view-btn">Handle</a></td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" class="sn-empty">All open complaints are currently on track.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="sn-card" style="padding:18px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <div class="sn-card-title">Upcoming Follow-Ups</div>
+      <a href="/follow-ups" style="font-size:11.5px;font-weight:700;color:var(--champagne-deep);">View All</a>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
+      {% for f in my_fus %}
+      <a href="/complaints/{{ f.complaint_id }}" class="sn-hover-row" style="padding:8px 10px;border-radius:8px;background:var(--soft-white);border-left:3px solid var(--champagne);display:block;">
+        <div style="font-weight:700;">{{ f.complaint_id }} · {{ f.follow_up_type }}</div>
+        <div style="color:var(--text-secondary);font-size:11px;">{{ f.assigned_agent }} · Due {{ f.scheduled_for.strftime('%b %d, %H:%M UTC') if f.scheduled_for else '' }}</div>
+      </a>
+      {% else %}
+      <div class="sn-empty">No scheduled follow-ups.</div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

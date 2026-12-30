@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Escalations — SupportNova{% endblock %}
+
+{% block content %}
+<div style="margin-bottom:16px;">
+  <h1 style="font-size:23px;font-weight:800;margin:0;">Escalation Management</h1>
+  <p style="font-size:12.5px;color:var(--text-secondary);margin:3px 0 0;">Track mandatory escalations, assign responsible agents, and audit resolution status against organizational rules.</p>
+</div>
+
+{% if msg %}<div class="sn-alert success">{{ msg }}</div>{% endif %}
+
+<div class="sn-kpi-grid" style="margin-bottom:16px;">
+  <div class="sn-kpi-card"><div class="sn-kpi-body"><div class="sn-kpi-label">Total Escalations</div><div class="sn-kpi-val" style="margin-top:4px;">{{ counts.all }}</div></div></div>
+  <div class="sn-kpi-card is-urgent"><div class="sn-kpi-body"><div class="sn-kpi-label">Open</div><div class="sn-kpi-val" style="margin-top:4px;color:var(--red);">{{ counts.open }}</div></div></div>
+  <div class="sn-kpi-card"><div class="sn-kpi-body"><div class="sn-kpi-label">In Review</div><div class="sn-kpi-val" style="margin-top:4px;color:var(--amber);">{{ counts.in_review }}</div></div></div>
+  <div class="sn-kpi-card"><div class="sn-kpi-body"><div class="sn-kpi-label">Resolved</div><div class="sn-kpi-val" style="margin-top:4px;color:var(--green);">{{ counts.resolved }}</div></div></div>
+</div>
+
+<div class="sn-table-card">
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+    {% for key, label in [('all','All'), ('open','Open'), ('in review','In Review'), ('resolved','Resolved')] %}
+    <a href="/escalations?status={{ key }}" class="sn-quick-btn {% if status_filter == key %}active{% endif %}">{{ label }}</a>
+    {% endfor %}
+  </div>
+  <div class="sn-table-wrap">
+    <table class="sn-table">
+      <thead><tr><th>Complaint</th><th>Priority</th><th>Level &amp; Dept</th><th>Reason</th><th>Responsible Agent</th><th>Status</th><th>Created</th><th>Manage</th></tr></thead>
+      <tbody>
+        {% for e in items %}
+        <tr>
+          <td style="white-space:nowrap;"><a href="/complaints/{{ e.complaint_id }}" style="font-weight:700;text-decoration:underline;">{{ e.complaint_id }}</a></td>
+          <td><span class="sn-prio"><span class="sn-prio-dot {{ e.priority|lower }}"></span>{{ e.priority }}</span></td>
+          <td><div style="font-weight:600;font-size:11.5px;">{{ e.escalation_level }}</div><div style="font-size:10.5px;color:var(--text-secondary);">{{ e.department }}</div></td>
+          <td style="max-width:190px;font-size:11.5px;">{{ e.reason }}</td>
+          <td style="white-space:nowrap;">{{ e.responsible_agent }}</td>
+          <td><span class="sn-status {% if e.status == 'Resolved' %}resolved{% elif e.status == 'Open' %}escalated{% else %}in-progress{% endif %}">{{ e.status }}</span></td>
+          <td style="white-space:nowrap;font-size:11px;">{{ e.created_at.strftime('%b %d, %H:%M') if e.created_at else '' }}</td>
+          <td>
+            {% if user.role in ['reviewer', 'manager', 'admin'] %}
+            <details>
+              <summary style="cursor:pointer;font-size:11px;font-weight:700;color:var(--champagne-deep);">Update</summary>
+              <form method="post" action="/escalations/{{ e.id }}/update" style="display:flex;flex-direction:column;gap:5px;margin-top:6px;min-width:165px;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+                <select name="responsible_agent" class="sn-filter-select" style="font-size:11px;">
+                  {% for s in staff_users %}<option value="{{ s.full_name }}" {% if e.responsible_agent == s.full_name %}selected{% endif %}>{{ s.full_name }}</option>{% endfor %}
+                </select>
+                <select name="status" class="sn-filter-select" style="font-size:11px;">
+                  {% for st in ['Open', 'In Review', 'Resolved'] %}<option value="{{ st }}" {% if e.status == st %}selected{% endif %}>{{ st }}</option>{% endfor %}
+                </select>
+                <input name="comment" placeholder="Audit note..." class="sn-filter-select" style="font-size:11px;" />
+                <button type="submit" class="sn-btn-primary" style="font-size:11px;padding:4px 8px;justify-content:center;">Save</button>
+              </form>
+            </details>
+            {% else %}
+            <a href="/complaints/{{ e.complaint_id }}" class="sn-view-btn">View</a>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8" class="sn-empty">No escalations match this status.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

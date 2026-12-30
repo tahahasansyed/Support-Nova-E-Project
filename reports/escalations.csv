@@ -1,0 +1,259 @@
+Complaint ID,Customer,Category,Priority,Level,Department,Status,Reason
+CMP-1602,Mahad Ali,Product,P0,Critical Management Escalation,Returns,Resolved,
+CMP-1601,Mahad Ali,Safety,P0,Critical Management Escalation,Safety,Resolved,Safety hazard (overheating battery) triggers mandatory escalation per POL-S
+CMP-1002,Elena Brooks,Safety,P0,Critical Management Escalation,Safety,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1003,David Reed,Refund,P1,Compliance Review,Compliance,Escalated,Mandatory rule triggered by ground-truth policy engine.
+CMP-1001,Ahmed Shah,Billing,P1,Department Manager,Finance,In Progress,Mandatory rule triggered by ground-truth policy engine.
+CMP-1010,Rabia Patel,Billing,P1,Supervisor Review,Finance,Analyzed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1040,Zainab Chaudhry,Privacy,P0,Critical Management Escalation,Compliance,Analyzed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1004,Tariq Chaudhry,Product,P1,Supervisor Review,Returns,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1014,Sophia Nair,Subscription,P1,Supervisor Review,Finance,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1043,Hassan Butt,Delivery,P1,Supervisor Review,Logistics,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1026,Elena Siddiqui,Delivery,P1,Supervisor Review,Logistics,Escalated,Mandatory rule triggered by ground-truth policy engine.
+CMP-1007,Bilal Nair,Refund,P1,Supervisor Review,Returns,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1012,Kamran Qureshi,Billing,P1,Supervisor Review,Finance,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1015,Usman Malik,Billing,P1,Supervisor Review,Finance,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1025,Usman Garcia,Delivery,P1,Supervisor Review,Logistics,Awaiting Customer,Mandatory rule triggered by ground-truth policy engine.
+CMP-1022,Sophia Reed,Service,P1,Supervisor Review,Support,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1016,Zainab Qureshi,Privacy,P0,Critical Management Escalation,Compliance,Awaiting Customer,Mandatory rule triggered by ground-truth policy engine.
+CMP-1035,Ahmed Garcia,Security,P0,Critical Management Escalation,Account Security,New,Mandatory rule triggered by ground-truth policy engine.
+CMP-1034,Elena Malik,Billing,P1,Compliance Review,Finance,Escalated,Mandatory rule triggered by ground-truth policy engine.
+CMP-1024,Tariq Ali,Delivery,P1,Supervisor Review,Logistics,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1017,Bilal Nair,Product,P1,Compliance Review,Returns,Escalated,Mandatory rule triggered by ground-truth policy engine.
+CMP-1019,Elena Reed,Technical,P1,Supervisor Review,IT Support,Awaiting Customer,Mandatory rule triggered by ground-truth policy engine.
+CMP-1023,Omar Mirza,Delivery,P1,Supervisor Review,Logistics,Assigned,Mandatory rule triggered by ground-truth policy engine.
+CMP-1192,Omar Kim,Billing,P1,Supervisor Review,Finance,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1154,Maria Qureshi,Product,P1,Supervisor Review,Returns,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1191,Omar Qureshi,Product,P1,Supervisor Review,Returns,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1133,Liam Brooks,Billing,P1,Supervisor Review,Finance,New,Mandatory rule triggered by ground-truth policy engine.
+CMP-1094,Kamran Sheikh,Warranty,P1,Supervisor Review,Warranty,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1176,Omar Sheikh,Safety,P0,Critical Management Escalation,Safety,New,Mandatory rule triggered by ground-truth policy engine.
+CMP-1137,Priya Butt,Billing,P1,Supervisor Review,Finance,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1169,Usman Patel,Delivery,P1,Supervisor Review,Logistics,In Progress,Mandatory rule triggered by ground-truth policy engine.
+CMP-1178,David Siddiqui,Safety,P0,Critical Management Escalation,Safety,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1201,Zainab Garcia,Billing,P1,Supervisor Review,Finance,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1195,Amna Siddiqui,Technical,P1,Compliance Review,IT Support,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1150,Marcus Reed,Billing,P1,Supervisor Review,Finance,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1067,Hassan Brooks,Product,P1,Supervisor Review,Returns,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1112,Hassan Garcia,Billing,P1,Supervisor Review,Finance,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1126,Zainab Chaudhry,Delivery,P1,Supervisor Review,Logistics,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1177,Rabia Kim,Subscription,P1,Supervisor Review,Finance,Escalated,Mandatory rule triggered by ground-truth policy engine.
+CMP-1148,David Siddiqui,Technical,P1,Compliance Review,IT Support,Awaiting Customer,Mandatory rule triggered by ground-truth policy engine.
+CMP-1164,Tariq Hussain,Product,P1,Supervisor Review,Returns,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1055,Sophia Garcia,Safety,P0,Critical Management Escalation,Safety,Escalated,Mandatory rule triggered by ground-truth policy engine.
+CMP-1215,Maria Sheikh,Security,P0,Critical Management Escalation,Account Security,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1047,Rabia Sheikh,Billing,P1,Supervisor Review,Finance,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1111,Ayesha Kim,Delivery,P1,Supervisor Review,Logistics,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1157,Hassan Khan,Refund,P1,Supervisor Review,Returns,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1167,Liam Chaudhry,Product,P1,Supervisor Review,Returns,Escalated,Mandatory rule triggered by ground-truth policy engine.
+CMP-1193,Omar Butt,Billing,P1,Supervisor Review,Finance,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1238,Liam Nair,Product,P1,Supervisor Review,Returns,Escalated,Mandatory rule triggered by ground-truth policy engine.
+CMP-1095,Nadia Ahmed,Billing,P1,Supervisor Review,Finance,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1224,Hassan Patel,Technical,P1,Compliance Review,IT Support,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1222,Zainab Hussain,Billing,P1,Compliance Review,Finance,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1160,Hina Malik,Privacy,P0,Critical Management Escalation,Compliance,In Progress,Mandatory rule triggered by ground-truth policy engine.
+CMP-1074,David Butt,Product,P1,Supervisor Review,Returns,Assigned,Mandatory rule triggered by ground-truth policy engine.
+CMP-1241,Fatima Ali,Refund,P1,Supervisor Review,Returns,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1172,Liam Mirza,Billing,P1,Supervisor Review,Finance,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1054,Elena Shah,Delivery,P1,Supervisor Review,Logistics,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1209,Fatima Chen,Billing,P1,Supervisor Review,Finance,In Progress,Mandatory rule triggered by ground-truth policy engine.
+CMP-1196,Sana Malik,Warranty,P1,Supervisor Review,Warranty,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1166,Daniel Qureshi,Billing,P1,Supervisor Review,Finance,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1162,Usman Chaudhry,Billing,P1,Supervisor Review,Finance,Escalated,Mandatory rule triggered by ground-truth policy engine.
+CMP-1057,Salman Patel,Billing,P1,Supervisor Review,Finance,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1105,Ahmed Kim,Delivery,P1,Supervisor Review,Logistics,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1168,Zainab Reed,Warranty,P1,Supervisor Review,Warranty,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1089,Maria Butt,Billing,P1,Supervisor Review,Finance,In Progress,Mandatory rule triggered by ground-truth policy engine.
+CMP-1099,Fatima Butt,Billing,P1,Supervisor Review,Finance,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1120,Amna Siddiqui,Privacy,P0,Critical Management Escalation,Compliance,Escalated,Mandatory rule triggered by ground-truth policy engine.
+CMP-1198,Daniel Raza,Refund,P1,Supervisor Review,Returns,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1213,Kamran Ahmed,Warranty,P1,Supervisor Review,Warranty,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1171,Rabia Patel,Delivery,P1,Supervisor Review,Logistics,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1139,Amna Butt,Technical,P1,Supervisor Review,IT Support,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1210,Elena Khan,Billing,P1,Compliance Review,Finance,Assigned,Mandatory rule triggered by ground-truth policy engine.
+CMP-1203,Daniel Khan,Technical,P1,Supervisor Review,IT Support,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1135,Daniel Ahmed,Technical,P1,Compliance Review,IT Support,Escalated,Mandatory rule triggered by ground-truth policy engine.
+CMP-1147,Hassan Chen,Refund,P1,Supervisor Review,Returns,Escalated,Mandatory rule triggered by ground-truth policy engine.
+CMP-1183,Marcus Khan,Billing,P1,Compliance Review,Finance,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1101,Usman Ali,Product,P1,Supervisor Review,Returns,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1190,Ayesha Siddiqui,Safety,P0,Critical Management Escalation,Safety,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1140,Ayesha Sheikh,Refund,P1,Compliance Review,Returns,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1242,Omar Brooks,Warranty,P1,Supervisor Review,Warranty,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1204,Ahmed Brooks,Refund,P1,Supervisor Review,Returns,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1136,Rabia Brooks,Technical,P1,Supervisor Review,IT Support,Escalated,Mandatory rule triggered by ground-truth policy engine.
+CMP-1066,Sana Reed,Product,P1,Supervisor Review,Returns,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1142,Rabia Shah,Product,P1,Supervisor Review,Returns,Assigned,Mandatory rule triggered by ground-truth policy engine.
+CMP-1179,Omar Kim,Privacy,P0,Critical Management Escalation,Compliance,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1146,Priya Patel,Billing,P1,Supervisor Review,Finance,In Progress,Mandatory rule triggered by ground-truth policy engine.
+CMP-1113,Hina Garcia,Security,P0,Critical Management Escalation,Account Security,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1138,Hassan Chen,Technical,P1,Supervisor Review,IT Support,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1096,Liam Malik,Refund,P1,Supervisor Review,Returns,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1181,Rabia Ali,Safety,P0,Critical Management Escalation,Safety,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1129,Fatima Mirza,Security,P0,Critical Management Escalation,Account Security,Assigned,Mandatory rule triggered by ground-truth policy engine.
+CMP-1225,Amna Garcia,Technical,P1,Supervisor Review,IT Support,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1197,Liam Nair,Security,P0,Critical Management Escalation,Account Security,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1149,Ahmed Malik,Product,P1,Supervisor Review,Returns,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1051,Hassan Kim,Product,P1,Supervisor Review,Returns,New,Mandatory rule triggered by ground-truth policy engine.
+CMP-1130,Daniel Patel,Service,P1,Supervisor Review,Support,Escalated,Mandatory rule triggered by ground-truth policy engine.
+CMP-1103,Salman Nair,Delivery,P1,Supervisor Review,Logistics,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1229,Maria Ahmed,Billing,P1,Supervisor Review,Finance,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1058,Rabia Butt,Security,P0,Critical Management Escalation,Account Security,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1152,Marcus Chen,Technical,P1,Supervisor Review,IT Support,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1098,Fatima Chaudhry,Safety,P0,Critical Management Escalation,Safety,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1064,Tariq Mirza,Billing,P1,Supervisor Review,Finance,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1118,Sana Sheikh,Security,P0,Critical Management Escalation,Account Security,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1124,Daniel Sheikh,Product,P1,Supervisor Review,Returns,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1158,Liam Reed,Warranty,P1,Compliance Review,Warranty,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1153,Usman Reed,Product,P1,Supervisor Review,Returns,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1184,Rabia Butt,Service,P1,Supervisor Review,Support,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1155,Liam Hussain,Refund,P1,Supervisor Review,Returns,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1144,Kamran Brooks,Billing,P1,Supervisor Review,Finance,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1093,Omar Mirza,Product,P1,Supervisor Review,Returns,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1233,Nadia Raza,Delivery,P1,Supervisor Review,Logistics,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1091,Bilal Nair,Product,P1,Supervisor Review,Returns,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1208,Kamran Qureshi,Technical,P1,Supervisor Review,IT Support,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1069,Ahmed Brooks,Privacy,P0,Critical Management Escalation,Compliance,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1076,Zainab Mirza,Refund,P1,Supervisor Review,Returns,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1151,Amna Qureshi,Product,P1,Compliance Review,Returns,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1462,Nadia Sheikh,Security,P0,Critical Management Escalation,Account Security,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1571,Ahmed Patel,Warranty,P1,Supervisor Review,Warranty,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1352,Hassan Brooks,Billing,P1,Supervisor Review,Finance,Escalated,Mandatory rule triggered by ground-truth policy engine.
+CMP-1309,Nadia Shah,Delivery,P1,Supervisor Review,Logistics,Escalated,Mandatory rule triggered by ground-truth policy engine.
+CMP-1523,Kamran Raza,Delivery,P1,Supervisor Review,Logistics,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1499,Bilal Chen,Security,P0,Critical Management Escalation,Account Security,New,Mandatory rule triggered by ground-truth policy engine.
+CMP-1382,Hassan Chaudhry,Product,P1,Supervisor Review,Returns,New,Mandatory rule triggered by ground-truth policy engine.
+CMP-1281,Kamran Nair,Technical,P1,Supervisor Review,IT Support,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1346,Priya Malik,Privacy,P0,Critical Management Escalation,Compliance,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1451,Hassan Raza,Product,P1,Supervisor Review,Returns,New,Mandatory rule triggered by ground-truth policy engine.
+CMP-1485,Maria Siddiqui,Product,P1,Supervisor Review,Returns,In Progress,Mandatory rule triggered by ground-truth policy engine.
+CMP-1343,David Khan,Technical,P1,Supervisor Review,IT Support,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1271,Priya Patel,Refund,P1,Supervisor Review,Returns,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1381,Fatima Butt,Safety,P0,Critical Management Escalation,Safety,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1569,Bilal Kim,Safety,P0,Critical Management Escalation,Safety,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1562,Usman Patel,Refund,P1,Supervisor Review,Returns,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1319,Daniel Chen,Security,P0,Critical Management Escalation,Account Security,Awaiting Customer,Mandatory rule triggered by ground-truth policy engine.
+CMP-1513,Usman Brooks,Delivery,P1,Supervisor Review,Logistics,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1550,Ahmed Garcia,Product,P1,Supervisor Review,Returns,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1257,Usman Sheikh,Technical,P1,Supervisor Review,IT Support,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1509,Hassan Shah,Warranty,P1,Supervisor Review,Warranty,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1375,Sana Chen,Refund,P1,Supervisor Review,Returns,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1515,Zainab Siddiqui,Product,P1,Supervisor Review,Returns,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1267,Omar Shah,Service,P1,Supervisor Review,Support,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1437,Marcus Malik,Billing,P1,Compliance Review,Finance,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1445,Zainab Sheikh,Billing,P1,Supervisor Review,Finance,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1533,Amna Kim,Product,P1,Supervisor Review,Returns,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1587,Zainab Nair,Product,P1,Supervisor Review,Returns,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1584,Omar Mirza,Product,P1,Supervisor Review,Returns,New,Mandatory rule triggered by ground-truth policy engine.
+CMP-1582,David Patel,Technical,P1,Supervisor Review,IT Support,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1297,David Kim,Billing,P1,Supervisor Review,Finance,In Progress,Mandatory rule triggered by ground-truth policy engine.
+CMP-1524,Daniel Mirza,Service,P1,Supervisor Review,Support,Escalated,Mandatory rule triggered by ground-truth policy engine.
+CMP-1313,Daniel Reed,Billing,P1,Supervisor Review,Finance,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1322,Ayesha Khan,Warranty,P1,Supervisor Review,Warranty,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1287,Daniel Ali,Technical,P1,Supervisor Review,IT Support,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1548,Bilal Mirza,Warranty,P1,Compliance Review,Warranty,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1441,Sana Kim,Safety,P0,Critical Management Escalation,Safety,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1368,Ayesha Chen,Subscription,P1,Supervisor Review,Finance,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1498,Sophia Raza,Product,P1,Supervisor Review,Returns,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1311,Usman Butt,Billing,P1,Supervisor Review,Finance,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1324,Elena Patel,Billing,P1,Supervisor Review,Finance,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1270,Sophia Siddiqui,Technical,P1,Supervisor Review,IT Support,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1429,Daniel Sheikh,Delivery,P1,Compliance Review,Logistics,Assigned,Mandatory rule triggered by ground-truth policy engine.
+CMP-1471,Omar Qureshi,Staff Behavior,P1,Supervisor Review,Management Escalations,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1258,Zainab Siddiqui,Technical,P1,Supervisor Review,IT Support,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1490,Nadia Ali,Privacy,P0,Critical Management Escalation,Compliance,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1543,Bilal Butt,Security,P0,Critical Management Escalation,Account Security,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1514,Usman Ali,Product,P1,Supervisor Review,Returns,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1415,David Malik,Product,P1,Supervisor Review,Returns,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1300,Sana Garcia,Service,P1,Supervisor Review,Support,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1444,Maria Mirza,Billing,P1,Compliance Review,Finance,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1420,Marcus Mirza,Product,P1,Supervisor Review,Returns,Escalated,Mandatory rule triggered by ground-truth policy engine.
+CMP-1316,Marcus Shah,Refund,P1,Supervisor Review,Returns,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1371,Amna Chen,Product,P1,Supervisor Review,Returns,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1434,Tariq Raza,Delivery,P1,Supervisor Review,Logistics,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1302,Priya Sheikh,Delivery,P1,Supervisor Review,Logistics,Awaiting Customer,Mandatory rule triggered by ground-truth policy engine.
+CMP-1463,Ayesha Malik,Delivery,P1,Supervisor Review,Logistics,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1377,Tariq Nair,Product,P1,Compliance Review,Returns,Awaiting Customer,Mandatory rule triggered by ground-truth policy engine.
+CMP-1251,Kamran Patel,Refund,P1,Supervisor Review,Returns,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1418,Zainab Ali,Warranty,P1,Supervisor Review,Warranty,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1398,Nadia Chen,Technical,P1,Compliance Review,IT Support,Awaiting Customer,Mandatory rule triggered by ground-truth policy engine.
+CMP-1453,Liam Sheikh,Subscription,P1,Supervisor Review,Finance,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1460,Ahmed Hussain,Product,P1,Supervisor Review,Returns,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1328,Elena Sheikh,Privacy,P0,Critical Management Escalation,Compliance,In Progress,Mandatory rule triggered by ground-truth policy engine.
+CMP-1503,Tariq Kim,Refund,P1,Supervisor Review,Returns,Awaiting Customer,Mandatory rule triggered by ground-truth policy engine.
+CMP-1469,Ahmed Shah,Delivery,P1,Supervisor Review,Logistics,Assigned,Mandatory rule triggered by ground-truth policy engine.
+CMP-1380,Kamran Ali,Refund,P1,Supervisor Review,Returns,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1440,Hina Sheikh,Privacy,P0,Critical Management Escalation,Compliance,Escalated,Mandatory rule triggered by ground-truth policy engine.
+CMP-1522,Daniel Qureshi,Billing,P1,Supervisor Review,Finance,Assigned,Mandatory rule triggered by ground-truth policy engine.
+CMP-1455,Zainab Garcia,Refund,P1,Supervisor Review,Returns,New,Mandatory rule triggered by ground-truth policy engine.
+CMP-1521,Daniel Shah,Billing,P1,Supervisor Review,Finance,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1495,Salman Sheikh,Refund,P1,Supervisor Review,Returns,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1286,Marcus Patel,Product,P1,Compliance Review,Returns,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1528,Zainab Khan,Product,P1,Supervisor Review,Returns,Awaiting Customer,Mandatory rule triggered by ground-truth policy engine.
+CMP-1501,Nadia Malik,Technical,P1,Supervisor Review,IT Support,Escalated,Mandatory rule triggered by ground-truth policy engine.
+CMP-1354,Nadia Khan,Billing,P1,Supervisor Review,Finance,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1248,Liam Ali,Refund,P1,Supervisor Review,Returns,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1467,Bilal Patel,Billing,P1,Supervisor Review,Finance,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1580,Hina Ali,Product,P1,Supervisor Review,Returns,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1531,Kamran Butt,Billing,P1,Compliance Review,Finance,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1249,Hina Kim,Billing,P1,Supervisor Review,Finance,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1339,Omar Nair,Warranty,P1,Supervisor Review,Warranty,In Progress,Mandatory rule triggered by ground-truth policy engine.
+CMP-1459,Hina Siddiqui,Service,P1,Supervisor Review,Support,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1406,Usman Sheikh,Warranty,P1,Supervisor Review,Warranty,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1355,Fatima Garcia,Billing,P1,Supervisor Review,Finance,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1597,Liam Patel,Privacy,P0,Critical Management Escalation,Compliance,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1263,Bilal Reed,Product,P1,Supervisor Review,Returns,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1456,Kamran Butt,Billing,P1,Compliance Review,Finance,In Progress,Mandatory rule triggered by ground-truth policy engine.
+CMP-1367,Kamran Raza,Billing,P1,Supervisor Review,Finance,Awaiting Customer,Mandatory rule triggered by ground-truth policy engine.
+CMP-1461,Marcus Ali,Product,P1,Supervisor Review,Returns,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1379,Salman Raza,Refund,P1,Supervisor Review,Returns,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1376,Maria Malik,Product,P1,Supervisor Review,Returns,Assigned,Mandatory rule triggered by ground-truth policy engine.
+CMP-1247,Bilal Qureshi,Refund,P1,Supervisor Review,Returns,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1407,Usman Sheikh,Service,P1,Supervisor Review,Support,Escalated,Mandatory rule triggered by ground-truth policy engine.
+CMP-1259,Rabia Kim,Subscription,P1,Supervisor Review,Finance,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1505,Sophia Garcia,Subscription,P1,Supervisor Review,Finance,New,Mandatory rule triggered by ground-truth policy engine.
+CMP-1588,Ayesha Mirza,Refund,P1,Supervisor Review,Returns,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1268,Nadia Kim,Billing,P1,Supervisor Review,Finance,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1344,Kamran Malik,Billing,P1,Supervisor Review,Finance,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1337,Tariq Raza,Product,P1,Supervisor Review,Returns,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1329,Kamran Kim,Product,P1,Supervisor Review,Returns,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1549,Sophia Khan,Technical,P1,Supervisor Review,IT Support,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1323,Omar Kim,Refund,P1,Supervisor Review,Returns,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1245,Zainab Khan,Product,P1,Compliance Review,Returns,Escalated,Mandatory rule triggered by ground-truth policy engine.
+CMP-1290,Elena Hussain,Billing,P1,Supervisor Review,Finance,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1529,Rabia Ali,Delivery,P1,Supervisor Review,Logistics,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1357,Ahmed Siddiqui,Billing,P1,Supervisor Review,Finance,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1559,Rabia Chen,Technical,P1,Supervisor Review,IT Support,Assigned,Mandatory rule triggered by ground-truth policy engine.
+CMP-1391,Nadia Garcia,Billing,P1,Supervisor Review,Finance,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1244,Omar Qureshi,Refund,P1,Supervisor Review,Returns,New,Mandatory rule triggered by ground-truth policy engine.
+CMP-1307,Ayesha Hussain,Product,P1,Supervisor Review,Returns,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1470,Zainab Ahmed,Privacy,P0,Critical Management Escalation,Compliance,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1447,Fatima Sheikh,Refund,P1,Supervisor Review,Returns,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1291,Tariq Garcia,Product,P1,Supervisor Review,Returns,Awaiting Customer,Mandatory rule triggered by ground-truth policy engine.
+CMP-1556,Amna Siddiqui,Technical,P1,Supervisor Review,IT Support,Assigned,Mandatory rule triggered by ground-truth policy engine.
+CMP-1330,Nadia Garcia,Delivery,P1,Supervisor Review,Logistics,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1442,Hassan Chaudhry,Billing,P1,Supervisor Review,Finance,Escalated,Mandatory rule triggered by ground-truth policy engine.
+CMP-1386,Sana Brooks,Billing,P1,Supervisor Review,Finance,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1472,Amna Butt,Billing,P1,Supervisor Review,Finance,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1555,Nadia Ali,Technical,P1,Supervisor Review,IT Support,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1465,Hassan Chaudhry,Service,P1,Supervisor Review,Support,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1551,Nadia Siddiqui,Billing,P1,Supervisor Review,Finance,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1359,Hassan Qureshi,Security,P0,Critical Management Escalation,Account Security,Awaiting Customer,Mandatory rule triggered by ground-truth policy engine.
+CMP-1255,Hassan Butt,Privacy,P0,Critical Management Escalation,Compliance,Awaiting Customer,Mandatory rule triggered by ground-truth policy engine.
+CMP-1468,Amna Patel,Warranty,P1,Supervisor Review,Warranty,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1583,Sophia Siddiqui,Refund,P1,Supervisor Review,Returns,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1265,Maria Ahmed,Warranty,P1,Supervisor Review,Warranty,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1264,Omar Ali,Security,P0,Critical Management Escalation,Account Security,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1321,Tariq Ali,Billing,P1,Supervisor Review,Finance,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1457,Salman Reed,Product,P1,Supervisor Review,Returns,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1494,Rabia Hussain,Delivery,P1,Supervisor Review,Logistics,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1510,Daniel Mirza,Product,P1,Supervisor Review,Returns,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1310,Amna Raza,Security,P0,Critical Management Escalation,Account Security,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1500,Nadia Butt,Billing,P1,Compliance Review,Finance,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1395,Sana Ahmed,Product,P1,Supervisor Review,Returns,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1327,Fatima Siddiqui,Technical,P1,Supervisor Review,IT Support,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1579,Elena Sheikh,Billing,P1,Supervisor Review,Finance,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1277,Liam Chen,Technical,P1,Supervisor Review,IT Support,Closed,Mandatory rule triggered by ground-truth policy engine.
+CMP-1421,Amna Siddiqui,Billing,P1,Supervisor Review,Finance,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1546,Sana Sheikh,Billing,P1,Supervisor Review,Finance,Resolved,Mandatory rule triggered by ground-truth policy engine.
+CMP-1273,Bilal Hussain,Safety,P0,Critical Management Escalation,Safety,Escalated,Mandatory rule triggered by ground-truth policy engine.
+CMP-1419,Maria Qureshi,Product,P1,Supervisor Review,Returns,Closed,Mandatory rule triggered by ground-truth policy engine.

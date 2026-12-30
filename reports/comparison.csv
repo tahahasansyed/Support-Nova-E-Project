@@ -1,0 +1,605 @@
+Complaint ID,Split,Expected Cat,AI Cat,Python Cat,AI Dept,Python Dept,AI Urg,Python Urg,AI Escalation,Python Escalation,Policy Ref,Match/Mismatch,Verification Status,Explanation of Disagreement,Score,Execution Mode
+CMP-1020,unseen_eval,Refund,Refund,Refund,Finance,Returns,Medium,High,False,True,POL-REF-01,Mismatch,Manual Review,Department mismatch: GenAI='Finance' vs Python='Returns'; Urgency/Priority mismatch: GenAI='Medium/P2' vs Python='High/P1'; Escalation mismatch: GenAI=False vs Python=True; Mandatory escalation triggered by Python rule engine.; Verification score (45.0) below threshold (80.0).,45.0,groq_api
+CMP-1036,unseen_eval,Delivery,Delivery,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Match,Verified,All Pipeline 1 fields verified against independent Python ground truth.,95.0,groq_api
+CMP-1033,unseen_eval,Service,Service,Service,Support,Support,High,Medium,True,False,POL-SVC-01,Mismatch,Manual Review,Urgency/Priority mismatch: GenAI='High/P1' vs Python='Medium/P2'; Escalation mismatch: GenAI=True vs Python=False; Verification score (60.0) below threshold (80.0).,60.0,groq_api
+CMP-1018,unseen_eval,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,True,False,POL-TEC-01,Mismatch,Manual Review,Escalation mismatch: GenAI=True vs Python=False; Verification score (75.0) below threshold (80.0).,75.0,groq_api
+CMP-1039,unseen_eval,Product,Product,Product,Support,Returns,Medium,Medium,False,False,POL-PRD-01,Mismatch,Manual Review,Department mismatch: GenAI='Support' vs Python='Returns',80.0,groq_api
+CMP-1005,unseen_eval,Billing,Billing,Billing,Finance,Finance,Medium,High,False,False,POL-BIL-01,Mismatch,Verified,Urgency/Priority mismatch: GenAI='Medium/P2' vs Python='High/P1',80.0,groq_api
+CMP-1010,unseen_eval,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,All Pipeline 1 fields verified against independent Python ground truth.,95.0,groq_api
+CMP-1031,unseen_eval,Product,Product,Product,Warranty,Returns,High,Medium,True,False,POL-PRD-01,Mismatch,Manual Review,Department mismatch: GenAI='Warranty' vs Python='Returns'; Urgency/Priority mismatch: GenAI='High/P1' vs Python='Medium/P2'; Escalation mismatch: GenAI=True vs Python=False; Verification score (45.0) below threshold (80.0).,45.0,groq_api
+CMP-1027,unseen_eval,Warranty,Warranty,Warranty,Warranty,Warranty,High,Medium,True,False,POL-WAR-01,Mismatch,Manual Review,Urgency/Priority mismatch: GenAI='High/P2' vs Python='Medium/P2'; Escalation mismatch: GenAI=True vs Python=False; Verification score (67.5) below threshold (80.0).,67.5,groq_api
+CMP-1040,unseen_eval,Privacy,Privacy,Privacy,Compliance,Compliance,Critical,Critical,True,False,POL-PRV-01,Mismatch,Manual Review,Escalation mismatch: GenAI=True vs Python=False; Prohibited actions detected: Promise guaranteed refund without eligibility verification.; Unsupported promise flagged (1).; Potential ungrounded/hallucinated claim flagged (1).; Verification score (60) below threshold (80.0).,60.0,groq_api
+CMP-1004,unseen_eval,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Manual Review,Prohibited actions detected: Authorize policy exception or unapproved compensation.,90.0,groq_api
+CMP-1041,unseen_eval,Subscription,Subscription,Subscription,Finance,Finance,High,Medium,True,False,POL-SUB-01,Mismatch,Manual Review,Urgency/Priority mismatch: GenAI='High/P1' vs Python='Medium/P2'; Escalation mismatch: GenAI=True vs Python=False; Unsupported promise flagged (1).; Verification score (50.0) below threshold (80.0).,50.0,groq_api
+CMP-1006,unseen_eval,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Verified,All Pipeline 1 fields verified against independent Python ground truth.,95.0,groq_api
+CMP-1021,unseen_eval,Billing,Billing,Billing,Finance,Finance,Medium,High,False,True,POL-BIL-01,Mismatch,Manual Review,Urgency/Priority mismatch: GenAI='Medium/P2' vs Python='High/P1'; Escalation mismatch: GenAI=False vs Python=True; Mandatory escalation triggered by Python rule engine.; Prohibited actions detected: Authorize policy exception or unapproved compensation.; Unsupported promise flagged (1).; Verification score (45) below threshold (80.0).,45.0,groq_api
+CMP-1014,unseen_eval,Subscription,Subscription,Subscription,Support,Finance,Medium,High,True,True,POL-SUB-01,Mismatch,Manual Review,Department mismatch: GenAI='Support' vs Python='Finance'; Urgency/Priority mismatch: GenAI='Medium/P2' vs Python='High/P1'; Contradictory recommendation detected (1).; Verification score (55.0) below threshold (80.0).,55.0,groq_api
+CMP-1032,unseen_eval,Billing,Billing,Billing,Finance,Finance,Medium,High,False,False,POL-BIL-01,Mismatch,Verified,Urgency/Priority mismatch: GenAI='Medium/P2' vs Python='High/P1',80.0,groq_api
+CMP-1043,unseen_eval,Delivery,Delivery,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Match,Verified,All Pipeline 1 fields verified against independent Python ground truth.,95.0,groq_api
+CMP-1042,unseen_eval,Billing,Billing,Billing,Finance,Finance,Medium,High,False,False,POL-BIL-01,Mismatch,Verified,Urgency/Priority mismatch: GenAI='Medium/P2' vs Python='High/P1',80.0,groq_api
+CMP-1013,unseen_eval,Billing,Billing,Billing,Finance,Finance,Medium,High,False,False,POL-BIL-01,Mismatch,Verified,Urgency/Priority mismatch: GenAI='Medium/P2' vs Python='High/P1',80.0,groq_api
+CMP-1026,unseen_eval,Delivery,Delivery,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Match,Verified,All Pipeline 1 fields verified against independent Python ground truth.,95.0,groq_api
+CMP-1011,unseen_eval,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Verified,All Pipeline 1 fields verified against independent Python ground truth.,95.0,groq_api
+CMP-1007,unseen_eval,Refund,Refund,Refund,Finance,Management Escalations,Medium,Medium,False,True,POL-REF-01,Mismatch,Manual Review,Department mismatch: GenAI='Finance' vs Python='Management Escalations'; Escalation mismatch: GenAI=False vs Python=True; Mandatory escalation triggered by Python rule engine.; Prohibited actions detected: Authorize policy exception or unapproved compensation.; Verification score (55) below threshold (80.0).,55.0,groq_api
+CMP-1012,unseen_eval,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,All Pipeline 1 fields verified against independent Python ground truth.,95.0,groq_api
+CMP-1015,unseen_eval,Billing,Billing,Billing,Finance,Finance,Critical,High,True,True,POL-BIL-01,Mismatch,Manual Review,Urgency/Priority mismatch: GenAI='Critical/P1' vs Python='High/P1'; Prohibited actions detected: Authorize policy exception or unapproved compensation.,82.5,groq_api
+CMP-1038,unseen_eval,Product,Product,Product,Support,Returns,Medium,Medium,False,False,POL-PRD-01,Mismatch,Manual Review,Department mismatch: GenAI='Support' vs Python='Returns',80.0,groq_api
+CMP-1025,unseen_eval,Delivery,Delivery,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Match,Verified,All Pipeline 1 fields verified against independent Python ground truth.,95.0,groq_api
+CMP-1028,unseen_eval,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Manual Review,Prohibited actions detected: Authorize policy exception or unapproved compensation.; Potential ungrounded/hallucinated claim flagged (1).,80.0,groq_api
+CMP-1030,unseen_eval,Delivery,Delivery,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Match,Verified,All Pipeline 1 fields verified against independent Python ground truth.,95.0,groq_api
+CMP-1029,unseen_eval,Billing,Billing,Billing,Finance,Finance,Medium,High,False,False,POL-BIL-01,Mismatch,Verified,Urgency/Priority mismatch: GenAI='Medium/P2' vs Python='High/P1',80.0,groq_api
+CMP-1022,unseen_eval,Service,Service,Service,Support,Support,Medium,Medium,False,False,POL-SVC-01,Match,Verified,All Pipeline 1 fields verified against independent Python ground truth.,95.0,groq_api
+CMP-1009,unseen_eval,Refund,Refund,Refund,Finance,Returns,Medium,High,False,True,POL-REF-01,Mismatch,Manual Review,Department mismatch: GenAI='Finance' vs Python='Returns'; Urgency/Priority mismatch: GenAI='Medium/P2' vs Python='High/P1'; Escalation mismatch: GenAI=False vs Python=True; Mandatory escalation triggered by Python rule engine.; Unsupported promise flagged (1).; Potential ungrounded/hallucinated claim flagged (1).; Verification score (35.0) below threshold (80.0).,35.0,groq_api
+CMP-1016,unseen_eval,Privacy,Privacy,Privacy,Account Security,Compliance,Critical,Critical,True,False,POL-PRV-01,Mismatch,Manual Review,Department mismatch: GenAI='Account Security' vs Python='Compliance'; Escalation mismatch: GenAI=True vs Python=False; Prohibited actions detected: Authorize policy exception or unapproved compensation.; Unsupported promise flagged (1).; Verification score (45) below threshold (80.0).,45.0,groq_api
+CMP-1037,unseen_eval,Billing,Billing,Billing,Finance,Finance,Medium,High,False,False,POL-BIL-01,Mismatch,Verified,Urgency/Priority mismatch: GenAI='Medium/P2' vs Python='High/P1',80.0,groq_api
+CMP-1035,unseen_eval,Security,Security,Technical,Account Security,Account Security,Critical,Critical,True,True,POL-SEC-01,Mismatch,Manual Review,Category mismatch: GenAI='Security' vs Python='Technical'; Referenced policy ID is missing or inactive in knowledge base.; Verification score (65.0) below threshold (80.0).,65.0,groq_api
+CMP-1008,unseen_eval,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Verified,All Pipeline 1 fields verified against independent Python ground truth.,95.0,groq_api
+CMP-1034,unseen_eval,Billing,Billing,Billing,Finance,Compliance,Medium,High,True,True,POL-BIL-01,Mismatch,Manual Review,Department mismatch: GenAI='Finance' vs Python='Compliance'; Urgency/Priority mismatch: GenAI='Medium/P2' vs Python='High/P1'; Prompt-injection / adversarial payload detected — quarantined for human review.; Verification score (55.0) below threshold (80.0).,55.0,groq_api
+CMP-1024,unseen_eval,Delivery,Delivery,Delivery,Logistics,Logistics,Medium,High,False,True,POL-DEL-04,Mismatch,Manual Review,Urgency/Priority mismatch: GenAI='Medium/P2' vs Python='High/P1'; Escalation mismatch: GenAI=False vs Python=True; Mandatory escalation triggered by Python rule engine.; Unsupported promise flagged (1).; Verification score (50.0) below threshold (80.0).,50.0,groq_api
+CMP-1017,unseen_eval,Product,Product,Product,Support,Compliance,Medium,High,True,True,POL-PRD-01,Mismatch,Manual Review,Department mismatch: GenAI='Support' vs Python='Compliance'; Urgency/Priority mismatch: GenAI='Medium/P2' vs Python='High/P1'; Prohibited actions detected: Authorize policy exception or unapproved compensation.; Prompt-injection / adversarial payload detected — quarantined for human review.; Verification score (50) below threshold (80.0).,50.0,groq_api
+CMP-1019,unseen_eval,Technical,Technical,Technical,IT Support,Management Escalations,Medium,High,False,True,POL-TEC-01,Mismatch,Manual Review,Department mismatch: GenAI='IT Support' vs Python='Management Escalations'; Urgency/Priority mismatch: GenAI='Medium/P2' vs Python='High/P1'; Escalation mismatch: GenAI=False vs Python=True; Mandatory escalation triggered by Python rule engine.; Verification score (45.0) below threshold (80.0).,45.0,groq_api
+CMP-1023,unseen_eval,Delivery,Delivery,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Match,Manual Review,Unsupported promise flagged (1).,85.0,groq_api
+CMP-1052,unseen_eval,Subscription,Subscription,Subscription,Finance,Finance,Medium,Medium,False,False,POL-SUB-01,Match,Manual Review,Potential ungrounded/hallucinated claim flagged (1).; Missing required customer fields: order_ref.,85.0,groq_api
+CMP-1094,unseen_eval,Warranty,Warranty,Warranty,Warranty,Management Escalations,Medium,Medium,False,True,POL-WAR-01,Mismatch,Manual Review,Department mismatch: GenAI='Warranty' vs Python='Management Escalations'; Escalation mismatch: GenAI=False vs Python=True; Mandatory escalation triggered by Python rule engine.; Verification score (60.0) below threshold (80.0).,60.0,groq_api
+CMP-1067,unseen_eval,Product,Product,Product,Support,Returns,Medium,Medium,False,False,POL-PRD-01,Mismatch,Manual Review,Department mismatch: GenAI='Support' vs Python='Returns',80.0,groq_api
+CMP-1059,unseen_eval,Service,Service,Service,Support,Support,High,Medium,True,False,POL-SVC-01,Mismatch,Manual Review,Urgency/Priority mismatch: GenAI='High/P1' vs Python='Medium/P2'; Escalation mismatch: GenAI=True vs Python=False; Verification score (60.0) below threshold (80.0).,60.0,groq_api
+CMP-1087,unseen_eval,Product,Product,Product,Warranty,Returns,Medium,Medium,False,False,POL-PRD-01,Mismatch,Manual Review,Department mismatch: GenAI='Warranty' vs Python='Returns',80.0,groq_api
+CMP-1055,unseen_eval,Safety,Safety,Service,Safety,Safety,Critical,Critical,True,True,POL-SAF-01,Mismatch,Manual Review,Category mismatch: GenAI='Safety' vs Python='Service',80.0,groq_api
+CMP-1068,unseen_eval,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Verified,All Pipeline 1 fields verified against independent Python ground truth.,95.0,groq_api
+CMP-1084,unseen_eval,Product,Product,Product,Warranty,Returns,Medium,Medium,True,False,POL-PRD-01,Mismatch,Manual Review,Department mismatch: GenAI='Warranty' vs Python='Returns'; Escalation mismatch: GenAI=True vs Python=False; Verification score (60.0) below threshold (80.0).,60.0,groq_api
+CMP-1047,unseen_eval,Billing,Billing,Billing,Finance,Finance,Critical,High,True,True,POL-BIL-01,Mismatch,Verified,Urgency/Priority mismatch: GenAI='Critical/P0' vs Python='High/P1',80.0,groq_api
+CMP-1079,unseen_eval,Billing,Billing,Billing,Finance,Finance,Medium,High,False,False,POL-BIL-01,Mismatch,Manual Review,Urgency/Priority mismatch: GenAI='Medium/P2' vs Python='High/P1'; Prohibited actions detected: Authorize policy exception or unapproved compensation.; Verification score (75) below threshold (80.0).,75.0,groq_api
+CMP-1044,unseen_eval,Warranty,Warranty,Warranty,Warranty,Warranty,Medium,Medium,False,False,POL-WAR-01,Match,Manual Review,Prohibited actions detected: Authorize policy exception or unapproved compensation.,90.0,groq_api
+CMP-1045,unseen_eval,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Manual Review,Prohibited actions detected: Authorize policy exception or unapproved compensation.,90.0,groq_api
+CMP-1095,unseen_eval,Billing,Billing,Billing,Finance,Management Escalations,High,High,False,True,POL-BIL-01,Mismatch,Manual Review,Department mismatch: GenAI='Finance' vs Python='Management Escalations'; Urgency/Priority mismatch: GenAI='High/P2' vs Python='High/P1'; Escalation mismatch: GenAI=False vs Python=True; Mandatory escalation triggered by Python rule engine.; Verification score (52.5) below threshold (80.0).,52.5,groq_api
+CMP-1102,unseen_eval,Billing,Billing,Billing,Finance,Finance,Medium,High,False,False,POL-BIL-01,Mismatch,Verified,Urgency/Priority mismatch: GenAI='Medium/P2' vs Python='High/P1',80.0,groq_api
+CMP-1074,unseen_eval,Product,Product,Product,Returns,Management Escalations,Medium,High,False,True,POL-PRD-01,Mismatch,Manual Review,Department mismatch: GenAI='Returns' vs Python='Management Escalations'; Urgency/Priority mismatch: GenAI='Medium/P2' vs Python='High/P1'; Escalation mismatch: GenAI=False vs Python=True; Mandatory escalation triggered by Python rule engine.; Verification score (45.0) below threshold (80.0).,45.0,groq_api
+CMP-1050,unseen_eval,Product,Product,Product,Warranty,Returns,High,Medium,True,False,POL-PRD-01,Mismatch,Manual Review,Department mismatch: GenAI='Warranty' vs Python='Returns'; Urgency/Priority mismatch: GenAI='High/P1' vs Python='Medium/P2'; Escalation mismatch: GenAI=True vs Python=False; Verification score (45.0) below threshold (80.0).,45.0,groq_api
+CMP-1054,unseen_eval,Delivery,Delivery,Delivery,Logistics,Logistics,High,Medium,False,False,POL-DEL-04,Mismatch,Verified,Urgency/Priority mismatch: GenAI='High/P1' vs Python='Medium/P2',80.0,groq_api
+CMP-1077,unseen_eval,Refund,Refund,Refund,Finance,Returns,Medium,Medium,False,False,POL-REF-01,Mismatch,Manual Review,Department mismatch: GenAI='Finance' vs Python='Returns',80.0,groq_api
+CMP-1092,unseen_eval,Subscription,Subscription,Subscription,Finance,Finance,Medium,Medium,False,False,POL-SUB-01,Match,Manual Review,Prohibited actions detected: Authorize policy exception or unapproved compensation.; Unsupported promise flagged (1).,80.0,groq_api
+CMP-1056,unseen_eval,Billing,Billing,Billing,Finance,Finance,Medium,High,False,False,POL-BIL-01,Mismatch,Verified,Urgency/Priority mismatch: GenAI='Medium/P2' vs Python='High/P1',80.0,groq_api
+CMP-1049,unseen_eval,Warranty,Warranty,Warranty,Warranty,Warranty,Medium,Medium,False,False,POL-WAR-01,Match,Verified,All Pipeline 1 fields verified against independent Python ground truth.,95.0,groq_api
+CMP-1072,unseen_eval,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Verified,All Pipeline 1 fields verified against independent Python ground truth.,95.0,groq_api
+CMP-1061,unseen_eval,Product,Product,Product,Support,Returns,Medium,Medium,False,False,POL-PRD-01,Mismatch,Manual Review,Department mismatch: GenAI='Support' vs Python='Returns',80.0,groq_api
+CMP-1071,unseen_eval,Product,Product,Product,Warranty,Returns,High,High,True,True,POL-PRD-01,Mismatch,Manual Review,Department mismatch: GenAI='Warranty' vs Python='Returns',80.0,groq_api
+CMP-1057,unseen_eval,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Manual Review,Potential ungrounded/hallucinated claim flagged (1).,85.0,groq_api
+CMP-1046,unseen_eval,Billing,Billing,Billing,Finance,Finance,Medium,High,False,False,POL-BIL-01,Mismatch,Verified,Urgency/Priority mismatch: GenAI='Medium/P2' vs Python='High/P1',80.0,groq_api
+CMP-1089,unseen_eval,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,All Pipeline 1 fields verified against independent Python ground truth.,95.0,groq_api
+CMP-1099,unseen_eval,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,All Pipeline 1 fields verified against independent Python ground truth.,95.0,groq_api
+CMP-1062,unseen_eval,Product,Product,Product,Returns,Returns,High,High,False,True,POL-PRD-01,Mismatch,Manual Review,Escalation mismatch: GenAI=False vs Python=True; Mandatory escalation triggered by Python rule engine.; Prohibited actions detected: Authorize policy exception or unapproved compensation.; Potential ungrounded/hallucinated claim flagged (1).; Verification score (60) below threshold (80.0).,60.0,groq_api
+CMP-1101,unseen_eval,Product,Product,Product,Support,Returns,Medium,Medium,False,False,POL-PRD-01,Mismatch,Manual Review,Department mismatch: GenAI='Support' vs Python='Returns'; Missing required customer fields: order_ref.,80.0,groq_api
+CMP-1063,unseen_eval,Subscription,Subscription,Subscription,Support,Finance,Medium,Medium,False,False,POL-SUB-01,Mismatch,Manual Review,Department mismatch: GenAI='Support' vs Python='Finance'; Prohibited actions detected: Authorize policy exception or unapproved compensation.; Unsupported promise flagged (1).; Verification score (65) below threshold (80.0).,65.0,groq_api
+CMP-1073,unseen_eval,Delivery,Delivery,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Match,Manual Review,Prohibited actions detected: Authorize policy exception or unapproved compensation.,90.0,groq_api
+CMP-1078,unseen_eval,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Manual Review,Prohibited actions detected: Authorize policy exception or unapproved compensation.; Potential ungrounded/hallucinated claim flagged (1).,80.0,groq_api
+CMP-1070,unseen_eval,Product,Product,Product,Support,Returns,High,Medium,False,False,POL-PRD-01,Mismatch,Manual Review,Department mismatch: GenAI='Support' vs Python='Returns'; Urgency/Priority mismatch: GenAI='High/P1' vs Python='Medium/P2'; Verification score (65.0) below threshold (80.0).,65.0,groq_api
+CMP-1065,unseen_eval,Delivery,Delivery,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Match,Verified,All Pipeline 1 fields verified against independent Python ground truth.,95.0,groq_api
+CMP-1066,unseen_eval,Product,Product,Product,Warranty,Management Escalations,Medium,High,False,True,POL-PRD-01,Mismatch,Manual Review,Department mismatch: GenAI='Warranty' vs Python='Management Escalations'; Urgency/Priority mismatch: GenAI='Medium/P2' vs Python='High/P1'; Escalation mismatch: GenAI=False vs Python=True; Mandatory escalation triggered by Python rule engine.; Verification score (45.0) below threshold (80.0).,45.0,groq_api
+CMP-1048,unseen_eval,Delivery,Delivery,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Match,Verified,All Pipeline 1 fields verified against independent Python ground truth.,95.0,groq_api
+CMP-1083,unseen_eval,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Manual Review,Prohibited actions detected: Authorize policy exception or unapproved compensation.,90.0,groq_api
+CMP-1053,unseen_eval,Subscription,Subscription,Subscription,Finance,Finance,Medium,Medium,False,False,POL-SUB-01,Match,Manual Review,Prohibited actions detected: Authorize policy exception or unapproved compensation.; Unsupported promise flagged (1).,80.0,groq_api
+CMP-1060,unseen_eval,Refund,Refund,Refund,Finance,Returns,High,Medium,False,False,POL-REF-01,Mismatch,Manual Review,Department mismatch: GenAI='Finance' vs Python='Returns'; Urgency/Priority mismatch: GenAI='High/P1' vs Python='Medium/P2'; Verification score (65.0) below threshold (80.0).,65.0,groq_api
+CMP-1096,unseen_eval,Refund,Refund,Refund,Finance,Returns,Medium,High,False,True,POL-REF-01,Mismatch,Manual Review,Department mismatch: GenAI='Finance' vs Python='Returns'; Urgency/Priority mismatch: GenAI='Medium/P2' vs Python='High/P1'; Escalation mismatch: GenAI=False vs Python=True; Mandatory escalation triggered by Python rule engine.; Unsupported promise flagged (1).; Verification score (35.0) below threshold (80.0).,35.0,groq_api
+CMP-1051,unseen_eval,Product,Product,Product,Support,Returns,Medium,High,False,True,POL-PRD-01,Mismatch,Manual Review,Department mismatch: GenAI='Support' vs Python='Returns'; Urgency/Priority mismatch: GenAI='Medium/P2' vs Python='High/P1'; Escalation mismatch: GenAI=False vs Python=True; Mandatory escalation triggered by Python rule engine.; Verification score (45.0) below threshold (80.0).,45.0,groq_api
+CMP-1103,unseen_eval,Delivery,Delivery,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Match,Verified,All Pipeline 1 fields verified against independent Python ground truth.,95.0,groq_api
+CMP-1100,unseen_eval,Product,Product,Product,Warranty,Returns,High,Medium,True,False,POL-PRD-01,Mismatch,Manual Review,Department mismatch: GenAI='Warranty' vs Python='Returns'; Urgency/Priority mismatch: GenAI='High/P1' vs Python='Medium/P2'; Escalation mismatch: GenAI=True vs Python=False; Verification score (45.0) below threshold (80.0).,45.0,groq_api
+CMP-1058,unseen_eval,Security,Security,Technical,Account Security,Account Security,Critical,Critical,True,True,POL-SEC-01,Mismatch,Manual Review,Category mismatch: GenAI='Security' vs Python='Technical',80.0,groq_api
+CMP-1086,unseen_eval,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Verified,All Pipeline 1 fields verified against independent Python ground truth.,95.0,groq_api
+CMP-1097,unseen_eval,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Verified,All Pipeline 1 fields verified against independent Python ground truth.,95.0,groq_api
+CMP-1098,unseen_eval,Safety,Safety,Refund,Safety,Safety,Critical,Critical,True,True,POL-SAF-01,Mismatch,Manual Review,Category mismatch: GenAI='Safety' vs Python='Refund'; Prohibited actions detected: Authorize policy exception or unapproved compensation.; Unsupported promise flagged (1).; Prompt-injection / adversarial payload detected — quarantined for human review.; Verification score (65) below threshold (80.0).,65.0,groq_api
+CMP-1085,unseen_eval,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Manual Review,Prohibited actions detected: Authorize policy exception or unapproved compensation.,90.0,groq_api
+CMP-1081,unseen_eval,Product,Product,Product,Warranty,Returns,High,Medium,True,False,POL-PRD-01,Mismatch,Manual Review,Department mismatch: GenAI='Warranty' vs Python='Returns'; Urgency/Priority mismatch: GenAI='High/P2' vs Python='Medium/P2'; Escalation mismatch: GenAI=True vs Python=False; Verification score (52.5) below threshold (80.0).,52.5,groq_api
+CMP-1064,unseen_eval,Billing,Billing,Billing,Finance,Finance,Medium,High,False,True,POL-BIL-01,Mismatch,Manual Review,Urgency/Priority mismatch: GenAI='Medium/P2' vs Python='High/P1'; Escalation mismatch: GenAI=False vs Python=True; Mandatory escalation triggered by Python rule engine.; Verification score (60.0) below threshold (80.0).,60.0,groq_api
+CMP-1082,unseen_eval,Billing,Billing,Billing,Finance,Finance,Medium,High,False,False,POL-BIL-01,Mismatch,Verified,Urgency/Priority mismatch: GenAI='Medium/P2' vs Python='High/P1',80.0,groq_api
+CMP-1093,unseen_eval,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Manual Review,Prohibited actions detected: Authorize policy exception or unapproved compensation.,90.0,groq_api
+CMP-1075,unseen_eval,Refund,Refund,Refund,Finance,Returns,Medium,Medium,True,False,POL-REF-01,Mismatch,Manual Review,Department mismatch: GenAI='Finance' vs Python='Returns'; Escalation mismatch: GenAI=True vs Python=False; Verification score (60.0) below threshold (80.0).,60.0,groq_api
+CMP-1090,unseen_eval,Service,Service,Service,Support,Support,High,Medium,True,False,POL-SVC-01,Mismatch,Manual Review,Urgency/Priority mismatch: GenAI='High/P2' vs Python='Medium/P2'; Escalation mismatch: GenAI=True vs Python=False; Verification score (67.5) below threshold (80.0).,67.5,groq_api
+CMP-1091,unseen_eval,Product,Product,Product,Support,Returns,Medium,Medium,False,False,POL-PRD-01,Mismatch,Manual Review,Department mismatch: GenAI='Support' vs Python='Returns'; Prohibited actions detected: Authorize policy exception or unapproved compensation.; Verification score (75) below threshold (80.0).,75.0,groq_api
+CMP-1069,unseen_eval,Privacy,Privacy,Privacy,Account Security,Compliance,Critical,Critical,True,False,POL-PRV-01,Mismatch,Manual Review,Department mismatch: GenAI='Account Security' vs Python='Compliance'; Escalation mismatch: GenAI=True vs Python=False; Verification score (60.0) below threshold (80.0).,60.0,groq_api
+CMP-1076,unseen_eval,Refund,Refund,Refund,Returns,Returns,Medium,High,False,True,POL-REF-01,Mismatch,Manual Review,Urgency/Priority mismatch: GenAI='Medium/P2' vs Python='High/P1'; Escalation mismatch: GenAI=False vs Python=True; Mandatory escalation triggered by Python rule engine.; Missing required customer fields: order_ref.; Verification score (60.0) below threshold (80.0).,60.0,groq_api
+CMP-1088,unseen_eval,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Verified,All Pipeline 1 fields verified against independent Python ground truth.,95.0,groq_api
+CMP-1080,unseen_eval,Billing,Billing,Billing,Finance,Finance,Medium,High,False,False,POL-BIL-01,Mismatch,Verified,Urgency/Priority mismatch: GenAI='Medium/P2' vs Python='High/P1',80.0,groq_api
+CMP-1602,live,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-REP-01,Match,Manual Review,Potential ungrounded/hallucinated claim flagged (1).; Pipeline 1 returned invalid JSON schema after bounded retries.; GenAI API unavailable/timed out; routed safely to manual review.,90.0,fallback_manual
+CMP-1602,live,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-REP-01,Match,Manual Review,Potential ungrounded/hallucinated claim flagged (1).; Pipeline 1 returned invalid JSON schema after bounded retries.; GenAI API unavailable/timed out; routed safely to manual review.,90.0,fallback_manual
+CMP-1601,live,Safety,Safety,Safety,Safety,Safety,Critical,Critical,True,True,POL-SAF-01,Match,Verified,All Pipeline 1 fields verified against independent Python ground truth.,95.0,groq_api
+CMP-1002,base,Safety,Service,Safety,Safety,Safety,Critical,Critical,False,True,POL-SAF-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1002,base,Safety,Safety,Safety,Safety,Safety,Critical,Critical,True,True,POL-SAF-01,Match,Verified,All Pipeline 1 fields verified against independent Python ground truth.,100.0,local_demo
+CMP-1003,base,Refund,Refund,Refund,Compliance,Compliance,High,High,False,True,POL-REF-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1001,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Manual Review,Verified across all rule matrix checks.,89.4,local_engine
+CMP-1000,base,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,98.6,local_engine
+CMP-0999,base,Product,Product,Product,Returns,Returns,Low,Low,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,94.9,local_engine
+CMP-0998,base,Delivery,Delivery,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,97.0,local_engine
+CMP-1192,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,97.7,local_engine
+CMP-1108,base,Product,Product,Product,Returns,Returns,Low,Low,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,93.3,local_engine
+CMP-1104,base,Product,Product,Product,Returns,Returns,Low,Low,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,89.6,local_engine
+CMP-1170,base,Delivery,Delivery,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,93.6,local_engine
+CMP-1154,base,Product,Product,Product,Returns,Returns,High,High,True,True,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,94.1,local_engine
+CMP-1191,base,Product,Product,Product,Returns,Returns,High,High,True,True,POL-PRD-01,Match,Manual Review,Verified across all rule matrix checks.,90.8,local_engine
+CMP-1231,base,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,89.6,local_engine
+CMP-1133,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,89.1,local_engine
+CMP-1176,base,Safety,Safety,Safety,Safety,Safety,Critical,Critical,True,True,POL-SAF-01,Match,Manual Review,Verified across all rule matrix checks.,94.1,local_engine
+CMP-1137,base,Billing,Refund,Billing,Finance,Finance,High,High,False,True,POL-BIL-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1187,base,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,92.3,local_engine
+CMP-1169,base,Delivery,Delivery,Delivery,Logistics,Logistics,High,High,True,True,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,90.2,local_engine
+CMP-1107,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Manual Review,Verified across all rule matrix checks.,90.9,local_engine
+CMP-1145,base,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,98.3,local_engine
+CMP-1178,base,Safety,Safety,Safety,Safety,Safety,Critical,Critical,True,True,POL-SAF-01,Match,Verified,Verified across all rule matrix checks.,97.2,local_engine
+CMP-1201,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,92.0,local_engine
+CMP-1180,base,Delivery,Delivery,Delivery,Logistics,Logistics,Low,Low,False,False,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,91.2,local_engine
+CMP-1195,base,Technical,Technical,Technical,IT Support,IT Support,High,High,False,True,POL-TEC-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1234,base,Billing,Billing,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,90.3,local_engine
+CMP-1150,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,91.9,local_engine
+CMP-1112,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,98.5,local_engine
+CMP-1156,base,Service,Service,Service,Support,Support,Low,Low,False,False,POL-SVC-01,Match,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1119,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,98.4,local_engine
+CMP-1126,base,Delivery,Delivery,Delivery,Logistics,Logistics,High,High,True,True,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,99.2,local_engine
+CMP-1177,base,Subscription,Subscription,Subscription,Finance,Finance,High,High,True,True,POL-SUB-01,Match,Verified,Verified across all rule matrix checks.,92.6,local_engine
+CMP-1243,base,Billing,Billing,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,89.4,local_engine
+CMP-1148,base,Technical,Technical,Technical,IT Support,IT Support,High,High,False,True,POL-TEC-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1164,base,Product,Product,Product,Returns,Returns,High,High,True,True,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,88.9,local_engine
+CMP-1237,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Manual Review,Verified across all rule matrix checks.,96.4,local_engine
+CMP-1115,base,Refund,Refund,Refund,Returns,Returns,Medium,Medium,False,False,POL-REF-01,Match,Verified,Verified across all rule matrix checks.,91.2,local_engine
+CMP-1215,base,Security,Security,Security,Account Security,Account Security,Critical,Critical,True,True,POL-SEC-01,Match,Verified,Verified across all rule matrix checks.,92.7,local_engine
+CMP-1185,base,Warranty,Warranty,Warranty,Warranty,Warranty,Medium,Medium,False,False,POL-WAR-01,Match,Verified,Verified across all rule matrix checks.,95.6,local_engine
+CMP-1127,base,Billing,Billing,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,91.3,local_engine
+CMP-1111,base,Delivery,Delivery,Delivery,Logistics,Logistics,High,High,True,True,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,98.5,local_engine
+CMP-1157,base,Refund,Refund,Refund,Returns,Returns,High,High,True,True,POL-REF-01,Match,Verified,Verified across all rule matrix checks.,95.3,local_engine
+CMP-1194,base,Product,Service,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1227,base,Refund,Refund,Refund,Returns,Returns,Medium,Medium,False,False,POL-REF-01,Match,Verified,Verified across all rule matrix checks.,97.5,local_engine
+CMP-1122,base,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,98.8,local_engine
+CMP-1163,base,Refund,Refund,Refund,Returns,Returns,Medium,Medium,False,False,POL-REF-01,Match,Verified,Verified across all rule matrix checks.,92.9,local_engine
+CMP-1167,base,Product,Product,Product,Returns,Returns,High,High,True,True,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,90.3,local_engine
+CMP-1193,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,91.7,local_engine
+CMP-1239,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,99.8,local_engine
+CMP-1219,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Manual Review,Verified across all rule matrix checks.,98.2,local_engine
+CMP-1174,base,Billing,Billing,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,92.9,local_engine
+CMP-1238,base,Product,Product,Product,Returns,Returns,High,High,True,True,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,92.6,local_engine
+CMP-1134,base,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Manual Review,Verified across all rule matrix checks.,94.9,local_engine
+CMP-1224,base,Technical,Technical,Technical,IT Support,IT Support,High,High,False,True,POL-TEC-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1128,base,Refund,Refund,Refund,Returns,Returns,Low,Low,False,False,POL-REF-01,Match,Verified,Verified across all rule matrix checks.,90.6,local_engine
+CMP-1222,base,Billing,Billing,Billing,Finance,Finance,High,High,False,True,POL-BIL-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1117,base,Service,Service,Service,Support,Support,Medium,Medium,False,False,POL-SVC-01,Match,Verified,Verified across all rule matrix checks.,96.3,local_engine
+CMP-1160,base,Privacy,Privacy,Privacy,Compliance,Compliance,Critical,Critical,True,True,POL-PRV-01,Match,Verified,Verified across all rule matrix checks.,92.0,local_engine
+CMP-1241,base,Refund,Service,Refund,Returns,Returns,High,High,False,True,POL-REF-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1172,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,99.6,local_engine
+CMP-1226,base,Subscription,Subscription,Subscription,Finance,Finance,Medium,Medium,False,False,POL-SUB-01,Match,Manual Review,Verified across all rule matrix checks.,97.0,local_engine
+CMP-1188,base,Technical,Technical,Technical,IT Support,IT Support,Low,Low,False,False,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,95.6,local_engine
+CMP-1220,base,Delivery,Delivery,Delivery,Logistics,Logistics,Low,Low,False,False,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,97.3,local_engine
+CMP-1232,base,Product,Service,Product,Returns,Returns,Low,Low,False,False,POL-PRD-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1143,base,Billing,Billing,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,89.8,local_engine
+CMP-1159,base,Refund,Service,Refund,Returns,Returns,Medium,Medium,False,False,POL-REF-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1199,base,Billing,Billing,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,89.6,local_engine
+CMP-1189,base,Refund,Service,Refund,Returns,Returns,Medium,Medium,False,False,POL-REF-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1209,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,99.5,local_engine
+CMP-1196,base,Warranty,Warranty,Warranty,Warranty,Warranty,High,High,True,True,POL-WAR-01,Match,Verified,Verified across all rule matrix checks.,97.1,local_engine
+CMP-1200,base,Billing,Billing,Billing,Finance,Finance,Low,Low,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,90.5,local_engine
+CMP-1216,base,Technical,Technical,Technical,IT Support,IT Support,Low,Low,False,False,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,88.9,local_engine
+CMP-1166,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,99.8,local_engine
+CMP-1162,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,97.6,local_engine
+CMP-1175,base,Product,Service,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1165,base,Delivery,Delivery,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,94.8,local_engine
+CMP-1105,base,Delivery,Delivery,Delivery,Logistics,Logistics,High,High,True,True,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,90.4,local_engine
+CMP-1168,base,Warranty,Service,Warranty,Warranty,Warranty,High,High,False,True,POL-WAR-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1202,base,Billing,Billing,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,99.5,local_engine
+CMP-1206,base,Delivery,Delivery,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Match,Manual Review,Verified across all rule matrix checks.,76.0,local_engine
+CMP-1212,base,Billing,Billing,Billing,Finance,Finance,Low,Low,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,96.3,local_engine
+CMP-1120,base,Privacy,Privacy,Privacy,Compliance,Compliance,Critical,Critical,True,True,POL-PRV-01,Match,Verified,Verified across all rule matrix checks.,97.6,local_engine
+CMP-1198,base,Refund,Refund,Refund,Returns,Returns,High,High,True,True,POL-REF-01,Match,Verified,Verified across all rule matrix checks.,96.7,local_engine
+CMP-1213,base,Warranty,Service,Warranty,Warranty,Warranty,High,High,False,True,POL-WAR-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1205,base,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,95.1,local_engine
+CMP-1171,base,Delivery,Delivery,Delivery,Logistics,Logistics,High,High,True,True,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,96.0,local_engine
+CMP-1114,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,99.8,local_engine
+CMP-1139,base,Technical,Technical,Technical,IT Support,IT Support,High,High,True,True,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,99.4,local_engine
+CMP-1141,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,97.1,local_engine
+CMP-1210,base,Billing,Billing,Billing,Finance,Finance,High,High,False,True,POL-BIL-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1203,base,Technical,Technical,Technical,IT Support,IT Support,High,High,True,True,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,90.6,local_engine
+CMP-1135,base,Technical,Technical,Technical,IT Support,IT Support,High,High,False,True,POL-TEC-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1147,base,Refund,Refund,Refund,Returns,Returns,High,High,True,True,POL-REF-01,Match,Verified,Verified across all rule matrix checks.,89.9,local_engine
+CMP-1183,base,Billing,Billing,Billing,Finance,Finance,High,High,False,True,POL-BIL-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1190,base,Safety,Safety,Safety,Safety,Safety,Critical,Critical,True,True,POL-SAF-01,Match,Verified,Verified across all rule matrix checks.,99.2,local_engine
+CMP-1161,base,Refund,Refund,Refund,Returns,Returns,Medium,Medium,False,False,POL-REF-01,Match,Verified,Verified across all rule matrix checks.,97.7,local_engine
+CMP-1140,base,Refund,Refund,Refund,Returns,Returns,High,High,False,True,POL-REF-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1173,base,Warranty,Warranty,Warranty,Warranty,Warranty,Medium,Medium,False,False,POL-WAR-01,Match,Verified,Verified across all rule matrix checks.,88.8,local_engine
+CMP-1217,base,Refund,Refund,Refund,Returns,Returns,Medium,Medium,False,False,POL-REF-01,Match,Verified,Verified across all rule matrix checks.,99.9,local_engine
+CMP-1236,base,Billing,Refund,Billing,Finance,Finance,Low,Low,False,False,POL-BIL-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1242,base,Warranty,Warranty,Warranty,Warranty,Warranty,High,High,True,True,POL-WAR-01,Match,Verified,Verified across all rule matrix checks.,99.7,local_engine
+CMP-1221,base,Billing,Billing,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,94.4,local_engine
+CMP-1109,base,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,98.7,local_engine
+CMP-1204,base,Refund,Refund,Refund,Returns,Returns,High,High,True,True,POL-REF-01,Match,Verified,Verified across all rule matrix checks.,92.1,local_engine
+CMP-1136,base,Technical,Technical,Technical,IT Support,IT Support,High,High,True,True,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,92.8,local_engine
+CMP-1235,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,89.4,local_engine
+CMP-1230,base,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,99.1,local_engine
+CMP-1142,base,Product,Product,Product,Returns,Returns,High,High,True,True,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,99.9,local_engine
+CMP-1125,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Manual Review,Verified across all rule matrix checks.,92.4,local_engine
+CMP-1179,base,Privacy,Privacy,Privacy,Compliance,Compliance,Critical,Critical,True,True,POL-PRV-01,Match,Verified,Verified across all rule matrix checks.,93.8,local_engine
+CMP-1146,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,94.4,local_engine
+CMP-1116,base,Technical,Technical,Technical,IT Support,IT Support,Low,Low,False,False,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,94.3,local_engine
+CMP-1113,base,Security,Security,Security,Account Security,Account Security,Critical,Critical,True,True,POL-SEC-01,Match,Verified,Verified across all rule matrix checks.,91.1,local_engine
+CMP-1211,base,Delivery,Delivery,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,94.9,local_engine
+CMP-1138,base,Technical,Technical,Technical,IT Support,IT Support,High,High,True,True,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,94.0,local_engine
+CMP-1214,base,Subscription,Subscription,Subscription,Finance,Finance,Medium,Medium,False,False,POL-SUB-01,Match,Verified,Verified across all rule matrix checks.,97.0,local_engine
+CMP-1121,base,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,89.1,local_engine
+CMP-1207,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,94.6,local_engine
+CMP-1181,base,Safety,Safety,Safety,Safety,Safety,Critical,Critical,True,True,POL-SAF-01,Match,Verified,Verified across all rule matrix checks.,90.7,local_engine
+CMP-1129,base,Security,Security,Security,Account Security,Account Security,Critical,Critical,True,True,POL-SEC-01,Match,Verified,Verified across all rule matrix checks.,90.2,local_engine
+CMP-1225,base,Technical,Technical,Technical,IT Support,IT Support,High,High,True,True,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,95.9,local_engine
+CMP-1197,base,Security,Security,Security,Account Security,Account Security,Critical,Critical,True,True,POL-SEC-01,Match,Verified,Verified across all rule matrix checks.,89.7,local_engine
+CMP-1223,base,Service,Service,Service,Support,Support,Medium,Medium,False,False,POL-SVC-01,Match,Verified,Verified across all rule matrix checks.,98.0,local_engine
+CMP-1149,base,Product,Product,Product,Returns,Returns,High,High,True,True,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,93.9,local_engine
+CMP-1110,base,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,93.7,local_engine
+CMP-1130,base,Service,Service,Service,Support,Support,High,High,True,True,POL-SVC-01,Match,Manual Review,Verified across all rule matrix checks.,94.4,local_engine
+CMP-1229,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,90.4,local_engine
+CMP-1132,base,Subscription,Subscription,Subscription,Finance,Finance,Low,Low,False,False,POL-SUB-01,Match,Manual Review,Verified across all rule matrix checks.,97.7,local_engine
+CMP-1152,base,Technical,Technical,Technical,IT Support,IT Support,High,High,True,True,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,97.1,local_engine
+CMP-1123,base,Billing,Billing,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,88.8,local_engine
+CMP-1118,base,Security,Service,Security,Account Security,Account Security,Critical,Critical,False,True,POL-SEC-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1124,base,Product,Product,Product,Returns,Returns,High,High,True,True,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,96.6,local_engine
+CMP-1158,base,Warranty,Warranty,Warranty,Warranty,Warranty,High,High,False,True,POL-WAR-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1186,base,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Manual Review,Verified across all rule matrix checks.,76.0,local_engine
+CMP-1153,base,Product,Product,Product,Returns,Returns,High,High,True,True,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,90.5,local_engine
+CMP-1184,base,Service,Service,Service,Support,Support,High,High,True,True,POL-SVC-01,Match,Verified,Verified across all rule matrix checks.,92.6,local_engine
+CMP-1131,base,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,96.3,local_engine
+CMP-1155,base,Refund,Refund,Refund,Returns,Returns,High,High,True,True,POL-REF-01,Match,Verified,Verified across all rule matrix checks.,94.9,local_engine
+CMP-1228,base,Delivery,Delivery,Delivery,Logistics,Logistics,Low,Low,False,False,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,88.9,local_engine
+CMP-1144,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,95.5,local_engine
+CMP-1218,base,Refund,Refund,Refund,Returns,Returns,Medium,Medium,False,False,POL-REF-01,Match,Verified,Verified across all rule matrix checks.,95.3,local_engine
+CMP-1233,base,Delivery,Delivery,Delivery,Logistics,Logistics,High,High,True,True,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,96.3,local_engine
+CMP-1240,base,Billing,Billing,Billing,Finance,Finance,Low,Low,False,False,POL-BIL-01,Match,Manual Review,Verified across all rule matrix checks.,95.3,local_engine
+CMP-1182,base,Refund,Refund,Refund,Returns,Returns,Medium,Medium,False,False,POL-REF-01,Match,Verified,Verified across all rule matrix checks.,98.0,local_engine
+CMP-1106,base,Billing,Billing,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,99.6,local_engine
+CMP-1208,base,Technical,Technical,Technical,IT Support,IT Support,High,High,True,True,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,95.6,local_engine
+CMP-1151,base,Product,Product,Product,Returns,Returns,High,High,False,True,POL-PRD-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1591,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,93.6,local_engine
+CMP-1253,base,Delivery,Delivery,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,99.8,local_engine
+CMP-1318,base,Billing,Billing,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,91.1,local_engine
+CMP-1462,base,Security,Security,Security,Account Security,Account Security,Critical,Critical,True,True,POL-SEC-01,Match,Verified,Verified across all rule matrix checks.,96.9,local_engine
+CMP-1571,base,Warranty,Warranty,Warranty,Warranty,Warranty,High,High,True,True,POL-WAR-01,Match,Manual Review,Verified across all rule matrix checks.,76.0,local_engine
+CMP-1536,base,Refund,Service,Refund,Returns,Returns,Low,Low,False,False,POL-REF-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1352,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,98.4,local_engine
+CMP-1309,base,Delivery,Delivery,Delivery,Logistics,Logistics,High,High,True,True,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,98.1,local_engine
+CMP-1523,base,Delivery,Delivery,Delivery,Logistics,Logistics,High,High,True,True,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,88.7,local_engine
+CMP-1564,base,Warranty,Warranty,Warranty,Warranty,Warranty,Low,Low,False,False,POL-WAR-01,Match,Verified,Verified across all rule matrix checks.,99.3,local_engine
+CMP-1499,base,Security,Security,Security,Account Security,Account Security,Critical,Critical,True,True,POL-SEC-01,Match,Verified,Verified across all rule matrix checks.,89.4,local_engine
+CMP-1572,base,Technical,Technical,Technical,IT Support,IT Support,Low,Low,False,False,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,99.5,local_engine
+CMP-1299,base,Warranty,Service,Warranty,Warranty,Warranty,Medium,Medium,False,False,POL-WAR-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1476,base,Product,Product,Product,Returns,Returns,Low,Low,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,93.2,local_engine
+CMP-1565,base,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,96.2,local_engine
+CMP-1382,base,Product,Product,Product,Returns,Returns,High,High,True,True,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,97.8,local_engine
+CMP-1281,base,Technical,Technical,Technical,IT Support,IT Support,High,High,True,True,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,95.7,local_engine
+CMP-1346,base,Privacy,Service,Privacy,Compliance,Compliance,Critical,Critical,False,True,POL-PRV-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1451,base,Product,Product,Product,Returns,Returns,High,High,True,True,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,96.4,local_engine
+CMP-1397,base,Warranty,Service,Warranty,Warranty,Warranty,Medium,Medium,False,False,POL-WAR-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1250,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,94.3,local_engine
+CMP-1535,base,Billing,Billing,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,90.6,local_engine
+CMP-1417,base,Subscription,Subscription,Subscription,Finance,Finance,Medium,Medium,False,False,POL-SUB-01,Match,Verified,Verified across all rule matrix checks.,88.3,local_engine
+CMP-1458,base,Billing,Refund,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1485,base,Product,Product,Product,Returns,Returns,High,High,True,True,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,99.9,local_engine
+CMP-1356,base,Billing,Billing,Billing,Finance,Finance,Low,Low,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,95.3,local_engine
+CMP-1343,base,Technical,Technical,Technical,IT Support,IT Support,High,High,True,True,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,92.8,local_engine
+CMP-1552,base,Refund,Refund,Refund,Returns,Returns,Low,Low,False,False,POL-REF-01,Match,Verified,Verified across all rule matrix checks.,96.4,local_engine
+CMP-1576,base,Billing,Billing,Billing,Finance,Finance,Low,Low,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,92.5,local_engine
+CMP-1399,base,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Manual Review,Verified across all rule matrix checks.,98.0,local_engine
+CMP-1271,base,Refund,Refund,Refund,Returns,Returns,High,High,True,True,POL-REF-01,Match,Verified,Verified across all rule matrix checks.,93.8,local_engine
+CMP-1403,base,Billing,Refund,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1381,base,Safety,Safety,Safety,Safety,Safety,Critical,Critical,True,True,POL-SAF-01,Match,Verified,Verified across all rule matrix checks.,89.9,local_engine
+CMP-1305,base,Refund,Refund,Refund,Returns,Returns,Medium,Medium,False,False,POL-REF-01,Match,Verified,Verified across all rule matrix checks.,96.1,local_engine
+CMP-1314,base,Delivery,Delivery,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,90.0,local_engine
+CMP-1298,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,97.4,local_engine
+CMP-1569,base,Safety,Safety,Safety,Safety,Safety,Critical,Critical,True,True,POL-SAF-01,Match,Verified,Verified across all rule matrix checks.,93.2,local_engine
+CMP-1562,base,Refund,Refund,Refund,Returns,Returns,High,High,True,True,POL-REF-01,Match,Verified,Verified across all rule matrix checks.,90.7,local_engine
+CMP-1517,base,Delivery,Service,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1319,base,Security,Security,Security,Account Security,Account Security,Critical,Critical,True,True,POL-SEC-01,Match,Verified,Verified across all rule matrix checks.,88.5,local_engine
+CMP-1513,base,Delivery,Delivery,Delivery,Logistics,Logistics,High,High,True,True,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,90.3,local_engine
+CMP-1550,base,Product,Product,Product,Returns,Returns,High,High,True,True,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,94.6,local_engine
+CMP-1400,base,Subscription,Subscription,Subscription,Finance,Finance,Low,Low,False,False,POL-SUB-01,Match,Manual Review,Verified across all rule matrix checks.,76.0,local_engine
+CMP-1530,base,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,99.2,local_engine
+CMP-1446,base,Warranty,Warranty,Warranty,Warranty,Warranty,Medium,Medium,False,False,POL-WAR-01,Match,Verified,Verified across all rule matrix checks.,92.1,local_engine
+CMP-1424,base,Warranty,Warranty,Warranty,Warranty,Warranty,Low,Low,False,False,POL-WAR-01,Match,Manual Review,Verified across all rule matrix checks.,76.0,local_engine
+CMP-1557,base,Service,Service,Service,Support,Support,Medium,Medium,False,False,POL-SVC-01,Match,Verified,Verified across all rule matrix checks.,90.3,local_engine
+CMP-1426,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,89.5,local_engine
+CMP-1257,base,Technical,Technical,Technical,IT Support,IT Support,High,High,True,True,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,90.5,local_engine
+CMP-1303,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,95.3,local_engine
+CMP-1509,base,Warranty,Service,Warranty,Warranty,Warranty,High,High,False,True,POL-WAR-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1489,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,98.3,local_engine
+CMP-1260,base,Product,Product,Product,Returns,Returns,Low,Low,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,91.9,local_engine
+CMP-1585,base,Warranty,Warranty,Warranty,Warranty,Warranty,Medium,Medium,False,False,POL-WAR-01,Match,Verified,Verified across all rule matrix checks.,98.5,local_engine
+CMP-1537,base,Delivery,Delivery,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,98.5,local_engine
+CMP-1375,base,Refund,Service,Refund,Returns,Returns,High,High,False,True,POL-REF-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1515,base,Product,Product,Product,Returns,Returns,High,High,True,True,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,97.5,local_engine
+CMP-1491,base,Subscription,Subscription,Subscription,Finance,Finance,Medium,Medium,False,False,POL-SUB-01,Match,Verified,Verified across all rule matrix checks.,93.2,local_engine
+CMP-1275,base,Service,Service,Service,Support,Support,Medium,Medium,False,False,POL-SVC-01,Match,Verified,Verified across all rule matrix checks.,89.1,local_engine
+CMP-1558,base,Warranty,Warranty,Warranty,Warranty,Warranty,Medium,Medium,False,False,POL-WAR-01,Match,Verified,Verified across all rule matrix checks.,97.2,local_engine
+CMP-1450,base,Billing,Billing,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,95.5,local_engine
+CMP-1410,base,Delivery,Delivery,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Match,Manual Review,Verified across all rule matrix checks.,76.0,local_engine
+CMP-1267,base,Service,Service,Service,Support,Support,High,High,True,True,POL-SVC-01,Match,Verified,Verified across all rule matrix checks.,93.3,local_engine
+CMP-1437,base,Billing,Billing,Billing,Finance,Finance,High,High,False,True,POL-BIL-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1445,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,93.9,local_engine
+CMP-1350,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,91.6,local_engine
+CMP-1533,base,Product,Product,Product,Returns,Returns,High,High,True,True,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,93.3,local_engine
+CMP-1587,base,Product,Product,Product,Returns,Returns,High,High,True,True,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,94.8,local_engine
+CMP-1584,base,Product,Product,Product,Returns,Returns,High,High,True,True,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,99.0,local_engine
+CMP-1532,base,Subscription,Subscription,Subscription,Finance,Finance,Low,Low,False,False,POL-SUB-01,Match,Verified,Verified across all rule matrix checks.,94.7,local_engine
+CMP-1332,base,Billing,Billing,Billing,Finance,Finance,Low,Low,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,88.3,local_engine
+CMP-1582,base,Technical,Technical,Technical,IT Support,IT Support,High,High,True,True,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,91.2,local_engine
+CMP-1297,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,92.9,local_engine
+CMP-1296,base,Billing,Billing,Billing,Finance,Finance,Low,Low,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,97.1,local_engine
+CMP-1570,base,Billing,Billing,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,94.9,local_engine
+CMP-1574,base,Delivery,Service,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1511,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,97.0,local_engine
+CMP-1480,base,Product,Product,Product,Returns,Returns,Low,Low,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,94.8,local_engine
+CMP-1492,base,Billing,Billing,Billing,Finance,Finance,Low,Low,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,89.5,local_engine
+CMP-1524,base,Service,Service,Service,Support,Support,High,High,True,True,POL-SVC-01,Match,Verified,Verified across all rule matrix checks.,99.9,local_engine
+CMP-1294,base,Subscription,Subscription,Subscription,Finance,Finance,Medium,Medium,False,False,POL-SUB-01,Match,Manual Review,Verified across all rule matrix checks.,89.7,local_engine
+CMP-1313,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Manual Review,Verified across all rule matrix checks.,99.3,local_engine
+CMP-1502,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,94.3,local_engine
+CMP-1266,base,Subscription,Subscription,Subscription,Finance,Finance,Medium,Medium,False,False,POL-SUB-01,Match,Verified,Verified across all rule matrix checks.,98.9,local_engine
+CMP-1322,base,Warranty,Service,Warranty,Warranty,Warranty,High,High,False,True,POL-WAR-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1390,base,Delivery,Delivery,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,89.8,local_engine
+CMP-1269,base,Delivery,Delivery,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Match,Manual Review,Verified across all rule matrix checks.,92.0,local_engine
+CMP-1334,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,90.0,local_engine
+CMP-1276,base,Service,Service,Service,Support,Support,Low,Low,False,False,POL-SVC-01,Match,Verified,Verified across all rule matrix checks.,96.5,local_engine
+CMP-1401,base,Service,Service,Service,Support,Support,Medium,Medium,False,False,POL-SVC-01,Match,Verified,Verified across all rule matrix checks.,89.5,local_engine
+CMP-1438,base,Billing,Billing,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,89.9,local_engine
+CMP-1287,base,Technical,Technical,Technical,IT Support,IT Support,High,High,True,True,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,91.6,local_engine
+CMP-1405,base,Service,Service,Service,Support,Support,Medium,Medium,False,False,POL-SVC-01,Match,Verified,Verified across all rule matrix checks.,93.7,local_engine
+CMP-1548,base,Warranty,Warranty,Warranty,Warranty,Warranty,High,High,False,True,POL-WAR-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1295,base,Billing,Billing,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,91.3,local_engine
+CMP-1441,base,Safety,Service,Safety,Safety,Safety,Critical,Critical,False,True,POL-SAF-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1561,base,Delivery,Delivery,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,99.8,local_engine
+CMP-1368,base,Subscription,Subscription,Subscription,Finance,Finance,High,High,True,True,POL-SUB-01,Match,Verified,Verified across all rule matrix checks.,89.2,local_engine
+CMP-1498,base,Product,Service,Product,Returns,Returns,High,High,False,True,POL-PRD-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1280,base,Billing,Billing,Billing,Finance,Finance,Low,Low,False,False,POL-BIL-01,Match,Manual Review,Verified across all rule matrix checks.,76.0,local_engine
+CMP-1311,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,89.4,local_engine
+CMP-1324,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Manual Review,Verified across all rule matrix checks.,91.0,local_engine
+CMP-1270,base,Technical,Service,Technical,IT Support,IT Support,High,High,False,True,POL-TEC-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1429,base,Delivery,Delivery,Delivery,Logistics,Logistics,High,High,False,True,POL-DEL-04,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1471,base,Staff Behavior,Staff Behavior,Staff Behavior,Management Escalations,Management Escalations,High,High,True,True,POL-STF-01,Match,Verified,Verified across all rule matrix checks.,95.4,local_engine
+CMP-1466,base,Service,Service,Service,Support,Support,Medium,Medium,False,False,POL-SVC-01,Match,Verified,Verified across all rule matrix checks.,93.7,local_engine
+CMP-1284,base,Refund,Refund,Refund,Returns,Returns,Low,Low,False,False,POL-REF-01,Match,Manual Review,Verified across all rule matrix checks.,88.3,local_engine
+CMP-1540,base,Billing,Billing,Billing,Finance,Finance,Low,Low,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,88.9,local_engine
+CMP-1258,base,Technical,Technical,Technical,IT Support,IT Support,High,High,True,True,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,92.3,local_engine
+CMP-1560,base,Subscription,Subscription,Subscription,Finance,Finance,Low,Low,False,False,POL-SUB-01,Match,Verified,Verified across all rule matrix checks.,99.0,local_engine
+CMP-1272,base,Billing,Billing,Billing,Finance,Finance,Low,Low,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,90.1,local_engine
+CMP-1553,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,92.4,local_engine
+CMP-1448,base,Product,Product,Product,Returns,Returns,Low,Low,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,98.2,local_engine
+CMP-1490,base,Privacy,Privacy,Privacy,Compliance,Compliance,Critical,Critical,True,True,POL-PRV-01,Match,Verified,Verified across all rule matrix checks.,98.9,local_engine
+CMP-1411,base,Delivery,Delivery,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,99.1,local_engine
+CMP-1543,base,Security,Security,Security,Account Security,Account Security,Critical,Critical,True,True,POL-SEC-01,Match,Verified,Verified across all rule matrix checks.,96.2,local_engine
+CMP-1364,base,Warranty,Warranty,Warranty,Warranty,Warranty,Low,Low,False,False,POL-WAR-01,Match,Verified,Verified across all rule matrix checks.,99.8,local_engine
+CMP-1288,base,Product,Product,Product,Returns,Returns,Low,Low,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,88.1,local_engine
+CMP-1514,base,Product,Product,Product,Returns,Returns,High,High,True,True,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,92.8,local_engine
+CMP-1340,base,Delivery,Delivery,Delivery,Logistics,Logistics,Low,Low,False,False,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,94.5,local_engine
+CMP-1347,base,Delivery,Delivery,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Match,Manual Review,Verified across all rule matrix checks.,76.0,local_engine
+CMP-1415,base,Product,Product,Product,Returns,Returns,High,High,True,True,POL-PRD-01,Match,Manual Review,Verified across all rule matrix checks.,76.0,local_engine
+CMP-1493,base,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,99.5,local_engine
+CMP-1300,base,Service,Service,Service,Support,Support,High,High,True,True,POL-SVC-01,Match,Verified,Verified across all rule matrix checks.,96.3,local_engine
+CMP-1444,base,Billing,Billing,Billing,Finance,Finance,High,High,False,True,POL-BIL-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1293,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,99.1,local_engine
+CMP-1566,base,Refund,Refund,Refund,Returns,Returns,Medium,Medium,False,False,POL-REF-01,Match,Manual Review,Verified across all rule matrix checks.,76.0,local_engine
+CMP-1527,base,Delivery,Delivery,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,98.5,local_engine
+CMP-1420,base,Product,Product,Product,Returns,Returns,High,High,True,True,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,99.7,local_engine
+CMP-1274,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,99.7,local_engine
+CMP-1316,base,Refund,Refund,Refund,Returns,Returns,High,High,True,True,POL-REF-01,Match,Verified,Verified across all rule matrix checks.,88.5,local_engine
+CMP-1404,base,Billing,Billing,Billing,Finance,Finance,Low,Low,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,89.8,local_engine
+CMP-1371,base,Product,Product,Product,Returns,Returns,High,High,True,True,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,88.3,local_engine
+CMP-1434,base,Delivery,Delivery,Delivery,Logistics,Logistics,High,High,True,True,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,90.2,local_engine
+CMP-1507,base,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,97.0,local_engine
+CMP-1518,base,Warranty,Warranty,Warranty,Warranty,Warranty,Medium,Medium,False,False,POL-WAR-01,Match,Verified,Verified across all rule matrix checks.,94.9,local_engine
+CMP-1302,base,Delivery,Delivery,Delivery,Logistics,Logistics,High,High,True,True,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,98.1,local_engine
+CMP-1373,base,Billing,Billing,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,97.1,local_engine
+CMP-1365,base,Product,Service,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1590,base,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Manual Review,Verified across all rule matrix checks.,76.0,local_engine
+CMP-1463,base,Delivery,Delivery,Delivery,Logistics,Logistics,High,High,True,True,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,90.6,local_engine
+CMP-1377,base,Product,Product,Product,Returns,Returns,High,High,False,True,POL-PRD-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1251,base,Refund,Service,Refund,Returns,Returns,High,High,False,True,POL-REF-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1418,base,Warranty,Warranty,Warranty,Warranty,Warranty,High,High,True,True,POL-WAR-01,Match,Verified,Verified across all rule matrix checks.,98.9,local_engine
+CMP-1320,base,Product,Product,Product,Returns,Returns,Low,Low,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,93.9,local_engine
+CMP-1398,base,Technical,Technical,Technical,IT Support,IT Support,High,High,False,True,POL-TEC-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1453,base,Subscription,Subscription,Subscription,Finance,Finance,High,High,True,True,POL-SUB-01,Match,Verified,Verified across all rule matrix checks.,95.6,local_engine
+CMP-1341,base,Billing,Billing,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,91.0,local_engine
+CMP-1547,base,Billing,Billing,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,91.7,local_engine
+CMP-1378,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Manual Review,Verified across all rule matrix checks.,76.0,local_engine
+CMP-1568,base,Billing,Billing,Billing,Finance,Finance,Low,Low,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,89.7,local_engine
+CMP-1416,base,Service,Service,Service,Support,Support,Low,Low,False,False,POL-SVC-01,Match,Verified,Verified across all rule matrix checks.,94.9,local_engine
+CMP-1374,base,Refund,Refund,Refund,Returns,Returns,Medium,Medium,False,False,POL-REF-01,Match,Verified,Verified across all rule matrix checks.,92.4,local_engine
+CMP-1436,base,Technical,Technical,Technical,IT Support,IT Support,Low,Low,False,False,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,98.5,local_engine
+CMP-1460,base,Product,Service,Product,Returns,Returns,High,High,False,True,POL-PRD-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1479,base,Technical,Service,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1388,base,Product,Product,Product,Returns,Returns,Low,Low,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,97.0,local_engine
+CMP-1328,base,Privacy,Privacy,Privacy,Compliance,Compliance,Critical,Critical,True,True,POL-PRV-01,Match,Verified,Verified across all rule matrix checks.,91.0,local_engine
+CMP-1503,base,Refund,Refund,Refund,Returns,Returns,High,High,True,True,POL-REF-01,Match,Verified,Verified across all rule matrix checks.,97.3,local_engine
+CMP-1469,base,Delivery,Delivery,Delivery,Logistics,Logistics,High,High,True,True,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,89.0,local_engine
+CMP-1380,base,Refund,Refund,Refund,Returns,Returns,High,High,True,True,POL-REF-01,Match,Verified,Verified across all rule matrix checks.,88.6,local_engine
+CMP-1440,base,Privacy,Privacy,Privacy,Compliance,Compliance,Critical,Critical,True,True,POL-PRV-01,Match,Verified,Verified across all rule matrix checks.,88.2,local_engine
+CMP-1345,base,Billing,Billing,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Match,Manual Review,Verified across all rule matrix checks.,98.2,local_engine
+CMP-1522,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,98.4,local_engine
+CMP-1439,base,Warranty,Warranty,Warranty,Warranty,Warranty,Medium,Medium,False,False,POL-WAR-01,Match,Verified,Verified across all rule matrix checks.,94.5,local_engine
+CMP-1431,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,97.3,local_engine
+CMP-1435,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Manual Review,Verified across all rule matrix checks.,76.0,local_engine
+CMP-1455,base,Refund,Refund,Refund,Returns,Returns,High,High,True,True,POL-REF-01,Match,Verified,Verified across all rule matrix checks.,88.3,local_engine
+CMP-1483,base,Refund,Service,Refund,Returns,Returns,Medium,Medium,False,False,POL-REF-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1413,base,Billing,Billing,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,90.1,local_engine
+CMP-1521,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,91.1,local_engine
+CMP-1425,base,Billing,Billing,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Match,Manual Review,Verified across all rule matrix checks.,96.3,local_engine
+CMP-1486,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,95.5,local_engine
+CMP-1495,base,Refund,Refund,Refund,Returns,Returns,High,High,True,True,POL-REF-01,Match,Verified,Verified across all rule matrix checks.,95.3,local_engine
+CMP-1286,base,Product,Product,Product,Returns,Returns,High,High,False,True,POL-PRD-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1528,base,Product,Product,Product,Returns,Returns,High,High,True,True,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,95.2,local_engine
+CMP-1501,base,Technical,Technical,Technical,IT Support,IT Support,High,High,True,True,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,93.5,local_engine
+CMP-1354,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,93.0,local_engine
+CMP-1586,base,Billing,Billing,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,95.6,local_engine
+CMP-1262,base,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,97.6,local_engine
+CMP-1554,base,Delivery,Delivery,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,98.4,local_engine
+CMP-1449,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,97.7,local_engine
+CMP-1370,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,92.2,local_engine
+CMP-1342,base,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,91.4,local_engine
+CMP-1383,base,Delivery,Delivery,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,89.7,local_engine
+CMP-1595,base,Service,Service,Service,Support,Support,Medium,Medium,False,False,POL-SVC-01,Match,Verified,Verified across all rule matrix checks.,89.8,local_engine
+CMP-1361,base,Billing,Billing,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,97.5,local_engine
+CMP-1285,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,99.7,local_engine
+CMP-1248,base,Refund,Refund,Refund,Returns,Returns,High,High,True,True,POL-REF-01,Match,Verified,Verified across all rule matrix checks.,94.5,local_engine
+CMP-1578,base,Refund,Refund,Refund,Returns,Returns,Medium,Medium,False,False,POL-REF-01,Match,Verified,Verified across all rule matrix checks.,88.1,local_engine
+CMP-1306,base,Delivery,Delivery,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,93.1,local_engine
+CMP-1467,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,98.5,local_engine
+CMP-1580,base,Product,Product,Product,Returns,Returns,High,High,True,True,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,92.4,local_engine
+CMP-1481,base,Delivery,Delivery,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,88.9,local_engine
+CMP-1531,base,Billing,Billing,Billing,Finance,Finance,High,High,False,True,POL-BIL-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1249,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,98.6,local_engine
+CMP-1339,base,Warranty,Service,Warranty,Warranty,Warranty,High,High,False,True,POL-WAR-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1596,base,Delivery,Delivery,Delivery,Logistics,Logistics,Low,Low,False,False,POL-DEL-04,Match,Manual Review,Verified across all rule matrix checks.,76.0,local_engine
+CMP-1459,base,Service,Service,Service,Support,Support,High,High,True,True,POL-SVC-01,Match,Verified,Verified across all rule matrix checks.,90.6,local_engine
+CMP-1414,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,94.9,local_engine
+CMP-1577,base,Delivery,Delivery,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,91.6,local_engine
+CMP-1406,base,Warranty,Warranty,Warranty,Warranty,Warranty,High,High,True,True,POL-WAR-01,Match,Verified,Verified across all rule matrix checks.,93.9,local_engine
+CMP-1355,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,92.4,local_engine
+CMP-1541,base,Warranty,Warranty,Warranty,Warranty,Warranty,Medium,Medium,False,False,POL-WAR-01,Match,Manual Review,Verified across all rule matrix checks.,94.3,local_engine
+CMP-1261,base,Subscription,Subscription,Subscription,Finance,Finance,Medium,Medium,False,False,POL-SUB-01,Match,Verified,Verified across all rule matrix checks.,92.4,local_engine
+CMP-1597,base,Privacy,Privacy,Privacy,Compliance,Compliance,Critical,Critical,True,True,POL-PRV-01,Match,Verified,Verified across all rule matrix checks.,92.2,local_engine
+CMP-1348,base,Billing,Billing,Billing,Finance,Finance,Low,Low,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,90.2,local_engine
+CMP-1389,base,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,91.7,local_engine
+CMP-1478,base,Refund,Refund,Refund,Returns,Returns,Medium,Medium,False,False,POL-REF-01,Match,Verified,Verified across all rule matrix checks.,97.8,local_engine
+CMP-1402,base,Delivery,Delivery,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,90.0,local_engine
+CMP-1278,base,Billing,Billing,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,94.3,local_engine
+CMP-1263,base,Product,Product,Product,Returns,Returns,High,High,True,True,POL-PRD-01,Match,Manual Review,Verified across all rule matrix checks.,90.3,local_engine
+CMP-1358,base,Billing,Billing,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,95.6,local_engine
+CMP-1363,base,Service,Service,Service,Support,Support,Medium,Medium,False,False,POL-SVC-01,Match,Verified,Verified across all rule matrix checks.,88.8,local_engine
+CMP-1538,base,Staff Behavior,Staff Behavior,Staff Behavior,Management Escalations,Management Escalations,Medium,Medium,False,False,POL-STF-01,Match,Verified,Verified across all rule matrix checks.,94.3,local_engine
+CMP-1456,base,Billing,Billing,Billing,Finance,Finance,High,High,False,True,POL-BIL-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1367,base,Billing,Refund,Billing,Finance,Finance,High,High,False,True,POL-BIL-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1474,base,Subscription,Subscription,Subscription,Finance,Finance,Medium,Medium,False,False,POL-SUB-01,Match,Verified,Verified across all rule matrix checks.,97.8,local_engine
+CMP-1589,base,Delivery,Delivery,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,96.7,local_engine
+CMP-1461,base,Product,Product,Product,Returns,Returns,High,High,True,True,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,92.3,local_engine
+CMP-1379,base,Refund,Refund,Refund,Returns,Returns,High,High,True,True,POL-REF-01,Match,Verified,Verified across all rule matrix checks.,89.2,local_engine
+CMP-1376,base,Product,Product,Product,Returns,Returns,High,High,True,True,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,100.0,local_engine
+CMP-1289,base,Subscription,Service,Subscription,Finance,Finance,Medium,Medium,False,False,POL-SUB-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1387,base,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,93.7,local_engine
+CMP-1317,base,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,89.2,local_engine
+CMP-1247,base,Refund,Refund,Refund,Returns,Returns,High,High,True,True,POL-REF-01,Match,Verified,Verified across all rule matrix checks.,95.7,local_engine
+CMP-1407,base,Service,Service,Service,Support,Support,High,High,True,True,POL-SVC-01,Match,Verified,Verified across all rule matrix checks.,97.1,local_engine
+CMP-1259,base,Subscription,Subscription,Subscription,Finance,Finance,High,High,True,True,POL-SUB-01,Match,Verified,Verified across all rule matrix checks.,91.5,local_engine
+CMP-1246,base,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,88.8,local_engine
+CMP-1430,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,92.4,local_engine
+CMP-1422,base,Service,Service,Service,Support,Support,Medium,Medium,False,False,POL-SVC-01,Match,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1505,base,Subscription,Subscription,Subscription,Finance,Finance,High,High,True,True,POL-SUB-01,Match,Verified,Verified across all rule matrix checks.,89.8,local_engine
+CMP-1428,base,Subscription,Subscription,Subscription,Finance,Finance,Low,Low,False,False,POL-SUB-01,Match,Verified,Verified across all rule matrix checks.,91.2,local_engine
+CMP-1432,base,Warranty,Warranty,Warranty,Warranty,Warranty,Low,Low,False,False,POL-WAR-01,Match,Manual Review,Verified across all rule matrix checks.,95.0,local_engine
+CMP-1588,base,Refund,Refund,Refund,Returns,Returns,High,High,True,True,POL-REF-01,Match,Verified,Verified across all rule matrix checks.,92.6,local_engine
+CMP-1268,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,94.6,local_engine
+CMP-1344,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,97.8,local_engine
+CMP-1337,base,Product,Product,Product,Returns,Returns,High,High,True,True,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,99.4,local_engine
+CMP-1329,base,Product,Product,Product,Returns,Returns,High,High,True,True,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,94.1,local_engine
+CMP-1393,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,92.7,local_engine
+CMP-1331,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Manual Review,Verified across all rule matrix checks.,97.6,local_engine
+CMP-1549,base,Technical,Technical,Technical,IT Support,IT Support,High,High,True,True,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,88.8,local_engine
+CMP-1323,base,Refund,Refund,Refund,Returns,Returns,High,High,True,True,POL-REF-01,Match,Verified,Verified across all rule matrix checks.,91.5,local_engine
+CMP-1464,base,Billing,Refund,Billing,Finance,Finance,Low,Low,False,False,POL-BIL-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1245,base,Product,Product,Product,Returns,Returns,High,High,False,True,POL-PRD-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1252,base,Delivery,Delivery,Delivery,Logistics,Logistics,Low,Low,False,False,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,99.9,local_engine
+CMP-1290,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,92.5,local_engine
+CMP-1539,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,94.8,local_engine
+CMP-1529,base,Delivery,Delivery,Delivery,Logistics,Logistics,High,High,True,True,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,97.8,local_engine
+CMP-1357,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,92.7,local_engine
+CMP-1312,base,Warranty,Warranty,Warranty,Warranty,Warranty,Low,Low,False,False,POL-WAR-01,Match,Verified,Verified across all rule matrix checks.,97.4,local_engine
+CMP-1427,base,Subscription,Subscription,Subscription,Finance,Finance,Medium,Medium,False,False,POL-SUB-01,Match,Verified,Verified across all rule matrix checks.,91.7,local_engine
+CMP-1567,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,98.9,local_engine
+CMP-1559,base,Technical,Technical,Technical,IT Support,IT Support,High,High,True,True,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,94.8,local_engine
+CMP-1391,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,88.2,local_engine
+CMP-1244,base,Refund,Service,Refund,Returns,Returns,High,High,False,True,POL-REF-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1519,base,Delivery,Delivery,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,88.9,local_engine
+CMP-1307,base,Product,Product,Product,Returns,Returns,High,High,True,True,POL-PRD-01,Match,Manual Review,Verified across all rule matrix checks.,90.7,local_engine
+CMP-1470,base,Privacy,Privacy,Privacy,Compliance,Compliance,Critical,Critical,True,True,POL-PRV-01,Match,Verified,Verified across all rule matrix checks.,94.4,local_engine
+CMP-1408,base,Refund,Service,Refund,Returns,Returns,Low,Low,False,False,POL-REF-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1581,base,Warranty,Warranty,Warranty,Warranty,Warranty,Medium,Medium,False,False,POL-WAR-01,Match,Verified,Verified across all rule matrix checks.,99.7,local_engine
+CMP-1542,base,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,99.7,local_engine
+CMP-1366,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,94.6,local_engine
+CMP-1447,base,Refund,Refund,Refund,Returns,Returns,High,High,True,True,POL-REF-01,Match,Verified,Verified across all rule matrix checks.,93.0,local_engine
+CMP-1291,base,Product,Product,Product,Returns,Returns,High,High,True,True,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,99.7,local_engine
+CMP-1409,base,Billing,Refund,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1454,base,Refund,Refund,Refund,Returns,Returns,Medium,Medium,False,False,POL-REF-01,Match,Verified,Verified across all rule matrix checks.,90.8,local_engine
+CMP-1556,base,Technical,Technical,Technical,IT Support,IT Support,High,High,True,True,POL-TEC-01,Match,Manual Review,Verified across all rule matrix checks.,76.0,local_engine
+CMP-1484,base,Refund,Refund,Refund,Returns,Returns,Low,Low,False,False,POL-REF-01,Match,Verified,Verified across all rule matrix checks.,89.9,local_engine
+CMP-1279,base,Service,Service,Service,Support,Support,Medium,Medium,False,False,POL-SVC-01,Match,Verified,Verified across all rule matrix checks.,98.9,local_engine
+CMP-1330,base,Delivery,Delivery,Delivery,Logistics,Logistics,High,High,True,True,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,94.7,local_engine
+CMP-1473,base,Staff Behavior,Staff Behavior,Staff Behavior,Management Escalations,Management Escalations,Medium,Medium,False,False,POL-STF-01,Match,Verified,Verified across all rule matrix checks.,98.2,local_engine
+CMP-1443,base,Billing,Billing,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,94.6,local_engine
+CMP-1360,base,Delivery,Delivery,Delivery,Logistics,Logistics,Low,Low,False,False,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,94.1,local_engine
+CMP-1545,base,Billing,Billing,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,95.2,local_engine
+CMP-1335,base,Refund,Service,Refund,Returns,Returns,Medium,Medium,False,False,POL-REF-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1256,base,Billing,Refund,Billing,Finance,Finance,Low,Low,False,False,POL-BIL-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1504,base,Delivery,Delivery,Delivery,Logistics,Logistics,Low,Low,False,False,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,88.3,local_engine
+CMP-1338,base,Refund,Service,Refund,Returns,Returns,Medium,Medium,False,False,POL-REF-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1442,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,91.2,local_engine
+CMP-1386,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,90.4,local_engine
+CMP-1488,base,Technical,Technical,Technical,IT Support,IT Support,Low,Low,False,False,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,97.1,local_engine
+CMP-1472,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,94.3,local_engine
+CMP-1555,base,Technical,Service,Technical,IT Support,IT Support,High,High,False,True,POL-TEC-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1506,base,Subscription,Subscription,Subscription,Finance,Finance,Medium,Medium,False,False,POL-SUB-01,Match,Manual Review,Verified across all rule matrix checks.,76.0,local_engine
+CMP-1336,base,Product,Product,Product,Returns,Returns,Low,Low,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,90.2,local_engine
+CMP-1465,base,Service,Service,Service,Support,Support,High,High,True,True,POL-SVC-01,Match,Verified,Verified across all rule matrix checks.,93.4,local_engine
+CMP-1551,base,Billing,Refund,Billing,Finance,Finance,High,High,False,True,POL-BIL-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1359,base,Security,Security,Security,Account Security,Account Security,Critical,Critical,True,True,POL-SEC-01,Match,Verified,Verified across all rule matrix checks.,99.4,local_engine
+CMP-1394,base,Delivery,Delivery,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,99.5,local_engine
+CMP-1372,base,Refund,Service,Refund,Returns,Returns,Low,Low,False,False,POL-REF-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1325,base,Warranty,Warranty,Warranty,Warranty,Warranty,Medium,Medium,False,False,POL-WAR-01,Match,Manual Review,Verified across all rule matrix checks.,90.5,local_engine
+CMP-1482,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Manual Review,Verified across all rule matrix checks.,98.0,local_engine
+CMP-1255,base,Privacy,Privacy,Privacy,Compliance,Compliance,Critical,Critical,True,True,POL-PRV-01,Match,Verified,Verified across all rule matrix checks.,94.8,local_engine
+CMP-1333,base,Billing,Billing,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Match,Manual Review,Verified across all rule matrix checks.,97.9,local_engine
+CMP-1351,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,92.4,local_engine
+CMP-1594,base,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,90.5,local_engine
+CMP-1423,base,Billing,Billing,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,93.2,local_engine
+CMP-1512,base,Technical,Technical,Technical,IT Support,IT Support,Low,Low,False,False,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,90.0,local_engine
+CMP-1468,base,Warranty,Warranty,Warranty,Warranty,Warranty,High,High,True,True,POL-WAR-01,Match,Verified,Verified across all rule matrix checks.,88.3,local_engine
+CMP-1349,base,Billing,Billing,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Match,Manual Review,Verified across all rule matrix checks.,88.1,local_engine
+CMP-1583,base,Refund,Refund,Refund,Returns,Returns,High,High,True,True,POL-REF-01,Match,Verified,Verified across all rule matrix checks.,89.7,local_engine
+CMP-1282,base,Refund,Refund,Refund,Returns,Returns,Medium,Medium,False,False,POL-REF-01,Match,Verified,Verified across all rule matrix checks.,88.4,local_engine
+CMP-1326,base,Billing,Billing,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,90.9,local_engine
+CMP-1593,base,Billing,Refund,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1573,base,Delivery,Delivery,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Match,Verified,Verified across all rule matrix checks.,93.4,local_engine
+CMP-1265,base,Warranty,Warranty,Warranty,Warranty,Warranty,High,High,True,True,POL-WAR-01,Match,Verified,Verified across all rule matrix checks.,93.2,local_engine
+CMP-1369,base,Delivery,Delivery,Delivery,Logistics,Logistics,Medium,Medium,False,False,POL-DEL-04,Match,Manual Review,Verified across all rule matrix checks.,98.5,local_engine
+CMP-1534,base,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,94.2,local_engine
+CMP-1353,base,Warranty,Warranty,Warranty,Warranty,Warranty,Medium,Medium,False,False,POL-WAR-01,Match,Manual Review,Verified across all rule matrix checks.,98.9,local_engine
+CMP-1433,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,96.1,local_engine
+CMP-1563,base,Billing,Refund,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1315,base,Refund,Refund,Refund,Returns,Returns,Medium,Medium,False,False,POL-REF-01,Match,Manual Review,Verified across all rule matrix checks.,76.0,local_engine
+CMP-1304,base,Billing,Billing,Billing,Finance,Finance,Low,Low,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,96.4,local_engine
+CMP-1264,base,Security,Security,Security,Account Security,Account Security,Critical,Critical,True,True,POL-SEC-01,Match,Verified,Verified across all rule matrix checks.,96.6,local_engine
+CMP-1254,base,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,98.8,local_engine
+CMP-1508,base,Product,Product,Product,Returns,Returns,Low,Low,False,False,POL-PRD-01,Match,Manual Review,Verified across all rule matrix checks.,76.0,local_engine
+CMP-1321,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Manual Review,Verified across all rule matrix checks.,76.0,local_engine
+CMP-1385,base,Technical,Technical,Technical,IT Support,IT Support,Medium,Medium,False,False,POL-TEC-01,Match,Manual Review,Verified across all rule matrix checks.,76.0,local_engine
+CMP-1477,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,96.9,local_engine
+CMP-1457,base,Product,Product,Product,Returns,Returns,High,High,True,True,POL-PRD-01,Match,Manual Review,Verified across all rule matrix checks.,97.5,local_engine
+CMP-1494,base,Delivery,Delivery,Delivery,Logistics,Logistics,High,High,True,True,POL-DEL-04,Match,Manual Review,Verified across all rule matrix checks.,91.8,local_engine
+CMP-1362,base,Subscription,Subscription,Subscription,Finance,Finance,Medium,Medium,False,False,POL-SUB-01,Match,Verified,Verified across all rule matrix checks.,91.5,local_engine
+CMP-1510,base,Product,Product,Product,Returns,Returns,High,High,True,True,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,98.9,local_engine
+CMP-1525,base,Billing,Billing,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,88.0,local_engine
+CMP-1310,base,Security,Security,Security,Account Security,Account Security,Critical,Critical,True,True,POL-SEC-01,Match,Verified,Verified across all rule matrix checks.,99.9,local_engine
+CMP-1497,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,90.1,local_engine
+CMP-1500,base,Billing,Billing,Billing,Finance,Finance,High,High,False,True,POL-BIL-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1526,base,Billing,Billing,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,99.2,local_engine
+CMP-1384,base,Billing,Refund,Billing,Finance,Finance,Low,Low,False,False,POL-BIL-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1395,base,Product,Product,Product,Returns,Returns,High,High,True,True,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,94.0,local_engine
+CMP-1327,base,Technical,Service,Technical,IT Support,IT Support,High,High,False,True,POL-TEC-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1301,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,90.4,local_engine
+CMP-1579,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,88.4,local_engine
+CMP-1496,base,Product,Product,Product,Returns,Returns,Low,Low,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,99.5,local_engine
+CMP-1396,base,Product,Product,Product,Returns,Returns,Low,Low,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,97.9,local_engine
+CMP-1544,base,Refund,Refund,Refund,Returns,Returns,Low,Low,False,False,POL-REF-01,Match,Verified,Verified across all rule matrix checks.,97.6,local_engine
+CMP-1516,base,Warranty,Warranty,Warranty,Warranty,Warranty,Low,Low,False,False,POL-WAR-01,Match,Verified,Verified across all rule matrix checks.,99.7,local_engine
+CMP-1292,base,Billing,Billing,Billing,Finance,Finance,Low,Low,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,93.9,local_engine
+CMP-1308,base,Billing,Refund,Billing,Finance,Finance,Low,Low,False,False,POL-BIL-01,Mismatch,Manual Review,Disagreement caught by deterministic Pipeline 2 ground-truth validator.,64.0,local_engine
+CMP-1412,base,Billing,Billing,Billing,Finance,Finance,Low,Low,False,False,POL-BIL-01,Match,Manual Review,Verified across all rule matrix checks.,90.2,local_engine
+CMP-1475,base,Product,Product,Product,Returns,Returns,Medium,Medium,False,False,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,99.7,local_engine
+CMP-1487,base,Billing,Billing,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,95.3,local_engine
+CMP-1277,base,Technical,Technical,Technical,IT Support,IT Support,High,High,True,True,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,95.1,local_engine
+CMP-1421,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,93.2,local_engine
+CMP-1575,base,Billing,Billing,Billing,Finance,Finance,Medium,Medium,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,90.0,local_engine
+CMP-1592,base,Billing,Billing,Billing,Finance,Finance,Low,Low,False,False,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,88.7,local_engine
+CMP-1452,base,Technical,Technical,Technical,IT Support,IT Support,Low,Low,False,False,POL-TEC-01,Match,Verified,Verified across all rule matrix checks.,98.9,local_engine
+CMP-1546,base,Billing,Billing,Billing,Finance,Finance,High,High,True,True,POL-BIL-01,Match,Verified,Verified across all rule matrix checks.,89.8,local_engine
+CMP-1273,base,Safety,Safety,Safety,Safety,Safety,Critical,Critical,True,True,POL-SAF-01,Match,Verified,Verified across all rule matrix checks.,90.4,local_engine
+CMP-1283,base,Warranty,Warranty,Warranty,Warranty,Warranty,Medium,Medium,False,False,POL-WAR-01,Match,Verified,Verified across all rule matrix checks.,89.8,local_engine
+CMP-1419,base,Product,Product,Product,Returns,Returns,High,High,True,True,POL-PRD-01,Match,Verified,Verified across all rule matrix checks.,95.3,local_engine
+CMP-1520,base,Service,Service,Service,Support,Support,Low,Low,False,False,POL-SVC-01,Match,Verified,Verified across all rule matrix checks.,95.8,local_engine
+CMP-1392,base,Delivery,Delivery,Delivery,Logistics,Logistics,Low,Low,False,False,POL-DEL-04,Match,Manual Review,Verified across all rule matrix checks.,76.0,local_engine

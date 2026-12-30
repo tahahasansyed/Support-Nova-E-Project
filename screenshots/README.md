@@ -1,0 +1,1 @@
+# Screenshots\nDashboard, Complaint Detail, Dual-Pipeline Diff, Resolution Center, and Report screenshots.\n

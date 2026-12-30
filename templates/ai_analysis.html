@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}AI Analysis — SupportNova{% endblock %}
+
+{% block content %}
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+  <div>
+    <h1 style="font-size:23px;font-weight:800;margin:0;">AI Analysis &amp; Dual-Pipeline Comparison</h1>
+    <p style="font-size:12.5px;color:var(--text-secondary);margin:3px 0 0;">Comparing Pipeline 1 (GenAI Intelligence) against independent Pipeline 2 (Python Ground-Truth Validator).</p>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+    <span class="sn-cat-chip" style="padding:6px 12px;font-size:12px;">
+      {{ gemini_status.mode_label }}
+    </span>
+    <button type="button" id="checkGeminiBtn" class="sn-btn-primary" style="padding:6px 12px;font-size:12px;">Verify {{ gemini_status.provider_label }} API</button>
+  </div>
+</div>
+<div id="geminiCheckBanner" class="sn-alert" style="display:none;"></div>
+
+<div class="sn-kpi-grid" style="margin-bottom:16px;">
+  <div class="sn-kpi-card is-static"><div class="sn-kpi-body"><div class="sn-kpi-label">Total Analyzed Runs</div><div class="sn-kpi-val" style="margin-top:4px;">{{ stats.total }}</div></div></div>
+  <div class="sn-kpi-card is-static"><div class="sn-kpi-body"><div class="sn-kpi-label">Agreement Rate</div><div class="sn-kpi-val" style="margin-top:4px;color:var(--green);">{{ stats.agreement_pct }}%</div></div></div>
+  <div class="sn-kpi-card is-static"><div class="sn-kpi-body"><div class="sn-kpi-label">Avg Verification Score</div><div class="sn-kpi-val" style="margin-top:4px;">{{ stats.avg_score }}%</div></div></div>
+  <div class="sn-kpi-card is-static is-urgent"><div class="sn-kpi-body"><div class="sn-kpi-label">Adversarial Blocked</div><div class="sn-kpi-val" style="margin-top:4px;color:var(--red);">{{ stats.adversarial_blocked }}</div></div></div>
+</div>
+
+<div class="sn-card" style="padding:18px;margin-bottom:16px;">
+  <div class="sn-card-title" style="margin-bottom:10px;">Centralized Prompt Template Registry (Active: {{ registry.active_version }})</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;">
+    {% for t in registry.templates %}
+    <div class="sn-hover-tile" style="padding:12px;border-radius:11px;border:1px solid var(--border-light);background:var(--soft-white);">
+      <div style="display:flex;justify-content:space-between;"><strong>{{ t.version }} · {{ t.file }}</strong><span class="sn-status {% if t.status == 'Active' %}resolved{% else %}awaiting-customer{% endif %}">{{ t.status }}</span></div>
+      <div style="font-size:12px;color:var(--text-secondary);margin-top:4px;">{{ t.notes }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="sn-table-card">
+  <div class="sn-card-title" style="margin-bottom:10px;">Recent Pipeline 1 vs Pipeline 2 Runs</div>
+  <div class="sn-table-wrap">
+    <table class="sn-table">
+      <thead><tr><th>Complaint</th><th>Prompt</th><th>GenAI Category</th><th>Python GT</th><th>Escalation</th><th>Score</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for r, c in runs %}
+        <tr>
+          <td style="font-weight:700;">{{ c.complaint_id }}</td>
+          <td>{{ r.prompt_version }}</td>
+          <td>{{ (r.genai_output_json or {}).get('issue_category','—') }}</td>
+          <td>{{ (r.python_validation_json or {}).get('expected_category','—') }}</td>
+          <td>{{ (r.genai_output_json or {}).get('escalation_required', False) }} / {{ (r.python_validation_json or {}).get('escalation_required', False) }}</td>
+          <td style="font-weight:700;">{{ r.verification_score }}%</td>
+          <td><span class="sn-status {% if r.verification_status == 'Verified' %}resolved{% else %}in-progress{% endif %}">{{ r.verification_status }}</span></td>
+          <td><a class="sn-view-btn" href="/complaints/{{ c.complaint_id }}">Inspect</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const btn = document.getElementById("checkGeminiBtn");
+  const banner = document.getElementById("geminiCheckBanner");
+  if (btn && banner) {
+    btn.addEventListener("click", async () => {
+      btn.disabled = true;
+      btn.classList.add("is-loading");
+      banner.style.display = "block";
+      banner.className = "sn-alert warning";
+      banner.textContent = "Checking {{ gemini_status.provider_label }} API connectivity…";
+      try {
+        const tok = document.querySelector('meta[name="csrf-token"]')?.content || "";
+        const r = await fetch("/api/admin/gemini/check", { method: "POST", headers: { "X-CSRF-Token": tok } });
+        const d = await r.json();
+        if (d.connected) {
+          banner.className = "sn-alert success";
+          banner.textContent = `Connected to ${d.model} (${d.latency_ms}ms) — reply: "${d.reply}"`;
+        } else {
+          banner.className = "sn-alert warning";
+          banner.textContent = `Not connected: ${d.error}`;
+        }
+      } catch (err) {
+        banner.className = "sn-alert error";
+        banner.textContent = "Connectivity check request failed.";
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove("is-loading");
+      }
+    });
+  }
+</script>
+{% endblock %}

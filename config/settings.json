@@ -1,0 +1,183 @@
+{
+  "organization": {
+    "name": "Aurelia SmartHome Inc.",
+    "industry": "Smart Home Electronics & IoT Subscriptions",
+    "support_email": "support@aurelia-smarthome.example",
+    "tagline": "Smarter Support. Happier Customers."
+  },
+  "active_prompt_version": "v1.2",
+  "response_tones": ["Professional", "Empathetic", "Concise", "Formal"],
+  "sentiments": ["Positive", "Neutral", "Negative", "Strongly Negative"],
+  "urgency_levels": ["Low", "Medium", "High", "Critical"],
+  "priority_levels": ["P3", "P2", "P1", "P0"],
+  "statuses": [
+    "New",
+    "Analyzed",
+    "Assigned",
+    "In Progress",
+    "Awaiting Customer",
+    "Escalated",
+    "Resolved",
+    "Closed",
+    "Reopened"
+  ],
+  "escalation_levels": [
+    "No Escalation",
+    "Supervisor Review",
+    "Department Manager",
+    "Specialist Team",
+    "Compliance Review",
+    "Critical Management Escalation"
+  ],
+  "policy_precedence": {
+    "Active Policy": 1,
+    "Compliance Guideline": 2,
+    "Active SOP": 3,
+    "Product Guideline": 4,
+    "FAQ": 5,
+    "Previous": 90,
+    "Superseded": 95,
+    "Draft": 99
+  },
+  "sla_hours": {
+    "P0": {"first_response": 1, "resolution": 4},
+    "P1": {"first_response": 2, "resolution": 12},
+    "P2": {"first_response": 6, "resolution": 36},
+    "P3": {"first_response": 24, "resolution": 72}
+  },
+  "sla_risk_threshold_ratio": 0.75,
+  "verification_weights": {
+    "category_match": 15,
+    "department_match": 15,
+    "urgency_priority_match": 15,
+    "escalation_match": 20,
+    "policy_validity": 15,
+    "resolution_compliance": 10,
+    "grounding_safety": 10
+  },
+  "manual_review_score_threshold": 80,
+  "duplicate_similarity_threshold": 0.88,
+  "repeat_similarity_threshold": 0.68,
+  "departments": [
+    {"id": "DEPT-FIN", "name": "Finance", "description": "Billing, duplicate charges, payment failures, invoices"},
+    {"id": "DEPT-IT", "name": "IT Support", "description": "App crashes, firmware, Wi-Fi connectivity, smart hub issues"},
+    {"id": "DEPT-LOG", "name": "Logistics", "description": "Shipping delays, lost parcels, damaged-in-transit orders"},
+    {"id": "DEPT-RET", "name": "Returns", "description": "Refunds, cancellations, return labels, replacement intake"},
+    {"id": "DEPT-WAR", "name": "Warranty", "description": "Hardware warranty claims, battery defects, repairs"},
+    {"id": "DEPT-REL", "name": "Support", "description": "General customer relations, service quality, follow-ups"},
+    {"id": "DEPT-SEC", "name": "Account Security", "description": "Unauthorized logins, MFA resets, account takeovers"},
+    {"id": "DEPT-CMP", "name": "Compliance", "description": "Privacy breaches, GDPR/data deletion, legal threats"},
+    {"id": "DEPT-SAF", "name": "Safety", "description": "Overheating, smoke, electrical shocks, lock entrapment"},
+    {"id": "DEPT-ESC", "name": "Management Escalations", "description": "Executive review, repeat unresolved failures, policy exceptions"}
+  ],
+  "categories": [
+    {
+      "id": "CAT-BILL",
+      "name": "Billing",
+      "display_label": "Billing & Payments",
+      "subcategories": ["Duplicate Charge", "Incorrect Charge", "Payment Failure", "Refund Missing", "Subscription Renewal"],
+      "required_fields": ["order_ref"],
+      "default_department": "Finance",
+      "keywords": ["charged", "charge", "invoice", "billing", "payment", "double charge", "card", "subscription", "fee", "overcharge", "transaction", "declined"]
+    },
+    {
+      "id": "CAT-TECH",
+      "name": "Technical",
+      "display_label": "Technical Support",
+      "subcategories": ["App Crash", "Firmware Bug", "Connectivity Issue", "Smart Hub Offline", "Integration Failure"],
+      "required_fields": ["product_name"],
+      "default_department": "IT Support",
+      "keywords": ["app", "crash", "crashes", "firmware", "bug", "error", "wifi", "wi-fi", "offline", "disconnect", "login", "sync", "pairing", "startup", "update"]
+    },
+    {
+      "id": "CAT-PROD",
+      "name": "Product",
+      "display_label": "Product Issues",
+      "subcategories": ["Damaged Product", "Defective Hardware", "Missing Accessories", "Wrong Item Sent", "Battery Drain"],
+      "required_fields": ["product_name", "order_ref"],
+      "default_department": "Returns",
+      "keywords": ["damaged", "broken", "defect", "defective", "scratched", "missing part", "wrong item", "battery", "faulty", "cracked", "malfunction"]
+    },
+    {
+      "id": "CAT-DEL",
+      "name": "Delivery",
+      "display_label": "Delivery & Logistics",
+      "subcategories": ["Delayed Delivery", "Lost Shipment", "Wrong Address Delivery", "Tracking Not Updating"],
+      "required_fields": ["order_ref"],
+      "default_department": "Logistics",
+      "keywords": ["delivery", "late", "delay", "delayed", "shipment", "shipping", "parcel", "package", "tracking", "courier", "never arrived", "missing package"]
+    },
+    {
+      "id": "CAT-REF",
+      "name": "Refund",
+      "display_label": "Returns & Refunds",
+      "subcategories": ["Refund Request", "Refund Delay", "Unauthorized Refund Claim", "Cancellation Refund", "Partial Refund Dispute"],
+      "required_fields": ["order_ref"],
+      "default_department": "Returns",
+      "keywords": ["refund", "money back", "return", "cancel order", "reimburse", "store credit", "cancellation"]
+    },
+    {
+      "id": "CAT-WAR",
+      "name": "Warranty",
+      "display_label": "Warranty & Repairs",
+      "subcategories": ["Warranty Claim", "Replacement Request", "Repair Delay", "Out of Warranty Dispute"],
+      "required_fields": ["product_name", "order_ref"],
+      "default_department": "Warranty",
+      "keywords": ["warranty", "repair", "replacement", "replace", "guarantee", "rma"]
+    },
+    {
+      "id": "CAT-SEC",
+      "name": "Security",
+      "display_label": "Account Security",
+      "subcategories": ["Unauthorized Access", "Account Takeover", "Suspicious Login", "Credential Leak"],
+      "required_fields": [],
+      "default_department": "Account Security",
+      "keywords": ["hacked", "unauthorized access", "someone logged in", "compromised", "breach", "password changed", "2fa", "mfa", "security vulnerability", "token leak"]
+    },
+    {
+      "id": "CAT-PRIV",
+      "name": "Privacy",
+      "display_label": "Privacy & Data",
+      "subcategories": ["Camera Data Exposure", "Data Deletion Request", "Unauthorized Data Sharing", "Consent Violation"],
+      "required_fields": [],
+      "default_department": "Compliance",
+      "keywords": ["privacy", "gdpr", "personal data", "camera feed", "recording", "exposed", "data leak", "shared my data", "delete my data", "footage"]
+    },
+    {
+      "id": "CAT-SAF",
+      "name": "Safety",
+      "display_label": "Product Safety",
+      "subcategories": ["Overheating Hazard", "Smoke or Fire Risk", "Electrical Shock", "Smart Lock Entrapment"],
+      "required_fields": [],
+      "default_department": "Safety",
+      "keywords": ["smoke", "fire", "overheat", "overheating", "burn", "burned", "spark", "sparks", "shock", "hazard", "unsafe", "locked inside", "entrapment", "explosion", "melted"]
+    },
+    {
+      "id": "CAT-SERV",
+      "name": "Service",
+      "display_label": "Service Quality",
+      "subcategories": ["Slow Response", "Unresolved Follow-Up", "Installation Issue", "Callback Missed"],
+      "required_fields": [],
+      "default_department": "Support",
+      "keywords": ["service", "slow response", "no reply", "callback", "installation", "technician", "wait time", "unresolved"]
+    },
+    {
+      "id": "CAT-STAFF",
+      "name": "Staff Behavior",
+      "display_label": "Staff Behavior",
+      "subcategories": ["Rude Representative", "Misleading Information", "Unprofessional Conduct"],
+      "required_fields": [],
+      "default_department": "Management Escalations",
+      "keywords": ["rude", "agent", "representative", "insulted", "hung up", "unprofessional", "lied", "misled", "attitude"]
+    },
+    {
+      "id": "CAT-SUB",
+      "name": "Subscription",
+      "display_label": "Subscription & Plans",
+      "subcategories": ["Plan Downgrade Issue", "Auto-Renewal Dispute", "Cloud Storage Quota Error", "Cancellation Failed"],
+      "required_fields": ["order_ref"],
+      "default_department": "Finance",
+      "keywords": ["auto-renew", "auto renew", "plan", "tier", "cloud storage", "downgrade", "upgrade", "cancel subscription", "monthly plan", "annual plan"]
+    }
+  ]
+}

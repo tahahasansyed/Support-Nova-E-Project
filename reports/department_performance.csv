@@ -1,0 +1,11 @@
+Department,Total,Resolved,Open,Resolution Rate %,Urgent (P0/P1),Escalated
+Returns,188,141,47,75.0,77,77
+Finance,164,128,36,78.0,65,65
+IT Support,76,51,25,67.1,27,27
+Logistics,66,48,18,72.7,24,24
+Warranty,38,31,7,81.6,15,15
+Support,27,19,8,70.4,9,9
+Compliance,14,6,8,42.9,14,14
+Account Security,14,9,5,64.3,14,14
+Safety,12,9,3,75.0,12,12
+Management Escalations,3,3,0,100.0,1,1

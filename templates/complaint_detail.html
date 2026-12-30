@@ -1,0 +1,375 @@
+{% extends "base.html" %}
+{% block title %}{{ c.complaint_id }} — SupportNova{% endblock %}
+
+{% block content %}
+<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px;">
+  <div>
+    <a href="/complaints" style="font-size:12px;font-weight:700;color:var(--text-secondary);">← Back to Complaints</a>
+    <h1 style="font-size:22px;font-weight:800;margin:6px 0 4px;">{{ c.complaint_id }} · {{ c.title }}</h1>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--text-secondary);">
+      <span><strong>{{ c.customer_name }}</strong> ({{ c.customer_type }})</span>
+      <span>•</span>
+      <span class="sn-prio"><span class="sn-prio-dot {{ c.priority|lower }}"></span>{{ c.priority }} · {{ c.urgency }}</span>
+      <span>•</span>
+      <span class="sn-status {{ c.status|lower|replace(' ','-') }}">{{ c.status }}</span>
+      {% if not is_customer and c.dataset_split in ['base', 'unseen_eval'] %}<span class="sn-cat-chip" style="font-size:10px;">Sample ({{ c.dataset_split }})</span>{% endif %}
+      {% if not is_customer and c.assigned_to %}<span>• Assigned: <strong>{{ c.assigned_to }}</strong></span>{% endif %}
+      {% if sla.label %}<span class="sn-age-tag {{ sla.state }}">{{ sla.label }}</span>{% endif %}
+    </div>
+  </div>
+  {% if not is_customer %}
+  <div class="sn-card" style="padding:10px 16px;text-align:center;">
+    <div style="font-size:10.5px;color:var(--text-secondary);font-weight:700;text-transform:uppercase;">Verification Score</div>
+    <div style="font-size:22px;font-weight:800;color:{% if c.verification_status == 'Verified' %}var(--green){% else %}var(--amber){% endif %};">{{ c.verification_score }}%</div>
+    <div style="font-size:11px;font-weight:700;">{{ c.verification_status }}</div>
+  </div>
+  {% endif %}
+</div>
+
+{% if msg %}<div class="sn-alert success">{{ msg }}</div>{% endif %}
+
+{% if not is_customer and c.is_adversarial %}
+<div class="sn-alert error"><strong>Security Alert:</strong> Prompt-injection / adversarial patterns detected ({{ c.adversarial_flags|join(', ') }}). Treated strictly as untrusted data; automated approval blocked.</div>
+{% endif %}
+{% if not is_customer and c.needs_revalidation %}
+<div class="sn-alert warning"><strong>Policy Update Impact:</strong> A newer active policy supersedes the rule originally cited. Please revalidate before finalizing.</div>
+{% endif %}
+
+<div class="sn-detail-grid">
+  <div style="display:flex;flex-direction:column;gap:16px;min-width:0;">
+    <!-- Customer Progress Tracker -->
+    <div class="sn-card" style="padding:12px 18px;">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:11.5px;font-weight:700;text-align:center;">
+        <div style="padding:6px;border-radius:8px;background:{% if progress_step >= 1 %}var(--champagne-soft){% else %}var(--soft-white){% endif %};color:var(--charcoal);">1. Submitted</div>
+        <div style="padding:6px;border-radius:8px;background:{% if progress_step >= 2 %}var(--champagne-soft){% else %}var(--soft-white){% endif %};color:{% if progress_step >= 2 %}var(--charcoal){% else %}var(--text-secondary){% endif %};">2. Under Review</div>
+        <div style="padding:6px;border-radius:8px;background:{% if progress_step >= 3 %}var(--green-soft){% else %}var(--soft-white){% endif %};color:{% if progress_step >= 3 %}var(--green){% else %}var(--text-secondary){% endif %};">3. {{ c.status if progress_step >= 3 else 'Resolved' }}</div>
+      </div>
+    </div>
+
+    <!-- SLA Progress Indicator (Real Timestamps) -->
+    <div class="sn-card" style="padding:14px 18px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:7px;">
+        <div class="sn-card-title" style="font-size:13px;">SLA Progress · {{ c.priority }} Target ({{ sla.allowed_hours }}h)</div>
+        <span class="sn-status {% if sla.state == 'breached' %}escalated{% elif sla.state == 'risk' %}in-progress{% elif sla.state == 'closed' %}resolved{% else %}resolved{% endif %}">{{ sla.status_label }}</span>
+      </div>
+      <div class="sn-sla-track" role="progressbar" aria-valuenow="{{ sla.pct_elapsed }}" aria-valuemin="0" aria-valuemax="100">
+        <div class="sn-sla-fill {{ sla.state }}" style="width:{{ sla.pct_elapsed }}%;"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:11.5px;color:var(--text-secondary);">
+        <span>Elapsed: <strong>{{ sla.elapsed_hours }}h</strong></span>
+        {% if sla.state == 'breached' %}
+          <span style="color:var(--red);font-weight:700;">Overdue by {{ sla.overdue_hours }}h</span>
+        {% elif sla.state == 'closed' %}
+          <span>{{ sla.status_label }}</span>
+        {% else %}
+          <span>Remaining: <strong>{{ sla.remaining_hours }}h</strong></span>
+        {% endif %}
+        <span>Due: {{ sla.due_iso }}</span>
+      </div>
+    </div>
+
+    <!-- Complaint Context -->
+    <div class="sn-card" style="padding:18px;">
+      <div class="sn-card-title" style="margin-bottom:8px;">Original Complaint</div>
+      <p style="font-size:13.5px;line-height:1.55;margin:0 0 12px;">{{ c.description }}</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-size:12px;border-top:1px solid var(--border-subtle);padding-top:10px;">
+        <div><span style="color:var(--text-secondary);">Category:</span> <strong>{{ c.category }}</strong></div>
+        <div><span style="color:var(--text-secondary);">Subcategory:</span> <strong>{{ c.subcategory or '—' }}</strong></div>
+        <div><span style="color:var(--text-secondary);">Department:</span> <strong>{{ c.department }}</strong></div>
+        <div><span style="color:var(--text-secondary);">Sentiment:</span> <strong>{{ c.sentiment }}</strong></div>
+        <div><span style="color:var(--text-secondary);">Order Ref:</span> <strong>{{ c.order_ref or 'Missing' }}</strong></div>
+        <div><span style="color:var(--text-secondary);">Policy:</span> <strong>{% if c.policy_id and c.policy_id != 'UNAVAILABLE' %}{{ c.policy_id }} v{{ c.policy_version or '1.0' }} §{{ c.policy_section or '1.0' }}{% else %}Policy Verification Unavailable{% endif %}</strong></div>
+      </div>
+
+      <!-- Attachments (Authorized Owner / Staff Only) -->
+      <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border-subtle);">
+        <div style="font-size:12px;font-weight:700;margin-bottom:6px;">Supporting Attachments</div>
+        {% if c.attachments_meta %}
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            {% for att in c.attachments_meta %}
+            <a href="/complaints/{{ c.complaint_id }}/attachments/{{ att.stored_as }}" class="sn-btn-outline" style="padding:5px 10px;font-size:11.5px;">
+              Download {{ att.name }} ({{ ((att.size_bytes or 0) / 1024)|round(1) }} KB)
+            </a>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div style="font-size:12px;color:var(--text-secondary);">No supporting files attached.</div>
+        {% endif %}
+        <form method="post" action="/complaints/{{ c.complaint_id }}/upload" enctype="multipart/form-data" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px;">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+          <input type="file" name="attachment" accept=".pdf,.docx,.png,.jpg,.jpeg,.txt,.csv" required class="sn-filter-select" style="font-size:11px;padding:4px 8px;" />
+          <button type="submit" class="sn-btn-outline" style="padding:4px 10px;font-size:11px;">+ Upload File</button>
+        </form>
+      </div>
+
+      <!-- Policy Excerpt & Source Traceability -->
+      {% if not is_customer %}
+      <div style="margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--soft-white);border-left:3px solid {% if policy_chunk %}var(--champagne){% else %}var(--red){% endif %};font-size:12px;">
+        {% if policy_chunk %}
+          <div style="font-weight:700;margin-bottom:3px;">Source Excerpt · {{ policy_chunk.document_id }} v{{ policy_chunk.version }} §{{ policy_chunk.section }} (p.{{ policy_chunk.page_number }})</div>
+          <div style="color:var(--text-secondary);line-height:1.45;">{{ policy_chunk.text[:320] }}{% if policy_chunk.text|length > 320 %}…{% endif %}</div>
+        {% else %}
+          <div style="font-weight:700;color:var(--red);">No matching active policy found — policy verification unavailable.</div>
+          <div style="color:var(--text-secondary);">Do not invent policy commitments; escalate to supervisor for guidance.</div>
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Pipeline 1 vs Pipeline 2 Comparison Diff (Staff Only) -->
+    {% if not is_customer and run %}
+    <div class="sn-card" style="padding:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+        <div class="sn-card-title">Pipeline 1 (GenAI) vs Pipeline 2 (Python Ground Truth)</div>
+        <span class="sn-cat-chip">{{ run.execution_mode }} · Prompt {{ run.prompt_version }} · {{ run.latency_ms }}ms</span>
+      </div>
+      {% set g = run.genai_output_json or {} %}
+      {% set p = run.python_validation_json or {} %}
+      {% set cmp_rows = (run.comparison_json or {}).get('comparison_rows') %}
+      <div class="sn-table-wrap">
+        {% if cmp_rows %}
+        <table class="sn-table" style="min-width:520px;">
+          <thead><tr><th>Dimension</th><th>AI Output (P1)</th><th>Python GT (P2)</th><th>Status</th><th>Explanation</th></tr></thead>
+          <tbody>
+            {% for row in cmp_rows %}
+            <tr>
+              <td style="font-weight:600;white-space:nowrap;">{{ row.field }}</td>
+              <td>{{ row.ai }}</td>
+              <td>{{ row.python }}</td>
+              <td><span class="sn-status {% if row.status == 'Passed' %}resolved{% elif row.status == 'Failed' %}escalated{% else %}in-progress{% endif %}">{{ row.status }}</span></td>
+              <td style="font-size:11px;color:var(--text-secondary);max-width:210px;">{{ row.explanation }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <table class="sn-table" style="min-width:480px;">
+          <thead><tr><th>Field</th><th>Pipeline 1 (GenAI)</th><th>Pipeline 2 (Python GT)</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Category</td><td>{{ g.get('issue_category','—') }}</td><td>{{ p.get('expected_category','—') }}</td><td>{% if g.get('issue_category') == p.get('expected_category') %}<span class="sn-status resolved">Passed</span>{% else %}<span class="sn-status escalated">Failed</span>{% endif %}</td></tr>
+            <tr><td>Department</td><td>{{ g.get('department','—') }}</td><td>{{ p.get('expected_department','—') }}</td><td>{% if g.get('department') == p.get('expected_department') %}<span class="sn-status resolved">Passed</span>{% else %}<span class="sn-status escalated">Failed</span>{% endif %}</td></tr>
+            <tr><td>Urgency / Priority</td><td>{{ g.get('urgency','—') }} / {{ g.get('priority','—') }}</td><td>{{ p.get('expected_urgency','—') }} / {{ p.get('expected_priority','—') }}</td><td>{% if g.get('urgency') == p.get('expected_urgency') and g.get('priority') == p.get('expected_priority') %}<span class="sn-status resolved">Passed</span>{% else %}<span class="sn-status in-progress">Needs Review</span>{% endif %}</td></tr>
+            <tr><td>Escalation</td><td>{{ g.get('escalation_required', False) }}</td><td>{{ p.get('escalation_required', False) }}</td><td>{% if g.get('escalation_required') == p.get('escalation_required') %}<span class="sn-status resolved">Passed</span>{% else %}<span class="sn-status escalated">Failed</span>{% endif %}</td></tr>
+            <tr><td>Policy Reference</td><td>{{ g.get('policy_id','—') }}</td><td>{{ p.get('expected_policy_id','—') }}</td><td>{% if p.get('policy_valid', True) %}<span class="sn-status resolved">Passed</span>{% else %}<span class="sn-status escalated">Failed</span>{% endif %}</td></tr>
+          </tbody>
+        </table>
+        {% endif %}
+      </div>
+      {% set bk = (run.comparison_json or {}).get('breakdown') %}
+      {% if bk %}
+      <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border-subtle);">
+        <div style="font-size:12px;font-weight:700;margin-bottom:8px;">Verification Score Breakdown ({{ run.verification_score }} / 100)</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:7px;">
+          {% for key, item in bk.items() %}
+          <div style="padding:7px 9px;border-radius:8px;background:var(--soft-white);font-size:11px;">
+            <div style="display:flex;justify-content:space-between;gap:4px;">
+              <strong style="text-transform:capitalize;">{{ key.replace('_', ' ') }}</strong>
+              <span style="font-weight:700;color:{% if item.match %}var(--green){% else %}var(--red){% endif %};">{{ item.earned }}/{{ item.weight }}</span>
+            </div>
+            <div style="color:var(--text-secondary);margin-top:2px;">{{ 'Matched' if item.match else 'Needs Review' }}</div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+      <details style="margin-top:10px;font-size:11.5px;">
+        <summary style="cursor:pointer;font-weight:700;color:var(--text-secondary);">View Raw Structured JSON (Pipeline 1)</summary>
+        <pre style="background:var(--charcoal);color:#E6E9EC;padding:10px;border-radius:8px;overflow-x:auto;font-size:11px;margin-top:6px;">{{ g | tojson(indent=2) }}</pre>
+      </details>
+      {% if c.manual_review_reasons %}
+      <div style="margin-top:10px;padding:9px 12px;border-radius:10px;background:var(--amber-soft);color:#8F5F00;font-size:12px;">
+        <strong>Review Triggers:</strong> {{ c.manual_review_reasons|join(' · ') }}
+      </div>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <!-- Generated Response & Resolution Steps -->
+    <div class="sn-card" style="padding:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+        <div class="sn-card-title">Professional Customer Response</div>
+        <button type="button" class="sn-btn-outline" id="copyRespBtn" style="padding:4px 10px;font-size:11.5px;">Copy Response</button>
+      </div>
+      <div id="custRespText" style="background:var(--soft-white);padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.55;margin-bottom:12px;">{{ c.customer_response or 'No response generated.' }}</div>
+      {% if not is_customer and user.role in ['reviewer', 'manager', 'admin'] %}
+      <details style="margin-bottom:14px;">
+        <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--text-secondary);">Edit Response Before Sending</summary>
+        <form method="post" action="/complaints/{{ c.complaint_id }}/action" style="margin-top:8px;display:flex;flex-direction:column;gap:8px;">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+          <textarea name="edited_response" rows="4" class="sn-filter-select" style="width:100%;padding:9px 11px;">{{ c.customer_response }}</textarea>
+          <div><button type="submit" name="action" value="edit_response" class="sn-btn-primary" style="font-size:12px;padding:6px 12px;">Save Edited Response</button></div>
+        </form>
+      </details>
+      {% endif %}
+      <div class="sn-card-title" style="margin-bottom:6px;font-size:13px;">Recommended Resolution Steps</div>
+      <ul style="margin:0 0 12px;padding-left:18px;font-size:12.5px;line-height:1.6;">
+        {% for step in (c.resolution_steps or []) %}<li>{{ step }}</li>{% endfor %}
+      </ul>
+      {% if c.clarification_questions %}
+      <div class="sn-card-title" style="margin-bottom:6px;font-size:13px;">Clarification Questions</div>
+      <ul style="margin:0;padding-left:18px;font-size:12.5px;">{% for q in c.clarification_questions %}<li>{{ q }}</li>{% endfor %}</ul>
+      {% endif %}
+    </div>
+
+    <!-- Conversation History & Internal Agent Notes -->
+    <div class="sn-card" style="padding:18px;">
+      <div class="sn-card-title" style="margin-bottom:10px;">{% if is_customer %}Communication History{% else %}Customer Communication &amp; Internal Notes{% endif %}</div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+        {% for m in messages %}
+        <div style="padding:9px 12px;border-radius:10px;font-size:12.5px;line-height:1.45;background:{% if m.is_internal %}var(--amber-soft){% elif m.sender_role == 'customer' %}var(--soft-white){% else %}var(--green-soft){% endif %};border-left:3px solid {% if m.is_internal %}var(--amber){% elif m.sender_role == 'customer' %}var(--charcoal){% else %}var(--green){% endif %};">
+          <div style="display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:700;margin-bottom:2px;">
+            <span>{{ m.sender_name }} ({{ m.sender_role|title }}){% if m.is_internal %} · INTERNAL NOTE{% endif %}</span>
+            <span style="color:var(--text-secondary);font-weight:500;">{{ m.created_at.strftime('%b %d, %H:%M UTC') if m.created_at else '' }}</span>
+          </div>
+          <div>{{ m.body }}</div>
+        </div>
+        {% else %}
+        <div class="sn-empty" style="padding:10px;">No follow-up messages posted yet.</div>
+        {% endfor %}
+      </div>
+      <form method="post" action="/complaints/{{ c.complaint_id }}/message" style="display:flex;flex-direction:column;gap:8px;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+        <textarea name="body" required rows="2" placeholder="{% if is_customer %}Write a reply or follow-up update...{% else %}Write a customer reply or internal note...{% endif %}" class="sn-filter-select" style="width:100%;padding:8px 10px;"></textarea>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          {% if not is_customer %}
+          <select name="visibility" class="sn-filter-select" style="font-size:12px;">
+            <option value="public">Public Reply (Visible to Customer)</option>
+            <option value="internal">Internal Note (Staff Only)</option>
+          </select>
+          {% endif %}
+          <button type="submit" class="sn-btn-primary" style="font-size:12px;padding:6px 13px;">Post Message</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Right Rail: Reviewer Actions & Audit Trail -->
+  <div style="display:flex;flex-direction:column;gap:16px;">
+    {% if user.role != 'customer' %}
+    <div class="sn-card" style="padding:18px;">
+      <div class="sn-card-title" style="margin-bottom:8px;">Assign Agent</div>
+      <form method="post" action="/complaints/{{ c.complaint_id }}/assign" style="display:flex;gap:6px;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+        <select name="assigned_to" class="sn-filter-select" style="flex:1;">
+          <option value="">Unassigned</option>
+          {% for s in staff_users %}<option value="{{ s.full_name }}" {% if c.assigned_to == s.full_name %}selected{% endif %}>{{ s.full_name }} ({{ s.role|title }})</option>{% endfor %}
+        </select>
+        <button type="submit" class="sn-btn-dark" style="font-size:11.5px;padding:6px 11px;">Assign</button>
+      </form>
+    </div>
+
+    <div class="sn-card" style="padding:18px;">
+      <div class="sn-card-title" style="margin-bottom:10px;">Reviewer &amp; Escalation Actions</div>
+      <form method="post" action="/complaints/{{ c.complaint_id }}/action" style="display:flex;flex-direction:column;gap:9px;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button name="action" value="approve" class="sn-btn-primary" style="font-size:12px;padding:7px 11px;">Approve</button>
+          <button name="action" value="reject" class="sn-btn-outline" style="font-size:12px;padding:7px 11px;">Reject</button>
+          <button name="action" value="resolve" class="sn-btn-dark" style="font-size:12px;padding:7px 11px;">Resolve</button>
+          <button name="action" value="close" class="sn-btn-outline" style="font-size:12px;padding:7px 11px;">Close</button>
+          <button name="action" value="reopen" class="sn-btn-outline" style="font-size:12px;padding:7px 11px;">Reopen</button>
+          <button name="action" value="escalate" class="sn-btn-outline" style="font-size:12px;padding:7px 11px;color:var(--red);border-color:var(--red);">Escalate P0</button>
+        </div>
+        <select name="new_category" class="sn-filter-select">
+          <option value="">Override / Reclassify Category…</option>
+          {% for cat in categories %}<option value="{{ cat }}">{{ cat }}</option>{% endfor %}
+        </select>
+        <select name="new_department" class="sn-filter-select">
+          <option value="">Reassign Department…</option>
+          {% for d in departments %}<option value="{{ d }}">{{ d }}</option>{% endfor %}
+        </select>
+        <select name="new_status" class="sn-filter-select">
+          <option value="">Change Status…</option>
+          {% for st in statuses %}<option value="{{ st }}">{{ st }}</option>{% endfor %}
+        </select>
+        <div style="display:flex;gap:6px;">
+          <select name="response_tone" class="sn-filter-select" style="flex:1;">
+            <option>Professional</option><option>Empathetic</option><option>Concise</option><option>Formal</option>
+          </select>
+          <button type="submit" name="action" value="regenerate" class="sn-btn-outline" style="font-size:11.5px;">Regenerate</button>
+        </div>
+        <textarea name="comment" rows="2" placeholder="Audit note / override reason..." class="sn-filter-select"></textarea>
+        <div style="display:flex;gap:6px;">
+          <button type="submit" name="action" value="modify" class="sn-btn-outline" style="flex:1;justify-content:center;">Save Override</button>
+          <button type="submit" name="action" value="comment" class="sn-btn-dark" style="padding:7px 12px;font-size:12px;">Add Comment</button>
+        </div>
+      </form>
+    </div>
+    {% endif %}
+
+    {% if not is_customer and c.escalation_notes %}
+    <div class="sn-card" style="padding:18px;">
+      <div class="sn-card-title" style="margin-bottom:8px;">Internal Escalation Notes</div>
+      <div style="font-size:12px;line-height:1.5;">
+        {% for k, v in c.escalation_notes.items() %}
+        <div style="margin-bottom:6px;"><strong style="text-transform:capitalize;">{{ k.replace('_',' ') }}:</strong> {{ v }}</div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if not is_customer and user.role != 'customer' %}
+    <div class="sn-card" style="padding:18px;">
+      <div class="sn-card-title" style="margin-bottom:10px;">Schedule Follow-Up</div>
+      <form method="post" action="/follow-ups/create" style="display:flex;flex-direction:column;gap:8px;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+        <input type="hidden" name="complaint_id" value="{{ c.complaint_id }}" />
+        <input type="hidden" name="assigned_agent" value="{{ user.full_name }}" />
+        <input type="hidden" name="next_url" value="/complaints/{{ c.complaint_id }}" />
+        <input type="datetime-local" name="scheduled_for" required value="2026-12-23T10:00" class="sn-filter-select" />
+        <input name="notes" placeholder="Follow-up note..." class="sn-filter-select" />
+        <button type="submit" class="sn-btn-outline" style="justify-content:center;font-size:12px;">Add to Follow-Up Queue</button>
+      </form>
+      {% if follow_ups %}
+      <div style="margin-top:10px;font-size:11px;display:flex;flex-direction:column;gap:5px;">
+        {% for fu in follow_ups %}
+        <div style="padding:6px 8px;border-radius:7px;background:var(--soft-white);display:flex;justify-content:space-between;gap:6px;">
+          <span><strong>{{ fu.status }}</strong> · {{ fu.scheduled_for.strftime('%b %d %H:%M') if fu.scheduled_for else '' }}</span>
+          <a href="/follow-ups" style="color:var(--champagne-deep);font-weight:700;">Open</a>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    {% if not is_customer %}
+    <div class="sn-card" style="padding:18px;">
+      <div class="sn-card-title" style="margin-bottom:10px;">Immutable Audit Trail</div>
+      {% if audits %}
+        <div style="display:flex;flex-direction:column;gap:9px;font-size:11.5px;">
+          {% for a in audits %}
+          <div style="padding:8px 10px;border-radius:8px;background:var(--soft-white);border-left:3px solid var(--champagne);">
+            <div style="font-weight:700;">{{ a.action }} · {{ a.actor_name }} ({{ a.actor_role }})</div>
+            <div style="color:var(--text-secondary);margin-top:2px;">{{ a.comment }}</div>
+            <div style="color:var(--text-secondary);font-size:10.5px;margin-top:2px;">{{ a.created_at.strftime('%Y-%m-%d %H:%M UTC') if a.created_at else '' }}</div>
+          </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="sn-empty" style="padding:12px;">No override actions recorded yet.</div>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const copyBtn = document.getElementById("copyRespBtn");
+  const respBox = document.getElementById("custRespText");
+  if (copyBtn && respBox) {
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(respBox.innerText.trim());
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => { copyBtn.textContent = "Copy Response"; }, 1800);
+      } catch (e) {
+        copyBtn.textContent = "Select & Copy";
+      }
+    });
+  }
+</script>
+{% endblock %}

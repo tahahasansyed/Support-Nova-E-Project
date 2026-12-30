@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — SupportNova</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/supportnova.css" />
+  <style>
+    body { background: #F5F5F3; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .reg-card { max-width: 460px; width: 100%; background: #FFFFFF; border-radius: 20px; padding: 34px 32px; box-shadow: 0 20px 55px rgba(37,44,52,0.12); border: 1px solid #E8EAE7; }
+    .reg-field { margin-bottom: 12px; }
+    .reg-field label { display: block; font-size: 12px; font-weight: 700; color: #353C44; margin-bottom: 4px; }
+    .reg-field input { width: 100%; padding: 10px 12px; border: 1px solid #DCE0DC; border-radius: 10px; font-family: inherit; font-size: 13.5px; }
+  </style>
+</head>
+<body>
+  <div class="reg-card">
+    <h1 style="font-size:22px;font-weight:800;color:#252C34;margin:0 0 4px;">Create Customer Account</h1>
+    <p style="font-size:12.5px;color:#69717A;margin:0 0 18px;">Submit complaints and track resolution status securely in SupportNova.</p>
+    {% if error %}<div class="sn-alert error">{{ error }}</div>{% endif %}
+    <form method="post" action="/register">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+      <div class="reg-field"><label>Full Name *</label><input name="full_name" required placeholder="Sara Khan" /></div>
+      <div class="reg-field"><label>Username *</label><input name="username" required minlength="3" placeholder="sara.khan" /></div>
+      <div class="reg-field"><label>Email *</label><input name="email" type="email" required placeholder="sara@example.com" /></div>
+      <div class="reg-field"><label>Password (min 8 characters) *</label><input name="password" type="password" required minlength="8" /></div>
+      <div class="reg-field"><label>Confirm Password *</label><input name="confirm_password" type="password" required minlength="8" /></div>
+      <button type="submit" class="sn-btn-primary" style="width:100%;justify-content:center;padding:11px;margin-top:4px;">Register Account</button>
+    </form>
+    <div style="text-align:center;margin-top:16px;font-size:12.5px;color:#69717A;">
+      Already have an account? <a href="/login" style="color:#252C34;font-weight:700;text-decoration:underline;">Sign in</a>
+    </div>
+  </div>
+</body>
+</html>

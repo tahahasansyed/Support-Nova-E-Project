@@ -1,0 +1,17 @@
+{
+  "version": "1.2",
+  "rules": [
+    {"id": "ROUTE-001", "category": "Billing", "primary_department": "Finance", "supporting_departments": ["Returns"], "conditions": "All payment, invoice, duplicate charge, or subscription fee disputes"},
+    {"id": "ROUTE-002", "category": "Technical", "primary_department": "IT Support", "supporting_departments": ["Warranty"], "conditions": "App crashes, firmware bugs, connectivity, or hub issues"},
+    {"id": "ROUTE-003", "category": "Product", "primary_department": "Returns", "supporting_departments": ["Warranty", "Logistics"], "conditions": "Damaged, defective, missing accessories, or wrong item delivered"},
+    {"id": "ROUTE-004", "category": "Delivery", "primary_department": "Logistics", "supporting_departments": ["Support"], "conditions": "Delayed, lost, or misrouted parcels and tracking issues"},
+    {"id": "ROUTE-005", "category": "Refund", "primary_department": "Returns", "supporting_departments": ["Finance"], "conditions": "Refund requests, delays, cancellations, or partial refund disputes"},
+    {"id": "ROUTE-006", "category": "Warranty", "primary_department": "Warranty", "supporting_departments": ["Logistics"], "conditions": "Warranty claims, RMA replacements, or repair delays"},
+    {"id": "ROUTE-007", "category": "Security", "primary_department": "Account Security", "supporting_departments": ["Compliance"], "conditions": "Unauthorized access, takeover, suspicious login, or leaked tokens"},
+    {"id": "ROUTE-008", "category": "Privacy", "primary_department": "Compliance", "supporting_departments": ["Account Security"], "conditions": "Camera exposure, GDPR deletion, or unauthorized data sharing"},
+    {"id": "ROUTE-009", "category": "Safety", "primary_department": "Safety", "supporting_departments": ["Management Escalations", "Warranty"], "conditions": "Overheating, smoke, fire, shock, or smart-lock entrapment"},
+    {"id": "ROUTE-010", "category": "Service", "primary_department": "Support", "supporting_departments": ["Management Escalations"], "conditions": "Slow responses, missed callbacks, or unresolved follow-ups"},
+    {"id": "ROUTE-011", "category": "Staff Behavior", "primary_department": "Management Escalations", "supporting_departments": ["Support"], "conditions": "Rude conduct, misleading claims, or unprofessional behavior"},
+    {"id": "ROUTE-012", "category": "Subscription", "primary_department": "Finance", "supporting_departments": ["IT Support"], "conditions": "Auto-renewal, cloud quota, or plan downgrade/cancellation issues"}
+  ]
+}

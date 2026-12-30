@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}User Management — SupportNova{% endblock %}
+
+{% block content %}
+<div style="margin-bottom:16px;">
+  <h1 style="font-size:23px;font-weight:800;margin:0;">User Management &amp; Access Control</h1>
+  <p style="font-size:12.5px;color:var(--text-secondary);margin:3px 0 0;">Create accounts, assign roles &amp; departments, and manage account status (Admin-only; self-demotion &amp; self-deactivation blocked).</p>
+</div>
+
+{% if msg %}<div class="sn-alert {% if 'Error' in msg %}error{% else %}success{% endif %}">{{ msg }}</div>{% endif %}
+
+<div style="display:grid;grid-template-columns:1.35fr 0.65fr;gap:16px;align-items:start;">
+  <!-- User List + Search/Filter -->
+  <div class="sn-table-card">
+    <form method="get" action="/users" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+      <input type="text" name="search" value="{{ filters.search }}" placeholder="Search username, name, email..." class="sn-filter-select" style="flex:1;min-width:160px;" />
+      <select name="role" class="sn-filter-select">
+        <option value="">All Roles</option>
+        {% for r in roles %}<option value="{{ r }}" {% if filters.role == r %}selected{% endif %}>{{ r|title }}</option>{% endfor %}
+      </select>
+      <select name="status" class="sn-filter-select">
+        <option value="">All Status</option>
+        <option value="active" {% if filters.status == 'active' %}selected{% endif %}>Active</option>
+        <option value="inactive" {% if filters.status == 'inactive' %}selected{% endif %}>Inactive</option>
+      </select>
+      <button type="submit" class="sn-btn-dark" style="padding:6px 12px;font-size:12px;">Filter</button>
+    </form>
+
+    <div class="sn-table-wrap">
+      <table class="sn-table">
+        <thead><tr><th>User</th><th>Role &amp; Dept</th><th>Open Workload</th><th>Status</th><th>Edit / Actions</th></tr></thead>
+        <tbody>
+          {% for u in users_list %}
+          <tr>
+            <td>
+              <div style="font-weight:700;">{{ u.full_name }}</div>
+              <div style="font-size:11px;color:var(--text-secondary);">@{{ u.username }} · {{ u.email }}</div>
+            </td>
+            <td>
+              <span class="sn-cat-chip" style="text-transform:capitalize;">{{ u.role }}</span>
+              <div style="font-size:10.5px;color:var(--text-secondary);margin-top:2px;">{{ u.department or '—' }}</div>
+            </td>
+            <td style="white-space:nowrap;font-weight:700;">{{ workload_map.get(u.full_name, 0) }} open</td>
+            <td>
+              <span class="sn-status {% if u.is_active %}resolved{% else %}escalated{% endif %}">{{ 'Active' if u.is_active else 'Inactive' }}</span>
+            </td>
+            <td>
+              <details>
+                <summary style="cursor:pointer;font-size:11.5px;font-weight:700;color:var(--champagne-deep);">Manage</summary>
+                <form method="post" action="/users/{{ u.id }}/update" style="display:flex;flex-direction:column;gap:6px;margin-top:8px;min-width:190px;">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+                  <input name="full_name" value="{{ u.full_name }}" class="sn-filter-select" style="font-size:11.5px;" />
+                  <select name="role" class="sn-filter-select" style="font-size:11.5px;">
+                    {% for r in roles %}<option value="{{ r }}" {% if u.role == r %}selected{% endif %}>{{ r|title }}</option>{% endfor %}
+                  </select>
+                  <select name="department" class="sn-filter-select" style="font-size:11.5px;">
+                    <option value="">None</option>
+                    {% for d in departments %}<option value="{{ d }}" {% if u.department == d %}selected{% endif %}>{{ d }}</option>{% endfor %}
+                  </select>
+                  <select name="customer_tier" class="sn-filter-select" style="font-size:11.5px;">
+                    {% for t in ['Standard', 'VIP', 'Enterprise'] %}<option value="{{ t }}" {% if u.customer_tier == t %}selected{% endif %}>{{ t }}</option>{% endfor %}
+                  </select>
+                  <button type="submit" class="sn-btn-primary" style="font-size:11px;padding:5px 10px;justify-content:center;">Save</button>
+                </form>
+                <form method="post" action="/users/{{ u.id }}/toggle" style="margin-top:6px;">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+                  <button type="submit" class="sn-btn-outline" style="width:100%;font-size:11px;padding:4px 8px;justify-content:center;color:{% if u.is_active %}var(--red){% else %}var(--green){% endif %};">
+                    {{ 'Deactivate' if u.is_active else 'Activate' }}
+                  </button>
+                </form>
+              </details>
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="4" class="sn-empty">No users match these filters.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Create New User -->
+  <div class="sn-card" style="padding:18px;">
+    <div class="sn-card-title" style="margin-bottom:10px;">Create New User</div>
+    <form method="post" action="/users/create" style="display:flex;flex-direction:column;gap:9px;">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+      <label style="font-size:11px;font-weight:700;color:var(--text-secondary);">Username *
+        <input name="username" required minlength="3" placeholder="jane.agent" class="sn-filter-select" style="width:100%;margin-top:3px;" />
+      </label>
+      <label style="font-size:11px;font-weight:700;color:var(--text-secondary);">Full Name *
+        <input name="full_name" required placeholder="Jane Siddiqui" class="sn-filter-select" style="width:100%;margin-top:3px;" />
+      </label>
+      <label style="font-size:11px;font-weight:700;color:var(--text-secondary);">Email *
+        <input type="email" name="email" required placeholder="jane@aurelia-smarthome.example" class="sn-filter-select" style="width:100%;margin-top:3px;" />
+      </label>
+      <label style="font-size:11px;font-weight:700;color:var(--text-secondary);">Password (min 8 chars) *
+        <input type="password" name="password" required minlength="8" placeholder="••••••••" class="sn-filter-select" style="width:100%;margin-top:3px;" />
+      </label>
+      <label style="font-size:11px;font-weight:700;color:var(--text-secondary);">Role
+        <select name="role" class="sn-filter-select" style="width:100%;margin-top:3px;">
+          {% for r in roles %}<option value="{{ r }}">{{ r|title }}</option>{% endfor %}
+        </select>
+      </label>
+      <label style="font-size:11px;font-weight:700;color:var(--text-secondary);">Department
+        <select name="department" class="sn-filter-select" style="width:100%;margin-top:3px;">
+          {% for d in departments %}<option value="{{ d }}">{{ d }}</option>{% endfor %}
+        </select>
+      </label>
+      <button type="submit" class="sn-btn-primary" style="justify-content:center;margin-top:4px;">Create User Account</button>
+    </form>
+  </div>
+</div>
+
+<!-- Role Permission Matrix -->
+<div class="sn-card" style="padding:18px;margin-top:16px;">
+  <div class="sn-card-title" style="margin-bottom:10px;">Role Permission Matrix</div>
+  <div class="sn-table-wrap">
+    <table class="sn-table">
+      <thead><tr><th>Role</th><th>Assigned Permissions</th></tr></thead>
+      <tbody>
+        {% for rname, perms in role_permissions.items() %}
+        <tr>
+          <td style="font-weight:700;text-transform:capitalize;white-space:nowrap;">{{ rname }}</td>
+          <td style="font-size:11.5px;">{{ 'Full Administrator Access (*)' if '*' in perms else perms|join(', ') }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Submit Complaint — SupportNova{% endblock %}
+
+{% block content %}
+<div style="margin-bottom:16px;">
+  <a href="/complaints" style="font-size:12px;font-weight:700;color:var(--text-secondary);">← Back to Complaints</a>
+  <h1 style="font-size:23px;font-weight:800;margin:6px 0 2px;">Submit Customer Complaint</h1>
+  <p style="font-size:12.5px;color:var(--text-secondary);margin:0;">Runs real intake validation, sanitization, duplicate/repeat detection, Pipeline 1 (GenAI), Pipeline 2 (Python Ground Truth), and Comparison Engine.</p>
+</div>
+
+{% if error %}
+<div class="sn-alert error">{{ error }}</div>
+{% endif %}
+
+<div class="sn-card" style="padding:22px;max-width:860px;">
+  <form method="post" action="/complaints/new" enctype="multipart/form-data" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+    <div style="grid-column:1 / -1;">
+      <label style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">Complaint Title *</label>
+      <input type="text" name="title" required placeholder="e.g., Smart thermostat overheating and smelling of smoke" class="sn-filter-select" style="width:100%;padding:10px 12px;" />
+    </div>
+    <div style="grid-column:1 / -1;">
+      <label style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">Complaint Description *</label>
+      <textarea name="description" required rows="4" placeholder="Describe the issue clearly including any order references, dates, or safety concerns..." class="sn-filter-select" style="width:100%;padding:10px 12px;resize:vertical;"></textarea>
+    </div>
+    <div>
+      <label style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">Customer Name *</label>
+      <input type="text" name="customer_name" required value="{{ user.full_name if user.role == 'customer' else '' }}" placeholder="Ayesha Malik" class="sn-filter-select" style="width:100%;padding:9px 12px;" />
+    </div>
+    <div>
+      <label style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">Customer Email</label>
+      <input type="email" name="customer_email" value="{{ user.email if user.role == 'customer' else '' }}" placeholder="ayesha@example.com" class="sn-filter-select" style="width:100%;padding:9px 12px;" />
+    </div>
+    <div>
+      <label style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">Customer Type</label>
+      <select name="customer_type" class="sn-filter-select" style="width:100%;padding:9px 12px;">
+        <option>Standard</option><option>VIP</option><option>Enterprise</option>
+      </select>
+    </div>
+    <div>
+      <label style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">Product or Service</label>
+      <input type="text" name="product_name" placeholder="Aurelia Lock Pro" class="sn-filter-select" style="width:100%;padding:9px 12px;" />
+    </div>
+    <div>
+      <label style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">Order / Transaction Reference</label>
+      <input type="text" name="order_ref" placeholder="ORD-9021" class="sn-filter-select" style="width:100%;padding:9px 12px;" />
+    </div>
+    <div>
+      <label style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">Complaint Channel</label>
+      <select name="channel" class="sn-filter-select" style="width:100%;padding:9px 12px;">
+        <option>Web Form</option><option>Email</option><option>Chat</option><option>Upload</option>
+      </select>
+    </div>
+    <div>
+      <label style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">Previous Complaint Ref</label>
+      <input type="text" name="previous_complaint_ref" placeholder="CMP-1001" class="sn-filter-select" style="width:100%;padding:9px 12px;" />
+    </div>
+    <div>
+      <label style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">Preferred Response Tone</label>
+      <select name="response_tone" class="sn-filter-select" style="width:100%;padding:9px 12px;">
+        {% for t in tones %}<option>{{ t }}</option>{% endfor %}
+      </select>
+    </div>
+    <div style="grid-column:1 / -1;">
+      <label style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">Requested Resolution</label>
+      <input type="text" name="requested_resolution" placeholder="e.g., Full refund, replacement device, or urgent safety inspection" class="sn-filter-select" style="width:100%;padding:9px 12px;" />
+    </div>
+    <div style="grid-column:1 / -1;">
+      <label style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">Supporting Attachment (Optional — PDF, DOCX, PNG, JPG, TXT, CSV, max 10MB)</label>
+      <input type="file" name="attachment" accept=".pdf,.docx,.png,.jpg,.jpeg,.txt,.csv" class="sn-filter-select" style="width:100%;padding:8px 10px;" />
+    </div>
+    <div style="grid-column:1 / -1;display:flex;gap:10px;padding-top:6px;">
+      <button type="submit" class="sn-btn-primary">Analyze &amp; Submit Complaint</button>
+      <a href="/complaints" class="sn-btn-outline">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{
+  "active_version": "v1.2",
+  "templates": [
+    {
+      "version": "v1.1",
+      "file": "complaint_analysis_v1.1.txt",
+      "status": "Previous",
+      "created_at": "2026-12-10T09:00:00Z",
+      "notes": "Initial structured JSON prompt covering classification, routing, and basic response generation."
+    },
+    {
+      "version": "v1.2",
+      "file": "complaint_analysis_v1.2.txt",
+      "status": "Active",
+      "created_at": "2026-12-18T12:00:00Z",
+      "notes": "Hardened prompt-injection XML delimiters, multi-issue arrays (3+ issues), policy-precedence instructions, decoupled sentiment vs. urgency rubric."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Audit Logs — SupportNova{% endblock %}
+
+{% block content %}
+<div style="margin-bottom:16px;">
+  <h1 style="font-size:23px;font-weight:800;margin:0;">System Audit Logs</h1>
+  <p style="font-size:12.5px;color:var(--text-secondary);margin:3px 0 0;">Immutable record of submissions, AI/validation decisions, agent overrides, escalations, policy edits, and account events.</p>
+</div>
+
+<div class="sn-table-card">
+  <form method="get" action="/audit-logs" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+    <input name="search" value="{{ filters.search }}" placeholder="Search ticket ID, actor, comment..." class="sn-filter-select" style="flex:1;min-width:180px;" />
+    <select name="action" class="sn-filter-select">
+      <option value="">All Actions</option>
+      {% for a in distinct_actions %}<option value="{{ a }}" {% if filters.action == a %}selected{% endif %}>{{ a }}</option>{% endfor %}
+    </select>
+    <button type="submit" class="sn-btn-dark" style="padding:6px 12px;font-size:12px;">Filter</button>
+    <a href="/audit-logs" class="sn-btn-outline" style="padding:6px 10px;font-size:12px;">Reset</a>
+  </form>
+
+  <div class="sn-table-wrap">
+    <table class="sn-table">
+      <thead><tr><th>Timestamp (UTC)</th><th>Action</th><th>Actor</th><th>Complaint</th><th>Comment</th></tr></thead>
+      <tbody>
+        {% for l in logs %}
+        <tr>
+          <td style="white-space:nowrap;font-size:11px;">{{ l.created_at.strftime('%Y-%m-%d %H:%M') if l.created_at else '' }}</td>
+          <td><span class="sn-cat-chip">{{ l.action }}</span></td>
+          <td style="white-space:nowrap;"><strong>{{ l.actor_name }}</strong> <span style="font-size:10.5px;color:var(--text-secondary);">({{ l.actor_role }})</span></td>
+          <td style="white-space:nowrap;">{% if l.complaint_id %}<a href="/complaints/{{ l.complaint_id }}" style="font-weight:700;text-decoration:underline;">{{ l.complaint_id }}</a>{% else %}—{% endif %}</td>
+          <td style="font-size:11.5px;color:var(--text-secondary);">{{ l.comment }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="sn-empty">No audit entries match these filters.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

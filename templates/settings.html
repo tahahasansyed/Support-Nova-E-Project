@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+{% block title %}Settings — SupportNova{% endblock %}
+
+{% block content %}
+<div style="margin-bottom:16px;">
+  <h1 style="font-size:23px;font-weight:800;margin:0;">Settings &amp; Live Configuration</h1>
+  <p style="font-size:12.5px;color:var(--text-secondary);margin:3px 0 0;">Modify categories, SLA thresholds, and appearance live without restarting or changing source code (SRS Challenge #5 &amp; #14).</p>
+</div>
+
+{% if msg %}<div class="sn-alert success">{{ msg }}</div>{% endif %}
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+  <!-- Appearance / Theme -->
+  <div class="sn-card" style="padding:18px;">
+    <div class="sn-card-title" style="margin-bottom:8px;">Interface Theme</div>
+    <p style="font-size:12.5px;color:var(--text-secondary);margin:0 0 12px;">Switch between Light (Reference Soft White) and Dark workspace modes.</p>
+    <div style="display:flex;gap:8px;">
+      <button type="button" class="sn-btn-primary" onclick="setTheme('light')">Light Theme</button>
+      <button type="button" class="sn-btn-dark" onclick="setTheme('dark')">Dark Theme</button>
+    </div>
+  </div>
+
+  <!-- GenAI Status -->
+  <div class="sn-card" style="padding:18px;">
+    <div class="sn-card-title" style="margin-bottom:8px;">Pipeline 1 GenAI API Status</div>
+    <div style="font-size:12.5px;line-height:1.6;">
+      <div><strong>Provider:</strong> {{ llm_status.provider_label }} · <strong>Model:</strong> {{ llm_status.model }}</div>
+      <div><strong>Status:</strong> {% if llm_status.configured %}<span class="sn-status resolved">Live {{ llm_status.provider_label }} API Active</span>{% else %}<span class="sn-status in-progress">Local Deterministic Mode</span>{% endif %}</div>
+      <div style="color:var(--text-secondary);font-size:11.5px;margin-top:4px;">Set <code>{{ llm_status.key_env_name }}</code> in <code>.env</code> (never commit secrets to GitHub).</div>
+      <form method="post" action="/api/admin/backup" style="margin-top:10px;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+        <button type="submit" class="sn-btn-outline" style="padding:5px 12px;font-size:11.5px;">Download Safe DB Backup</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+  <!-- Live Add Category -->
+  <div class="sn-card" style="padding:18px;">
+    <div class="sn-card-title" style="margin-bottom:10px;">Add New Complaint Category (Live)</div>
+    <form method="post" action="/settings/category" style="display:flex;flex-direction:column;gap:9px;">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+      <input name="name" required placeholder="Category key (e.g., Installation)" class="sn-filter-select" />
+      <input name="display_label" required placeholder="Display Label (e.g., Home Installation)" class="sn-filter-select" />
+      <select name="default_department" class="sn-filter-select">
+        {% for d in cfg.departments %}<option value="{{ d.name }}">{{ d.name }}</option>{% endfor %}
+      </select>
+      <input name="subcategories" required placeholder="Subcategories (comma-separated)" class="sn-filter-select" />
+      <input name="keywords" required placeholder="Detection keywords (comma-separated)" class="sn-filter-select" />
+      <button type="submit" class="sn-btn-primary" style="justify-content:center;">Add Category Live</button>
+    </form>
+  </div>
+
+  <!-- Live SLA Configuration -->
+  <div class="sn-card" style="padding:18px;">
+    <div class="sn-card-title" style="margin-bottom:10px;">SLA Resolution Targets (Hours)</div>
+    <form method="post" action="/settings/sla" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+      <div><label style="font-size:11.5px;font-weight:700;">P0 Critical (hrs)</label><input type="number" name="p0_res" value="{{ cfg.sla_hours.P0.resolution }}" class="sn-filter-select" style="width:100%;" /></div>
+      <div><label style="font-size:11.5px;font-weight:700;">P1 High (hrs)</label><input type="number" name="p1_res" value="{{ cfg.sla_hours.P1.resolution }}" class="sn-filter-select" style="width:100%;" /></div>
+      <div><label style="font-size:11.5px;font-weight:700;">P2 Medium (hrs)</label><input type="number" name="p2_res" value="{{ cfg.sla_hours.P2.resolution }}" class="sn-filter-select" style="width:100%;" /></div>
+      <div><label style="font-size:11.5px;font-weight:700;">P3 Low (hrs)</label><input type="number" name="p3_res" value="{{ cfg.sla_hours.P3.resolution }}" class="sn-filter-select" style="width:100%;" /></div>
+      <div style="grid-column:1 / -1;"><button type="submit" class="sn-btn-dark" style="width:100%;justify-content:center;">Update SLA Thresholds</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- DB-Backed Departments Management -->
+<div class="sn-card" style="padding:18px;margin-top:16px;">
+  <div class="sn-card-title" style="margin-bottom:10px;">Departments Management ({{ departments_db|length }})</div>
+  <form method="post" action="/settings/department/add" style="display:grid;grid-template-columns:1fr 1.6fr auto;gap:8px;margin-bottom:12px;">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+    <input name="name" required placeholder="New department name" class="sn-filter-select" />
+    <input name="description" placeholder="Responsibility description" class="sn-filter-select" />
+    <button type="submit" class="sn-btn-primary" style="padding:6px 14px;font-size:12px;">+ Add Dept</button>
+  </form>
+  <div class="sn-table-wrap">
+    <table class="sn-table">
+      <thead><tr><th>ID</th><th>Department</th><th>Description</th><th>Edit</th></tr></thead>
+      <tbody>
+        {% for d in departments_db %}
+        <tr>
+          <td style="font-weight:700;white-space:nowrap;">{{ d.dept_id }}</td>
+          <td style="font-weight:600;white-space:nowrap;">{{ d.name }}</td>
+          <td style="font-size:11.5px;color:var(--text-secondary);">{{ d.description }}</td>
+          <td>
+            <details>
+              <summary style="cursor:pointer;font-size:11px;font-weight:700;color:var(--champagne-deep);">Edit</summary>
+              <form method="post" action="/settings/department/{{ d.dept_id }}/edit" style="display:flex;gap:6px;margin-top:5px;flex-wrap:wrap;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+                <input name="name" value="{{ d.name }}" class="sn-filter-select" style="font-size:11px;" />
+                <input name="description" value="{{ d.description }}" class="sn-filter-select" style="font-size:11px;min-width:160px;" />
+                <button type="submit" class="sn-btn-dark" style="font-size:11px;padding:4px 10px;">Save</button>
+              </form>
+            </details>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- DB-Backed Routing Rule Matrix -->
+<div class="sn-card" style="padding:18px;margin-top:16px;">
+  <div class="sn-card-title" style="margin-bottom:10px;">Routing Rule Matrix ({{ routing_db|length }} Rules — Synced to Pipeline 2)</div>
+  <form method="post" action="/settings/routing/add" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:12px;">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+    <input name="category" required placeholder="Category (unique)" class="sn-filter-select" />
+    <select name="primary_department" class="sn-filter-select">{% for d in departments_db %}<option value="{{ d.name }}">{{ d.name }}</option>{% endfor %}</select>
+    <input name="supporting_departments" placeholder="Supporting depts (csv)" class="sn-filter-select" />
+    <input name="conditions" placeholder="Conditions" class="sn-filter-select" />
+    <button type="submit" class="sn-btn-primary" style="padding:6px 12px;font-size:12px;justify-content:center;">+ Add Rule</button>
+  </form>
+  <div class="sn-table-wrap">
+    <table class="sn-table">
+      <thead><tr><th>ID</th><th>Category</th><th>Primary Dept</th><th>Supporting</th><th>Conditions</th><th>Edit</th></tr></thead>
+      <tbody>
+        {% for r in routing_db %}
+        <tr>
+          <td style="font-weight:700;white-space:nowrap;">{{ r.rule_id }}</td>
+          <td>{{ r.category }}</td>
+          <td><strong>{{ r.primary_department }}</strong></td>
+          <td style="font-size:11px;">{{ (r.supporting_departments or [])|join(', ') or '—' }}</td>
+          <td style="font-size:11px;color:var(--text-secondary);">{{ r.conditions }}</td>
+          <td>
+            <details>
+              <summary style="cursor:pointer;font-size:11px;font-weight:700;color:var(--champagne-deep);">Edit</summary>
+              <form method="post" action="/settings/routing/{{ r.rule_id }}/edit" style="display:flex;gap:6px;margin-top:5px;flex-wrap:wrap;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+                <select name="primary_department" class="sn-filter-select" style="font-size:11px;">{% for d in departments_db %}<option value="{{ d.name }}" {% if r.primary_department == d.name %}selected{% endif %}>{{ d.name }}</option>{% endfor %}</select>
+                <input name="supporting_departments" value="{{ (r.supporting_departments or [])|join(', ') }}" class="sn-filter-select" style="font-size:11px;" />
+                <input name="conditions" value="{{ r.conditions }}" class="sn-filter-select" style="font-size:11px;" />
+                <button type="submit" class="sn-btn-dark" style="font-size:11px;padding:4px 10px;">Save</button>
+              </form>
+            </details>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- DB-Backed Escalation Rules -->
+<div class="sn-card" style="padding:18px;margin-top:16px;">
+  <div class="sn-card-title" style="margin-bottom:10px;">Mandatory Escalation Rules ({{ escalations_db|length }} Rules — Synced to Pipeline 2)</div>
+  <form method="post" action="/settings/escalation/add" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px;">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+    <input name="name" required placeholder="Rule name" class="sn-filter-select" />
+    <select name="trigger_type" class="sn-filter-select"><option value="keyword">keyword</option><option value="amount_gte">amount_gte</option><option value="repeat_flag">repeat_flag</option></select>
+    <input name="keywords" placeholder="Keywords (csv)" class="sn-filter-select" />
+    <select name="urgency" class="sn-filter-select"><option>Critical</option><option selected>High</option><option>Medium</option><option>Low</option></select>
+    <select name="priority" class="sn-filter-select"><option>P0</option><option selected>P1</option><option>P2</option><option>P3</option></select>
+    <select name="escalation_level" class="sn-filter-select"><option>Supervisor Review</option><option>Department Manager</option><option>Specialist Team</option><option>Compliance Review</option><option>Critical Management Escalation</option></select>
+    <select name="department" class="sn-filter-select"><option value="">Any Dept</option>{% for d in departments_db %}<option value="{{ d.name }}">{{ d.name }}</option>{% endfor %}</select>
+    <button type="submit" class="sn-btn-primary" style="padding:6px 12px;font-size:12px;justify-content:center;">+ Add Esc Rule</button>
+  </form>
+  <div class="sn-table-wrap">
+    <table class="sn-table">
+      <thead><tr><th>ID</th><th>Rule</th><th>Type</th><th>Severity</th><th>Level</th><th>Edit</th></tr></thead>
+      <tbody>
+        {% for er in escalations_db[:20] %}
+        <tr>
+          <td style="font-weight:700;white-space:nowrap;">{{ er.rule_id }}</td>
+          <td style="font-size:11.5px;"><strong>{{ er.name }}</strong></td>
+          <td style="font-size:11px;">{{ er.trigger_type }}</td>
+          <td style="white-space:nowrap;"><span class="sn-prio"><span class="sn-prio-dot {{ er.priority|lower }}"></span>{{ er.priority }} · {{ er.urgency }}</span></td>
+          <td style="font-size:11px;">{{ er.escalation_level }}</td>
+          <td>
+            <details>
+              <summary style="cursor:pointer;font-size:11px;font-weight:700;color:var(--champagne-deep);">Edit</summary>
+              <form method="post" action="/settings/escalation/{{ er.rule_id }}/edit" style="display:flex;gap:5px;margin-top:5px;flex-wrap:wrap;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+                <input name="name" value="{{ er.name }}" class="sn-filter-select" style="font-size:11px;" />
+                <input name="keywords" value="{{ (er.keywords or [])|join(', ') }}" class="sn-filter-select" style="font-size:11px;" />
+                <select name="urgency" class="sn-filter-select" style="font-size:11px;">{% for u in ['Critical','High','Medium','Low'] %}<option {% if er.urgency == u %}selected{% endif %}>{{ u }}</option>{% endfor %}</select>
+                <select name="priority" class="sn-filter-select" style="font-size:11px;">{% for p in ['P0','P1','P2','P3'] %}<option {% if er.priority == p %}selected{% endif %}>{{ p }}</option>{% endfor %}</select>
+                <select name="escalation_level" class="sn-filter-select" style="font-size:11px;">{% for lv in ['Supervisor Review','Department Manager','Specialist Team','Compliance Review','Critical Management Escalation'] %}<option {% if er.escalation_level == lv %}selected{% endif %}>{{ lv }}</option>{% endfor %}</select>
+                <button type="submit" class="sn-btn-dark" style="font-size:11px;padding:4px 9px;">Save</button>
+              </form>
+            </details>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  function setTheme(t) {
+    if (t === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+    localStorage.setItem("sn_theme", t);
+  }
+</script>
+{% endblock %}

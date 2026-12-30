@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Follow-Up Queue — SupportNova{% endblock %}
+
+{% block content %}
+<div style="margin-bottom:16px;">
+  <h1 style="font-size:23px;font-weight:800;margin:0;">Follow-Up Queue</h1>
+  <p style="font-size:12.5px;color:var(--text-secondary);margin:3px 0 0;">Schedule, track, complete, and reschedule customer follow-ups from live database timestamps.</p>
+</div>
+
+{% if msg %}<div class="sn-alert {% if 'Error' in msg %}error{% else %}success{% endif %}">{{ msg }}</div>{% endif %}
+
+{% if counts.overdue > 0 %}
+<div class="sn-alert error"><strong>Reminder:</strong> {{ counts.overdue }} overdue follow-up{{ 's' if counts.overdue != 1 else '' }} require immediate agent action.</div>
+{% endif %}
+
+<div style="display:flex;flex-direction:column;gap:16px;">
+  <div class="sn-table-card">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+      {% for key, label, cnt in [('all','All',counts.all), ('overdue','Overdue',counts.overdue), ('upcoming','Upcoming',counts.upcoming), ('completed','Completed',counts.completed)] %}
+      <a href="/follow-ups?tab={{ key }}" class="sn-quick-btn {% if tab == key %}active{% endif %}">{{ label }} ({{ cnt }})</a>
+      {% endfor %}
+    </div>
+
+    <div class="sn-table-wrap">
+      <table class="sn-table">
+        <thead><tr><th>Complaint</th><th>Customer</th><th>Type &amp; Notes</th><th>Agent</th><th>Due</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+          {% for row in items %}
+          {% set f = row.f %}
+          <tr>
+            <td style="white-space:nowrap;"><a href="/complaints/{{ f.complaint_id }}" style="font-weight:700;text-decoration:underline;">{{ f.complaint_id }}</a></td>
+            <td style="white-space:nowrap;">{{ f.customer_name }}</td>
+            <td style="max-width:190px;">
+              <div style="font-weight:600;font-size:11.5px;">{{ f.follow_up_type }}</div>
+              <div style="font-size:11px;color:var(--text-secondary);">{{ f.notes or '—' }}</div>
+            </td>
+            <td style="white-space:nowrap;">{{ f.assigned_agent }}</td>
+            <td style="white-space:nowrap;font-size:11px;">
+              {{ row.due_label }}
+              {% if row.is_overdue %}<div style="color:var(--red);font-weight:700;font-size:10px;">OVERDUE</div>{% endif %}
+            </td>
+            <td><span class="sn-status {% if f.status == 'Completed' %}resolved{% elif row.is_overdue %}escalated{% elif f.status == 'Scheduled' %}in-progress{% else %}awaiting-customer{% endif %}">{{ 'Overdue' if row.is_overdue else f.status }}</span></td>
+            <td>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+                {% if f.status != 'Completed' %}
+                <form method="post" action="/follow-ups/{{ f.id }}/update" style="margin:0;">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+                  <input type="hidden" name="status" value="Completed" />
+                  <button type="submit" class="sn-btn-primary" style="font-size:10.5px;padding:4px 8px;">Done</button>
+                </form>
+                {% endif %}
+                <details>
+                  <summary style="cursor:pointer;font-size:10.5px;font-weight:700;color:var(--text-secondary);">Reschedule</summary>
+                  <form method="post" action="/follow-ups/{{ f.id }}/update" style="display:flex;flex-direction:column;gap:5px;margin-top:6px;min-width:170px;">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+                    <input type="hidden" name="status" value="Scheduled" />
+                    <input type="datetime-local" name="scheduled_for" class="sn-filter-select" style="font-size:11px;" />
+                    <input name="notes" placeholder="Update note..." value="{{ f.notes }}" class="sn-filter-select" style="font-size:11px;" />
+                    <button type="submit" class="sn-btn-dark" style="font-size:10.5px;padding:4px 8px;justify-content:center;">Save</button>
+                  </form>
+                </details>
+              </div>
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="7" class="sn-empty">No follow-ups in this view.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Schedule New Follow-Up (clean horizontal form bar, zero table squeeze!) -->
+  <div class="sn-card" style="padding:18px;">
+    <div class="sn-card-title" style="margin-bottom:10px;">Schedule Follow-Up</div>
+    <form method="post" action="/follow-ups/create" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end;">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+      <label style="font-size:11px;font-weight:700;color:var(--text-secondary);">Complaint ID *
+        <input name="complaint_id" required placeholder="CMP-1001" class="sn-filter-select" style="width:100%;margin-top:3px;" />
+      </label>
+      <label style="font-size:11px;font-weight:700;color:var(--text-secondary);">Assigned Agent
+        <select name="assigned_agent" class="sn-filter-select" style="width:100%;margin-top:3px;">
+          {% for s in staff_users %}<option value="{{ s.full_name }}">{{ s.full_name }} ({{ s.role|title }})</option>{% endfor %}
+        </select>
+      </label>
+      <label style="font-size:11px;font-weight:700;color:var(--text-secondary);">Follow-Up Type
+        <select name="follow_up_type" class="sn-filter-select" style="width:100%;margin-top:3px;">
+          <option>Request for Additional Information</option>
+          <option>Resolution Confirmation</option>
+          <option>Refund-Status Update</option>
+          <option>Replacement-Status Update</option>
+          <option>Escalation Acknowledgement</option>
+          <option>Closure Confirmation</option>
+        </select>
+      </label>
+      <label style="font-size:11px;font-weight:700;color:var(--text-secondary);">Scheduled Date &amp; Time (UTC) *
+        <input type="datetime-local" name="scheduled_for" required value="2026-12-23T10:00" class="sn-filter-select" style="width:100%;margin-top:3px;" />
+      </label>
+      <label style="font-size:11px;font-weight:700;color:var(--text-secondary);">Notes
+        <textarea name="notes" rows="2" placeholder="Next action details..." class="sn-filter-select" style="width:100%;margin-top:3px;"></textarea>
+      </label>
+      <button type="submit" class="sn-btn-primary" style="justify-content:center;margin-top:4px;">Schedule Follow-Up</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

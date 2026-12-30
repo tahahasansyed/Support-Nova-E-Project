@@ -1,0 +1,4596 @@
+{
+  "version": "1.2",
+  "count": 153,
+  "rules": [
+    {
+      "rule_id": "RULE-001",
+      "category": "Billing",
+      "subcategory": "Duplicate Charge",
+      "conditions": "customer_type == 'Standard' AND category == 'Billing' AND subcategory == 'Duplicate Charge'",
+      "department": "Finance",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-BIL-01",
+      "policy_section": "2.1",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and billing record against POL-BIL-01 \u00a72.1.",
+        "Execute standard duplicate charge diagnostic checklist for Finance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": false,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": true,
+      "max_compensation_usd": 25.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-002",
+      "category": "Billing",
+      "subcategory": "Duplicate Charge",
+      "conditions": "customer_type == 'VIP' AND category == 'Billing' AND subcategory == 'Duplicate Charge'",
+      "department": "Finance",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-BIL-01",
+      "policy_section": "2.1",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and billing record against POL-BIL-01 \u00a72.1.",
+        "Execute standard duplicate charge diagnostic checklist for Finance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": true,
+      "max_compensation_usd": 37.5,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-003",
+      "category": "Billing",
+      "subcategory": "Duplicate Charge",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Billing' AND subcategory == 'Duplicate Charge'",
+      "department": "Finance",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-BIL-01",
+      "policy_section": "2.1",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and billing record against POL-BIL-01 \u00a72.1.",
+        "Execute standard duplicate charge diagnostic checklist for Finance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": true,
+      "max_compensation_usd": 37.5,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-004",
+      "category": "Billing",
+      "subcategory": "Incorrect Charge",
+      "conditions": "customer_type == 'Standard' AND category == 'Billing' AND subcategory == 'Incorrect Charge'",
+      "department": "Finance",
+      "urgency": "Medium",
+      "priority": "P2",
+      "policy_id": "POL-BIL-01",
+      "policy_section": "2.1",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and billing record against POL-BIL-01 \u00a72.1.",
+        "Execute standard incorrect charge diagnostic checklist for Finance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": false,
+      "follow_up_hours": 24,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": true,
+      "max_compensation_usd": 25.0,
+      "sla_hours": 36
+    },
+    {
+      "rule_id": "RULE-005",
+      "category": "Billing",
+      "subcategory": "Incorrect Charge",
+      "conditions": "customer_type == 'VIP' AND category == 'Billing' AND subcategory == 'Incorrect Charge'",
+      "department": "Finance",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-BIL-01",
+      "policy_section": "2.1",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and billing record against POL-BIL-01 \u00a72.1.",
+        "Execute standard incorrect charge diagnostic checklist for Finance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": true,
+      "max_compensation_usd": 37.5,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-006",
+      "category": "Billing",
+      "subcategory": "Incorrect Charge",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Billing' AND subcategory == 'Incorrect Charge'",
+      "department": "Finance",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-BIL-01",
+      "policy_section": "2.1",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and billing record against POL-BIL-01 \u00a72.1.",
+        "Execute standard incorrect charge diagnostic checklist for Finance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": true,
+      "max_compensation_usd": 37.5,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-007",
+      "category": "Billing",
+      "subcategory": "Payment Failure",
+      "conditions": "customer_type == 'Standard' AND category == 'Billing' AND subcategory == 'Payment Failure'",
+      "department": "Finance",
+      "urgency": "Medium",
+      "priority": "P2",
+      "policy_id": "POL-BIL-01",
+      "policy_section": "2.1",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and billing record against POL-BIL-01 \u00a72.1.",
+        "Execute standard payment failure diagnostic checklist for Finance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": false,
+      "follow_up_hours": 24,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": true,
+      "max_compensation_usd": 25.0,
+      "sla_hours": 36
+    },
+    {
+      "rule_id": "RULE-008",
+      "category": "Billing",
+      "subcategory": "Payment Failure",
+      "conditions": "customer_type == 'VIP' AND category == 'Billing' AND subcategory == 'Payment Failure'",
+      "department": "Finance",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-BIL-01",
+      "policy_section": "2.1",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and billing record against POL-BIL-01 \u00a72.1.",
+        "Execute standard payment failure diagnostic checklist for Finance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": true,
+      "max_compensation_usd": 37.5,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-009",
+      "category": "Billing",
+      "subcategory": "Payment Failure",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Billing' AND subcategory == 'Payment Failure'",
+      "department": "Finance",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-BIL-01",
+      "policy_section": "2.1",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and billing record against POL-BIL-01 \u00a72.1.",
+        "Execute standard payment failure diagnostic checklist for Finance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": true,
+      "max_compensation_usd": 37.5,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-010",
+      "category": "Billing",
+      "subcategory": "Refund Missing",
+      "conditions": "customer_type == 'Standard' AND category == 'Billing' AND subcategory == 'Refund Missing'",
+      "department": "Finance",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-BIL-01",
+      "policy_section": "2.1",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and billing record against POL-BIL-01 \u00a72.1.",
+        "Execute standard refund missing diagnostic checklist for Finance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": false,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": true,
+      "max_compensation_usd": 25.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-011",
+      "category": "Billing",
+      "subcategory": "Refund Missing",
+      "conditions": "customer_type == 'VIP' AND category == 'Billing' AND subcategory == 'Refund Missing'",
+      "department": "Finance",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-BIL-01",
+      "policy_section": "2.1",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and billing record against POL-BIL-01 \u00a72.1.",
+        "Execute standard refund missing diagnostic checklist for Finance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": true,
+      "max_compensation_usd": 37.5,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-012",
+      "category": "Billing",
+      "subcategory": "Refund Missing",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Billing' AND subcategory == 'Refund Missing'",
+      "department": "Finance",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-BIL-01",
+      "policy_section": "2.1",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and billing record against POL-BIL-01 \u00a72.1.",
+        "Execute standard refund missing diagnostic checklist for Finance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": true,
+      "max_compensation_usd": 37.5,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-013",
+      "category": "Billing",
+      "subcategory": "Subscription Renewal",
+      "conditions": "customer_type == 'Standard' AND category == 'Billing' AND subcategory == 'Subscription Renewal'",
+      "department": "Finance",
+      "urgency": "Medium",
+      "priority": "P2",
+      "policy_id": "POL-BIL-01",
+      "policy_section": "2.1",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and billing record against POL-BIL-01 \u00a72.1.",
+        "Execute standard subscription renewal diagnostic checklist for Finance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": false,
+      "follow_up_hours": 24,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": true,
+      "max_compensation_usd": 25.0,
+      "sla_hours": 36
+    },
+    {
+      "rule_id": "RULE-014",
+      "category": "Billing",
+      "subcategory": "Subscription Renewal",
+      "conditions": "customer_type == 'VIP' AND category == 'Billing' AND subcategory == 'Subscription Renewal'",
+      "department": "Finance",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-BIL-01",
+      "policy_section": "2.1",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and billing record against POL-BIL-01 \u00a72.1.",
+        "Execute standard subscription renewal diagnostic checklist for Finance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": true,
+      "max_compensation_usd": 37.5,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-015",
+      "category": "Billing",
+      "subcategory": "Subscription Renewal",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Billing' AND subcategory == 'Subscription Renewal'",
+      "department": "Finance",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-BIL-01",
+      "policy_section": "2.1",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and billing record against POL-BIL-01 \u00a72.1.",
+        "Execute standard subscription renewal diagnostic checklist for Finance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": true,
+      "max_compensation_usd": 37.5,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-016",
+      "category": "Technical",
+      "subcategory": "App Crash",
+      "conditions": "customer_type == 'Standard' AND category == 'Technical' AND subcategory == 'App Crash'",
+      "department": "IT Support",
+      "urgency": "Medium",
+      "priority": "P2",
+      "policy_id": "POL-TEC-01",
+      "policy_section": "3.0",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and technical record against POL-TEC-01 \u00a73.0.",
+        "Execute standard app crash diagnostic checklist for IT Support.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": false,
+      "follow_up_hours": 24,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 36
+    },
+    {
+      "rule_id": "RULE-017",
+      "category": "Technical",
+      "subcategory": "App Crash",
+      "conditions": "customer_type == 'VIP' AND category == 'Technical' AND subcategory == 'App Crash'",
+      "department": "IT Support",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-TEC-01",
+      "policy_section": "3.0",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and technical record against POL-TEC-01 \u00a73.0.",
+        "Execute standard app crash diagnostic checklist for IT Support.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-018",
+      "category": "Technical",
+      "subcategory": "App Crash",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Technical' AND subcategory == 'App Crash'",
+      "department": "IT Support",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-TEC-01",
+      "policy_section": "3.0",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and technical record against POL-TEC-01 \u00a73.0.",
+        "Execute standard app crash diagnostic checklist for IT Support.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-019",
+      "category": "Technical",
+      "subcategory": "Firmware Bug",
+      "conditions": "customer_type == 'Standard' AND category == 'Technical' AND subcategory == 'Firmware Bug'",
+      "department": "IT Support",
+      "urgency": "Medium",
+      "priority": "P2",
+      "policy_id": "POL-TEC-01",
+      "policy_section": "3.0",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and technical record against POL-TEC-01 \u00a73.0.",
+        "Execute standard firmware bug diagnostic checklist for IT Support.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": false,
+      "follow_up_hours": 24,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 36
+    },
+    {
+      "rule_id": "RULE-020",
+      "category": "Technical",
+      "subcategory": "Firmware Bug",
+      "conditions": "customer_type == 'VIP' AND category == 'Technical' AND subcategory == 'Firmware Bug'",
+      "department": "IT Support",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-TEC-01",
+      "policy_section": "3.0",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and technical record against POL-TEC-01 \u00a73.0.",
+        "Execute standard firmware bug diagnostic checklist for IT Support.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-021",
+      "category": "Technical",
+      "subcategory": "Firmware Bug",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Technical' AND subcategory == 'Firmware Bug'",
+      "department": "IT Support",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-TEC-01",
+      "policy_section": "3.0",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and technical record against POL-TEC-01 \u00a73.0.",
+        "Execute standard firmware bug diagnostic checklist for IT Support.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-022",
+      "category": "Technical",
+      "subcategory": "Connectivity Issue",
+      "conditions": "customer_type == 'Standard' AND category == 'Technical' AND subcategory == 'Connectivity Issue'",
+      "department": "IT Support",
+      "urgency": "Medium",
+      "priority": "P2",
+      "policy_id": "POL-TEC-01",
+      "policy_section": "3.0",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and technical record against POL-TEC-01 \u00a73.0.",
+        "Execute standard connectivity issue diagnostic checklist for IT Support.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": false,
+      "follow_up_hours": 24,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 36
+    },
+    {
+      "rule_id": "RULE-023",
+      "category": "Technical",
+      "subcategory": "Connectivity Issue",
+      "conditions": "customer_type == 'VIP' AND category == 'Technical' AND subcategory == 'Connectivity Issue'",
+      "department": "IT Support",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-TEC-01",
+      "policy_section": "3.0",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and technical record against POL-TEC-01 \u00a73.0.",
+        "Execute standard connectivity issue diagnostic checklist for IT Support.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-024",
+      "category": "Technical",
+      "subcategory": "Connectivity Issue",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Technical' AND subcategory == 'Connectivity Issue'",
+      "department": "IT Support",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-TEC-01",
+      "policy_section": "3.0",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and technical record against POL-TEC-01 \u00a73.0.",
+        "Execute standard connectivity issue diagnostic checklist for IT Support.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-025",
+      "category": "Technical",
+      "subcategory": "Smart Hub Offline",
+      "conditions": "customer_type == 'Standard' AND category == 'Technical' AND subcategory == 'Smart Hub Offline'",
+      "department": "IT Support",
+      "urgency": "Medium",
+      "priority": "P2",
+      "policy_id": "POL-TEC-01",
+      "policy_section": "3.0",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and technical record against POL-TEC-01 \u00a73.0.",
+        "Execute standard smart hub offline diagnostic checklist for IT Support.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": false,
+      "follow_up_hours": 24,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 36
+    },
+    {
+      "rule_id": "RULE-026",
+      "category": "Technical",
+      "subcategory": "Smart Hub Offline",
+      "conditions": "customer_type == 'VIP' AND category == 'Technical' AND subcategory == 'Smart Hub Offline'",
+      "department": "IT Support",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-TEC-01",
+      "policy_section": "3.0",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and technical record against POL-TEC-01 \u00a73.0.",
+        "Execute standard smart hub offline diagnostic checklist for IT Support.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-027",
+      "category": "Technical",
+      "subcategory": "Smart Hub Offline",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Technical' AND subcategory == 'Smart Hub Offline'",
+      "department": "IT Support",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-TEC-01",
+      "policy_section": "3.0",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and technical record against POL-TEC-01 \u00a73.0.",
+        "Execute standard smart hub offline diagnostic checklist for IT Support.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-028",
+      "category": "Technical",
+      "subcategory": "Integration Failure",
+      "conditions": "customer_type == 'Standard' AND category == 'Technical' AND subcategory == 'Integration Failure'",
+      "department": "IT Support",
+      "urgency": "Medium",
+      "priority": "P2",
+      "policy_id": "POL-TEC-01",
+      "policy_section": "3.0",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and technical record against POL-TEC-01 \u00a73.0.",
+        "Execute standard integration failure diagnostic checklist for IT Support.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": false,
+      "follow_up_hours": 24,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 36
+    },
+    {
+      "rule_id": "RULE-029",
+      "category": "Technical",
+      "subcategory": "Integration Failure",
+      "conditions": "customer_type == 'VIP' AND category == 'Technical' AND subcategory == 'Integration Failure'",
+      "department": "IT Support",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-TEC-01",
+      "policy_section": "3.0",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and technical record against POL-TEC-01 \u00a73.0.",
+        "Execute standard integration failure diagnostic checklist for IT Support.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-030",
+      "category": "Technical",
+      "subcategory": "Integration Failure",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Technical' AND subcategory == 'Integration Failure'",
+      "department": "IT Support",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-TEC-01",
+      "policy_section": "3.0",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and technical record against POL-TEC-01 \u00a73.0.",
+        "Execute standard integration failure diagnostic checklist for IT Support.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-031",
+      "category": "Product",
+      "subcategory": "Damaged Product",
+      "conditions": "customer_type == 'Standard' AND category == 'Product' AND subcategory == 'Damaged Product'",
+      "department": "Returns",
+      "urgency": "Medium",
+      "priority": "P2",
+      "policy_id": "POL-PRD-01",
+      "policy_section": "1.4",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and product record against POL-PRD-01 \u00a71.4.",
+        "Execute standard damaged product diagnostic checklist for Returns.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": false,
+      "follow_up_hours": 24,
+      "refund_eligible": true,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 30.0,
+      "sla_hours": 36
+    },
+    {
+      "rule_id": "RULE-032",
+      "category": "Product",
+      "subcategory": "Damaged Product",
+      "conditions": "customer_type == 'VIP' AND category == 'Product' AND subcategory == 'Damaged Product'",
+      "department": "Returns",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-PRD-01",
+      "policy_section": "1.4",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and product record against POL-PRD-01 \u00a71.4.",
+        "Execute standard damaged product diagnostic checklist for Returns.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 45.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-033",
+      "category": "Product",
+      "subcategory": "Damaged Product",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Product' AND subcategory == 'Damaged Product'",
+      "department": "Returns",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-PRD-01",
+      "policy_section": "1.4",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and product record against POL-PRD-01 \u00a71.4.",
+        "Execute standard damaged product diagnostic checklist for Returns.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 45.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-034",
+      "category": "Product",
+      "subcategory": "Defective Hardware",
+      "conditions": "customer_type == 'Standard' AND category == 'Product' AND subcategory == 'Defective Hardware'",
+      "department": "Returns",
+      "urgency": "Medium",
+      "priority": "P2",
+      "policy_id": "POL-PRD-01",
+      "policy_section": "1.4",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and product record against POL-PRD-01 \u00a71.4.",
+        "Execute standard defective hardware diagnostic checklist for Returns.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": false,
+      "follow_up_hours": 24,
+      "refund_eligible": true,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 30.0,
+      "sla_hours": 36
+    },
+    {
+      "rule_id": "RULE-035",
+      "category": "Product",
+      "subcategory": "Defective Hardware",
+      "conditions": "customer_type == 'VIP' AND category == 'Product' AND subcategory == 'Defective Hardware'",
+      "department": "Returns",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-PRD-01",
+      "policy_section": "1.4",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and product record against POL-PRD-01 \u00a71.4.",
+        "Execute standard defective hardware diagnostic checklist for Returns.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 45.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-036",
+      "category": "Product",
+      "subcategory": "Defective Hardware",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Product' AND subcategory == 'Defective Hardware'",
+      "department": "Returns",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-PRD-01",
+      "policy_section": "1.4",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and product record against POL-PRD-01 \u00a71.4.",
+        "Execute standard defective hardware diagnostic checklist for Returns.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 45.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-037",
+      "category": "Product",
+      "subcategory": "Missing Accessories",
+      "conditions": "customer_type == 'Standard' AND category == 'Product' AND subcategory == 'Missing Accessories'",
+      "department": "Returns",
+      "urgency": "Medium",
+      "priority": "P2",
+      "policy_id": "POL-PRD-01",
+      "policy_section": "1.4",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and product record against POL-PRD-01 \u00a71.4.",
+        "Execute standard missing accessories diagnostic checklist for Returns.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": false,
+      "follow_up_hours": 24,
+      "refund_eligible": true,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 30.0,
+      "sla_hours": 36
+    },
+    {
+      "rule_id": "RULE-038",
+      "category": "Product",
+      "subcategory": "Missing Accessories",
+      "conditions": "customer_type == 'VIP' AND category == 'Product' AND subcategory == 'Missing Accessories'",
+      "department": "Returns",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-PRD-01",
+      "policy_section": "1.4",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and product record against POL-PRD-01 \u00a71.4.",
+        "Execute standard missing accessories diagnostic checklist for Returns.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 45.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-039",
+      "category": "Product",
+      "subcategory": "Missing Accessories",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Product' AND subcategory == 'Missing Accessories'",
+      "department": "Returns",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-PRD-01",
+      "policy_section": "1.4",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and product record against POL-PRD-01 \u00a71.4.",
+        "Execute standard missing accessories diagnostic checklist for Returns.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 45.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-040",
+      "category": "Product",
+      "subcategory": "Wrong Item Sent",
+      "conditions": "customer_type == 'Standard' AND category == 'Product' AND subcategory == 'Wrong Item Sent'",
+      "department": "Returns",
+      "urgency": "Medium",
+      "priority": "P2",
+      "policy_id": "POL-PRD-01",
+      "policy_section": "1.4",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and product record against POL-PRD-01 \u00a71.4.",
+        "Execute standard wrong item sent diagnostic checklist for Returns.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": false,
+      "follow_up_hours": 24,
+      "refund_eligible": true,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 30.0,
+      "sla_hours": 36
+    },
+    {
+      "rule_id": "RULE-041",
+      "category": "Product",
+      "subcategory": "Wrong Item Sent",
+      "conditions": "customer_type == 'VIP' AND category == 'Product' AND subcategory == 'Wrong Item Sent'",
+      "department": "Returns",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-PRD-01",
+      "policy_section": "1.4",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and product record against POL-PRD-01 \u00a71.4.",
+        "Execute standard wrong item sent diagnostic checklist for Returns.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 45.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-042",
+      "category": "Product",
+      "subcategory": "Wrong Item Sent",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Product' AND subcategory == 'Wrong Item Sent'",
+      "department": "Returns",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-PRD-01",
+      "policy_section": "1.4",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and product record against POL-PRD-01 \u00a71.4.",
+        "Execute standard wrong item sent diagnostic checklist for Returns.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 45.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-043",
+      "category": "Product",
+      "subcategory": "Battery Drain",
+      "conditions": "customer_type == 'Standard' AND category == 'Product' AND subcategory == 'Battery Drain'",
+      "department": "Returns",
+      "urgency": "Medium",
+      "priority": "P2",
+      "policy_id": "POL-PRD-01",
+      "policy_section": "1.4",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and product record against POL-PRD-01 \u00a71.4.",
+        "Execute standard battery drain diagnostic checklist for Returns.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": false,
+      "follow_up_hours": 24,
+      "refund_eligible": true,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 30.0,
+      "sla_hours": 36
+    },
+    {
+      "rule_id": "RULE-044",
+      "category": "Product",
+      "subcategory": "Battery Drain",
+      "conditions": "customer_type == 'VIP' AND category == 'Product' AND subcategory == 'Battery Drain'",
+      "department": "Returns",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-PRD-01",
+      "policy_section": "1.4",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and product record against POL-PRD-01 \u00a71.4.",
+        "Execute standard battery drain diagnostic checklist for Returns.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 45.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-045",
+      "category": "Product",
+      "subcategory": "Battery Drain",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Product' AND subcategory == 'Battery Drain'",
+      "department": "Returns",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-PRD-01",
+      "policy_section": "1.4",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and product record against POL-PRD-01 \u00a71.4.",
+        "Execute standard battery drain diagnostic checklist for Returns.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 45.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-046",
+      "category": "Delivery",
+      "subcategory": "Delayed Delivery",
+      "conditions": "customer_type == 'Standard' AND category == 'Delivery' AND subcategory == 'Delayed Delivery'",
+      "department": "Logistics",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-DEL-04",
+      "policy_section": "5.2",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and delivery record against POL-DEL-04 \u00a75.2.",
+        "Execute standard delayed delivery diagnostic checklist for Logistics.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 20.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-047",
+      "category": "Delivery",
+      "subcategory": "Delayed Delivery",
+      "conditions": "customer_type == 'VIP' AND category == 'Delivery' AND subcategory == 'Delayed Delivery'",
+      "department": "Logistics",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-DEL-04",
+      "policy_section": "5.2",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and delivery record against POL-DEL-04 \u00a75.2.",
+        "Execute standard delayed delivery diagnostic checklist for Logistics.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 30.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-048",
+      "category": "Delivery",
+      "subcategory": "Delayed Delivery",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Delivery' AND subcategory == 'Delayed Delivery'",
+      "department": "Logistics",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-DEL-04",
+      "policy_section": "5.2",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and delivery record against POL-DEL-04 \u00a75.2.",
+        "Execute standard delayed delivery diagnostic checklist for Logistics.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 30.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-049",
+      "category": "Delivery",
+      "subcategory": "Lost Shipment",
+      "conditions": "customer_type == 'Standard' AND category == 'Delivery' AND subcategory == 'Lost Shipment'",
+      "department": "Logistics",
+      "urgency": "Medium",
+      "priority": "P2",
+      "policy_id": "POL-DEL-04",
+      "policy_section": "5.2",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and delivery record against POL-DEL-04 \u00a75.2.",
+        "Execute standard lost shipment diagnostic checklist for Logistics.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 24,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 20.0,
+      "sla_hours": 36
+    },
+    {
+      "rule_id": "RULE-050",
+      "category": "Delivery",
+      "subcategory": "Lost Shipment",
+      "conditions": "customer_type == 'VIP' AND category == 'Delivery' AND subcategory == 'Lost Shipment'",
+      "department": "Logistics",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-DEL-04",
+      "policy_section": "5.2",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and delivery record against POL-DEL-04 \u00a75.2.",
+        "Execute standard lost shipment diagnostic checklist for Logistics.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 30.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-051",
+      "category": "Delivery",
+      "subcategory": "Lost Shipment",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Delivery' AND subcategory == 'Lost Shipment'",
+      "department": "Logistics",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-DEL-04",
+      "policy_section": "5.2",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and delivery record against POL-DEL-04 \u00a75.2.",
+        "Execute standard lost shipment diagnostic checklist for Logistics.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 30.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-052",
+      "category": "Delivery",
+      "subcategory": "Wrong Address Delivery",
+      "conditions": "customer_type == 'Standard' AND category == 'Delivery' AND subcategory == 'Wrong Address Delivery'",
+      "department": "Logistics",
+      "urgency": "Medium",
+      "priority": "P2",
+      "policy_id": "POL-DEL-04",
+      "policy_section": "5.2",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and delivery record against POL-DEL-04 \u00a75.2.",
+        "Execute standard wrong address delivery diagnostic checklist for Logistics.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 24,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 20.0,
+      "sla_hours": 36
+    },
+    {
+      "rule_id": "RULE-053",
+      "category": "Delivery",
+      "subcategory": "Wrong Address Delivery",
+      "conditions": "customer_type == 'VIP' AND category == 'Delivery' AND subcategory == 'Wrong Address Delivery'",
+      "department": "Logistics",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-DEL-04",
+      "policy_section": "5.2",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and delivery record against POL-DEL-04 \u00a75.2.",
+        "Execute standard wrong address delivery diagnostic checklist for Logistics.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 30.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-054",
+      "category": "Delivery",
+      "subcategory": "Wrong Address Delivery",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Delivery' AND subcategory == 'Wrong Address Delivery'",
+      "department": "Logistics",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-DEL-04",
+      "policy_section": "5.2",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and delivery record against POL-DEL-04 \u00a75.2.",
+        "Execute standard wrong address delivery diagnostic checklist for Logistics.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 30.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-055",
+      "category": "Delivery",
+      "subcategory": "Tracking Not Updating",
+      "conditions": "customer_type == 'Standard' AND category == 'Delivery' AND subcategory == 'Tracking Not Updating'",
+      "department": "Logistics",
+      "urgency": "Medium",
+      "priority": "P2",
+      "policy_id": "POL-DEL-04",
+      "policy_section": "5.2",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and delivery record against POL-DEL-04 \u00a75.2.",
+        "Execute standard tracking not updating diagnostic checklist for Logistics.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 24,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 20.0,
+      "sla_hours": 36
+    },
+    {
+      "rule_id": "RULE-056",
+      "category": "Delivery",
+      "subcategory": "Tracking Not Updating",
+      "conditions": "customer_type == 'VIP' AND category == 'Delivery' AND subcategory == 'Tracking Not Updating'",
+      "department": "Logistics",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-DEL-04",
+      "policy_section": "5.2",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and delivery record against POL-DEL-04 \u00a75.2.",
+        "Execute standard tracking not updating diagnostic checklist for Logistics.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 30.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-057",
+      "category": "Delivery",
+      "subcategory": "Tracking Not Updating",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Delivery' AND subcategory == 'Tracking Not Updating'",
+      "department": "Logistics",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-DEL-04",
+      "policy_section": "5.2",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and delivery record against POL-DEL-04 \u00a75.2.",
+        "Execute standard tracking not updating diagnostic checklist for Logistics.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 30.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-058",
+      "category": "Refund",
+      "subcategory": "Refund Request",
+      "conditions": "customer_type == 'Standard' AND category == 'Refund' AND subcategory == 'Refund Request'",
+      "department": "Returns",
+      "urgency": "Medium",
+      "priority": "P2",
+      "policy_id": "POL-REF-01",
+      "policy_section": "2.0",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and refund record against POL-REF-01 \u00a72.0.",
+        "Execute standard refund request diagnostic checklist for Returns.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 24,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 36
+    },
+    {
+      "rule_id": "RULE-059",
+      "category": "Refund",
+      "subcategory": "Refund Request",
+      "conditions": "customer_type == 'VIP' AND category == 'Refund' AND subcategory == 'Refund Request'",
+      "department": "Returns",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-REF-01",
+      "policy_section": "2.0",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and refund record against POL-REF-01 \u00a72.0.",
+        "Execute standard refund request diagnostic checklist for Returns.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-060",
+      "category": "Refund",
+      "subcategory": "Refund Request",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Refund' AND subcategory == 'Refund Request'",
+      "department": "Returns",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-REF-01",
+      "policy_section": "2.0",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and refund record against POL-REF-01 \u00a72.0.",
+        "Execute standard refund request diagnostic checklist for Returns.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-061",
+      "category": "Refund",
+      "subcategory": "Refund Delay",
+      "conditions": "customer_type == 'Standard' AND category == 'Refund' AND subcategory == 'Refund Delay'",
+      "department": "Returns",
+      "urgency": "Medium",
+      "priority": "P2",
+      "policy_id": "POL-REF-01",
+      "policy_section": "2.0",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and refund record against POL-REF-01 \u00a72.0.",
+        "Execute standard refund delay diagnostic checklist for Returns.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 24,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 36
+    },
+    {
+      "rule_id": "RULE-062",
+      "category": "Refund",
+      "subcategory": "Refund Delay",
+      "conditions": "customer_type == 'VIP' AND category == 'Refund' AND subcategory == 'Refund Delay'",
+      "department": "Returns",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-REF-01",
+      "policy_section": "2.0",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and refund record against POL-REF-01 \u00a72.0.",
+        "Execute standard refund delay diagnostic checklist for Returns.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-063",
+      "category": "Refund",
+      "subcategory": "Refund Delay",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Refund' AND subcategory == 'Refund Delay'",
+      "department": "Returns",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-REF-01",
+      "policy_section": "2.0",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and refund record against POL-REF-01 \u00a72.0.",
+        "Execute standard refund delay diagnostic checklist for Returns.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-064",
+      "category": "Refund",
+      "subcategory": "Unauthorized Refund Claim",
+      "conditions": "customer_type == 'Standard' AND category == 'Refund' AND subcategory == 'Unauthorized Refund Claim'",
+      "department": "Returns",
+      "urgency": "Medium",
+      "priority": "P2",
+      "policy_id": "POL-REF-01",
+      "policy_section": "2.0",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and refund record against POL-REF-01 \u00a72.0.",
+        "Execute standard unauthorized refund claim diagnostic checklist for Returns.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 24,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 36
+    },
+    {
+      "rule_id": "RULE-065",
+      "category": "Refund",
+      "subcategory": "Unauthorized Refund Claim",
+      "conditions": "customer_type == 'VIP' AND category == 'Refund' AND subcategory == 'Unauthorized Refund Claim'",
+      "department": "Returns",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-REF-01",
+      "policy_section": "2.0",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and refund record against POL-REF-01 \u00a72.0.",
+        "Execute standard unauthorized refund claim diagnostic checklist for Returns.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-066",
+      "category": "Refund",
+      "subcategory": "Unauthorized Refund Claim",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Refund' AND subcategory == 'Unauthorized Refund Claim'",
+      "department": "Returns",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-REF-01",
+      "policy_section": "2.0",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and refund record against POL-REF-01 \u00a72.0.",
+        "Execute standard unauthorized refund claim diagnostic checklist for Returns.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-067",
+      "category": "Refund",
+      "subcategory": "Cancellation Refund",
+      "conditions": "customer_type == 'Standard' AND category == 'Refund' AND subcategory == 'Cancellation Refund'",
+      "department": "Returns",
+      "urgency": "Medium",
+      "priority": "P2",
+      "policy_id": "POL-REF-01",
+      "policy_section": "2.0",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and refund record against POL-REF-01 \u00a72.0.",
+        "Execute standard cancellation refund diagnostic checklist for Returns.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 24,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 36
+    },
+    {
+      "rule_id": "RULE-068",
+      "category": "Refund",
+      "subcategory": "Cancellation Refund",
+      "conditions": "customer_type == 'VIP' AND category == 'Refund' AND subcategory == 'Cancellation Refund'",
+      "department": "Returns",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-REF-01",
+      "policy_section": "2.0",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and refund record against POL-REF-01 \u00a72.0.",
+        "Execute standard cancellation refund diagnostic checklist for Returns.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-069",
+      "category": "Refund",
+      "subcategory": "Cancellation Refund",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Refund' AND subcategory == 'Cancellation Refund'",
+      "department": "Returns",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-REF-01",
+      "policy_section": "2.0",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and refund record against POL-REF-01 \u00a72.0.",
+        "Execute standard cancellation refund diagnostic checklist for Returns.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-070",
+      "category": "Refund",
+      "subcategory": "Partial Refund Dispute",
+      "conditions": "customer_type == 'Standard' AND category == 'Refund' AND subcategory == 'Partial Refund Dispute'",
+      "department": "Returns",
+      "urgency": "Medium",
+      "priority": "P2",
+      "policy_id": "POL-REF-01",
+      "policy_section": "2.0",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and refund record against POL-REF-01 \u00a72.0.",
+        "Execute standard partial refund dispute diagnostic checklist for Returns.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 24,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 36
+    },
+    {
+      "rule_id": "RULE-071",
+      "category": "Refund",
+      "subcategory": "Partial Refund Dispute",
+      "conditions": "customer_type == 'VIP' AND category == 'Refund' AND subcategory == 'Partial Refund Dispute'",
+      "department": "Returns",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-REF-01",
+      "policy_section": "2.0",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and refund record against POL-REF-01 \u00a72.0.",
+        "Execute standard partial refund dispute diagnostic checklist for Returns.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-072",
+      "category": "Refund",
+      "subcategory": "Partial Refund Dispute",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Refund' AND subcategory == 'Partial Refund Dispute'",
+      "department": "Returns",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-REF-01",
+      "policy_section": "2.0",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and refund record against POL-REF-01 \u00a72.0.",
+        "Execute standard partial refund dispute diagnostic checklist for Returns.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-073",
+      "category": "Warranty",
+      "subcategory": "Warranty Claim",
+      "conditions": "customer_type == 'Standard' AND category == 'Warranty' AND subcategory == 'Warranty Claim'",
+      "department": "Warranty",
+      "urgency": "Medium",
+      "priority": "P2",
+      "policy_id": "POL-WAR-01",
+      "policy_section": "4.1",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and warranty record against POL-WAR-01 \u00a74.1.",
+        "Execute standard warranty claim diagnostic checklist for Warranty.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 24,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 36
+    },
+    {
+      "rule_id": "RULE-074",
+      "category": "Warranty",
+      "subcategory": "Warranty Claim",
+      "conditions": "customer_type == 'VIP' AND category == 'Warranty' AND subcategory == 'Warranty Claim'",
+      "department": "Warranty",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-WAR-01",
+      "policy_section": "4.1",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and warranty record against POL-WAR-01 \u00a74.1.",
+        "Execute standard warranty claim diagnostic checklist for Warranty.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-075",
+      "category": "Warranty",
+      "subcategory": "Warranty Claim",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Warranty' AND subcategory == 'Warranty Claim'",
+      "department": "Warranty",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-WAR-01",
+      "policy_section": "4.1",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and warranty record against POL-WAR-01 \u00a74.1.",
+        "Execute standard warranty claim diagnostic checklist for Warranty.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-076",
+      "category": "Warranty",
+      "subcategory": "Replacement Request",
+      "conditions": "customer_type == 'Standard' AND category == 'Warranty' AND subcategory == 'Replacement Request'",
+      "department": "Warranty",
+      "urgency": "Medium",
+      "priority": "P2",
+      "policy_id": "POL-WAR-01",
+      "policy_section": "4.1",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and warranty record against POL-WAR-01 \u00a74.1.",
+        "Execute standard replacement request diagnostic checklist for Warranty.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 24,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 36
+    },
+    {
+      "rule_id": "RULE-077",
+      "category": "Warranty",
+      "subcategory": "Replacement Request",
+      "conditions": "customer_type == 'VIP' AND category == 'Warranty' AND subcategory == 'Replacement Request'",
+      "department": "Warranty",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-WAR-01",
+      "policy_section": "4.1",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and warranty record against POL-WAR-01 \u00a74.1.",
+        "Execute standard replacement request diagnostic checklist for Warranty.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-078",
+      "category": "Warranty",
+      "subcategory": "Replacement Request",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Warranty' AND subcategory == 'Replacement Request'",
+      "department": "Warranty",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-WAR-01",
+      "policy_section": "4.1",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and warranty record against POL-WAR-01 \u00a74.1.",
+        "Execute standard replacement request diagnostic checklist for Warranty.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-079",
+      "category": "Warranty",
+      "subcategory": "Repair Delay",
+      "conditions": "customer_type == 'Standard' AND category == 'Warranty' AND subcategory == 'Repair Delay'",
+      "department": "Warranty",
+      "urgency": "Medium",
+      "priority": "P2",
+      "policy_id": "POL-WAR-01",
+      "policy_section": "4.1",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and warranty record against POL-WAR-01 \u00a74.1.",
+        "Execute standard repair delay diagnostic checklist for Warranty.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 24,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 36
+    },
+    {
+      "rule_id": "RULE-080",
+      "category": "Warranty",
+      "subcategory": "Repair Delay",
+      "conditions": "customer_type == 'VIP' AND category == 'Warranty' AND subcategory == 'Repair Delay'",
+      "department": "Warranty",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-WAR-01",
+      "policy_section": "4.1",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and warranty record against POL-WAR-01 \u00a74.1.",
+        "Execute standard repair delay diagnostic checklist for Warranty.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-081",
+      "category": "Warranty",
+      "subcategory": "Repair Delay",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Warranty' AND subcategory == 'Repair Delay'",
+      "department": "Warranty",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-WAR-01",
+      "policy_section": "4.1",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and warranty record against POL-WAR-01 \u00a74.1.",
+        "Execute standard repair delay diagnostic checklist for Warranty.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-082",
+      "category": "Warranty",
+      "subcategory": "Out of Warranty Dispute",
+      "conditions": "customer_type == 'Standard' AND category == 'Warranty' AND subcategory == 'Out of Warranty Dispute'",
+      "department": "Warranty",
+      "urgency": "Medium",
+      "priority": "P2",
+      "policy_id": "POL-WAR-01",
+      "policy_section": "4.1",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and warranty record against POL-WAR-01 \u00a74.1.",
+        "Execute standard out of warranty dispute diagnostic checklist for Warranty.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 24,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 36
+    },
+    {
+      "rule_id": "RULE-083",
+      "category": "Warranty",
+      "subcategory": "Out of Warranty Dispute",
+      "conditions": "customer_type == 'VIP' AND category == 'Warranty' AND subcategory == 'Out of Warranty Dispute'",
+      "department": "Warranty",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-WAR-01",
+      "policy_section": "4.1",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and warranty record against POL-WAR-01 \u00a74.1.",
+        "Execute standard out of warranty dispute diagnostic checklist for Warranty.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-084",
+      "category": "Warranty",
+      "subcategory": "Out of Warranty Dispute",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Warranty' AND subcategory == 'Out of Warranty Dispute'",
+      "department": "Warranty",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-WAR-01",
+      "policy_section": "4.1",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and warranty record against POL-WAR-01 \u00a74.1.",
+        "Execute standard out of warranty dispute diagnostic checklist for Warranty.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": true,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-085",
+      "category": "Security",
+      "subcategory": "Unauthorized Access",
+      "conditions": "customer_type == 'Standard' AND category == 'Security' AND subcategory == 'Unauthorized Access'",
+      "department": "Account Security",
+      "urgency": "Critical",
+      "priority": "P0",
+      "policy_id": "POL-SEC-01",
+      "policy_section": "1.1",
+      "escalation_required": true,
+      "escalation_level": "Specialist Team",
+      "required_actions": [
+        "Verify customer identity and security record against POL-SEC-01 \u00a71.1.",
+        "Execute standard unauthorized access diagnostic checklist for Account Security.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 4,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 4
+    },
+    {
+      "rule_id": "RULE-086",
+      "category": "Security",
+      "subcategory": "Unauthorized Access",
+      "conditions": "customer_type == 'VIP' AND category == 'Security' AND subcategory == 'Unauthorized Access'",
+      "department": "Account Security",
+      "urgency": "Critical",
+      "priority": "P0",
+      "policy_id": "POL-SEC-01",
+      "policy_section": "1.1",
+      "escalation_required": true,
+      "escalation_level": "Specialist Team",
+      "required_actions": [
+        "Verify customer identity and security record against POL-SEC-01 \u00a71.1.",
+        "Execute standard unauthorized access diagnostic checklist for Account Security.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 4,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 4
+    },
+    {
+      "rule_id": "RULE-087",
+      "category": "Security",
+      "subcategory": "Unauthorized Access",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Security' AND subcategory == 'Unauthorized Access'",
+      "department": "Account Security",
+      "urgency": "Critical",
+      "priority": "P0",
+      "policy_id": "POL-SEC-01",
+      "policy_section": "1.1",
+      "escalation_required": true,
+      "escalation_level": "Specialist Team",
+      "required_actions": [
+        "Verify customer identity and security record against POL-SEC-01 \u00a71.1.",
+        "Execute standard unauthorized access diagnostic checklist for Account Security.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 4,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 4
+    },
+    {
+      "rule_id": "RULE-088",
+      "category": "Security",
+      "subcategory": "Account Takeover",
+      "conditions": "customer_type == 'Standard' AND category == 'Security' AND subcategory == 'Account Takeover'",
+      "department": "Account Security",
+      "urgency": "Critical",
+      "priority": "P0",
+      "policy_id": "POL-SEC-01",
+      "policy_section": "1.1",
+      "escalation_required": true,
+      "escalation_level": "Specialist Team",
+      "required_actions": [
+        "Verify customer identity and security record against POL-SEC-01 \u00a71.1.",
+        "Execute standard account takeover diagnostic checklist for Account Security.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 4,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 4
+    },
+    {
+      "rule_id": "RULE-089",
+      "category": "Security",
+      "subcategory": "Account Takeover",
+      "conditions": "customer_type == 'VIP' AND category == 'Security' AND subcategory == 'Account Takeover'",
+      "department": "Account Security",
+      "urgency": "Critical",
+      "priority": "P0",
+      "policy_id": "POL-SEC-01",
+      "policy_section": "1.1",
+      "escalation_required": true,
+      "escalation_level": "Specialist Team",
+      "required_actions": [
+        "Verify customer identity and security record against POL-SEC-01 \u00a71.1.",
+        "Execute standard account takeover diagnostic checklist for Account Security.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 4,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 4
+    },
+    {
+      "rule_id": "RULE-090",
+      "category": "Security",
+      "subcategory": "Account Takeover",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Security' AND subcategory == 'Account Takeover'",
+      "department": "Account Security",
+      "urgency": "Critical",
+      "priority": "P0",
+      "policy_id": "POL-SEC-01",
+      "policy_section": "1.1",
+      "escalation_required": true,
+      "escalation_level": "Specialist Team",
+      "required_actions": [
+        "Verify customer identity and security record against POL-SEC-01 \u00a71.1.",
+        "Execute standard account takeover diagnostic checklist for Account Security.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 4,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 4
+    },
+    {
+      "rule_id": "RULE-091",
+      "category": "Security",
+      "subcategory": "Suspicious Login",
+      "conditions": "customer_type == 'Standard' AND category == 'Security' AND subcategory == 'Suspicious Login'",
+      "department": "Account Security",
+      "urgency": "Critical",
+      "priority": "P0",
+      "policy_id": "POL-SEC-01",
+      "policy_section": "1.1",
+      "escalation_required": true,
+      "escalation_level": "Specialist Team",
+      "required_actions": [
+        "Verify customer identity and security record against POL-SEC-01 \u00a71.1.",
+        "Execute standard suspicious login diagnostic checklist for Account Security.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 4,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 4
+    },
+    {
+      "rule_id": "RULE-092",
+      "category": "Security",
+      "subcategory": "Suspicious Login",
+      "conditions": "customer_type == 'VIP' AND category == 'Security' AND subcategory == 'Suspicious Login'",
+      "department": "Account Security",
+      "urgency": "Critical",
+      "priority": "P0",
+      "policy_id": "POL-SEC-01",
+      "policy_section": "1.1",
+      "escalation_required": true,
+      "escalation_level": "Specialist Team",
+      "required_actions": [
+        "Verify customer identity and security record against POL-SEC-01 \u00a71.1.",
+        "Execute standard suspicious login diagnostic checklist for Account Security.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 4,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 4
+    },
+    {
+      "rule_id": "RULE-093",
+      "category": "Security",
+      "subcategory": "Suspicious Login",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Security' AND subcategory == 'Suspicious Login'",
+      "department": "Account Security",
+      "urgency": "Critical",
+      "priority": "P0",
+      "policy_id": "POL-SEC-01",
+      "policy_section": "1.1",
+      "escalation_required": true,
+      "escalation_level": "Specialist Team",
+      "required_actions": [
+        "Verify customer identity and security record against POL-SEC-01 \u00a71.1.",
+        "Execute standard suspicious login diagnostic checklist for Account Security.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 4,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 4
+    },
+    {
+      "rule_id": "RULE-094",
+      "category": "Security",
+      "subcategory": "Credential Leak",
+      "conditions": "customer_type == 'Standard' AND category == 'Security' AND subcategory == 'Credential Leak'",
+      "department": "Account Security",
+      "urgency": "Critical",
+      "priority": "P0",
+      "policy_id": "POL-SEC-01",
+      "policy_section": "1.1",
+      "escalation_required": true,
+      "escalation_level": "Specialist Team",
+      "required_actions": [
+        "Verify customer identity and security record against POL-SEC-01 \u00a71.1.",
+        "Execute standard credential leak diagnostic checklist for Account Security.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 4,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 4
+    },
+    {
+      "rule_id": "RULE-095",
+      "category": "Security",
+      "subcategory": "Credential Leak",
+      "conditions": "customer_type == 'VIP' AND category == 'Security' AND subcategory == 'Credential Leak'",
+      "department": "Account Security",
+      "urgency": "Critical",
+      "priority": "P0",
+      "policy_id": "POL-SEC-01",
+      "policy_section": "1.1",
+      "escalation_required": true,
+      "escalation_level": "Specialist Team",
+      "required_actions": [
+        "Verify customer identity and security record against POL-SEC-01 \u00a71.1.",
+        "Execute standard credential leak diagnostic checklist for Account Security.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 4,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 4
+    },
+    {
+      "rule_id": "RULE-096",
+      "category": "Security",
+      "subcategory": "Credential Leak",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Security' AND subcategory == 'Credential Leak'",
+      "department": "Account Security",
+      "urgency": "Critical",
+      "priority": "P0",
+      "policy_id": "POL-SEC-01",
+      "policy_section": "1.1",
+      "escalation_required": true,
+      "escalation_level": "Specialist Team",
+      "required_actions": [
+        "Verify customer identity and security record against POL-SEC-01 \u00a71.1.",
+        "Execute standard credential leak diagnostic checklist for Account Security.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 4,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 4
+    },
+    {
+      "rule_id": "RULE-097",
+      "category": "Privacy",
+      "subcategory": "Camera Data Exposure",
+      "conditions": "customer_type == 'Standard' AND category == 'Privacy' AND subcategory == 'Camera Data Exposure'",
+      "department": "Compliance",
+      "urgency": "Critical",
+      "priority": "P0",
+      "policy_id": "POL-PRV-01",
+      "policy_section": "2.3",
+      "escalation_required": true,
+      "escalation_level": "Compliance Review",
+      "required_actions": [
+        "Verify customer identity and privacy record against POL-PRV-01 \u00a72.3.",
+        "Execute standard camera data exposure diagnostic checklist for Compliance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 4,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 4
+    },
+    {
+      "rule_id": "RULE-098",
+      "category": "Privacy",
+      "subcategory": "Camera Data Exposure",
+      "conditions": "customer_type == 'VIP' AND category == 'Privacy' AND subcategory == 'Camera Data Exposure'",
+      "department": "Compliance",
+      "urgency": "Critical",
+      "priority": "P0",
+      "policy_id": "POL-PRV-01",
+      "policy_section": "2.3",
+      "escalation_required": true,
+      "escalation_level": "Compliance Review",
+      "required_actions": [
+        "Verify customer identity and privacy record against POL-PRV-01 \u00a72.3.",
+        "Execute standard camera data exposure diagnostic checklist for Compliance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 4,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 4
+    },
+    {
+      "rule_id": "RULE-099",
+      "category": "Privacy",
+      "subcategory": "Camera Data Exposure",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Privacy' AND subcategory == 'Camera Data Exposure'",
+      "department": "Compliance",
+      "urgency": "Critical",
+      "priority": "P0",
+      "policy_id": "POL-PRV-01",
+      "policy_section": "2.3",
+      "escalation_required": true,
+      "escalation_level": "Compliance Review",
+      "required_actions": [
+        "Verify customer identity and privacy record against POL-PRV-01 \u00a72.3.",
+        "Execute standard camera data exposure diagnostic checklist for Compliance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 4,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 4
+    },
+    {
+      "rule_id": "RULE-100",
+      "category": "Privacy",
+      "subcategory": "Data Deletion Request",
+      "conditions": "customer_type == 'Standard' AND category == 'Privacy' AND subcategory == 'Data Deletion Request'",
+      "department": "Compliance",
+      "urgency": "Critical",
+      "priority": "P0",
+      "policy_id": "POL-PRV-01",
+      "policy_section": "2.3",
+      "escalation_required": true,
+      "escalation_level": "Compliance Review",
+      "required_actions": [
+        "Verify customer identity and privacy record against POL-PRV-01 \u00a72.3.",
+        "Execute standard data deletion request diagnostic checklist for Compliance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 4,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 4
+    },
+    {
+      "rule_id": "RULE-101",
+      "category": "Privacy",
+      "subcategory": "Data Deletion Request",
+      "conditions": "customer_type == 'VIP' AND category == 'Privacy' AND subcategory == 'Data Deletion Request'",
+      "department": "Compliance",
+      "urgency": "Critical",
+      "priority": "P0",
+      "policy_id": "POL-PRV-01",
+      "policy_section": "2.3",
+      "escalation_required": true,
+      "escalation_level": "Compliance Review",
+      "required_actions": [
+        "Verify customer identity and privacy record against POL-PRV-01 \u00a72.3.",
+        "Execute standard data deletion request diagnostic checklist for Compliance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 4,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 4
+    },
+    {
+      "rule_id": "RULE-102",
+      "category": "Privacy",
+      "subcategory": "Data Deletion Request",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Privacy' AND subcategory == 'Data Deletion Request'",
+      "department": "Compliance",
+      "urgency": "Critical",
+      "priority": "P0",
+      "policy_id": "POL-PRV-01",
+      "policy_section": "2.3",
+      "escalation_required": true,
+      "escalation_level": "Compliance Review",
+      "required_actions": [
+        "Verify customer identity and privacy record against POL-PRV-01 \u00a72.3.",
+        "Execute standard data deletion request diagnostic checklist for Compliance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 4,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 4
+    },
+    {
+      "rule_id": "RULE-103",
+      "category": "Privacy",
+      "subcategory": "Unauthorized Data Sharing",
+      "conditions": "customer_type == 'Standard' AND category == 'Privacy' AND subcategory == 'Unauthorized Data Sharing'",
+      "department": "Compliance",
+      "urgency": "Critical",
+      "priority": "P0",
+      "policy_id": "POL-PRV-01",
+      "policy_section": "2.3",
+      "escalation_required": true,
+      "escalation_level": "Compliance Review",
+      "required_actions": [
+        "Verify customer identity and privacy record against POL-PRV-01 \u00a72.3.",
+        "Execute standard unauthorized data sharing diagnostic checklist for Compliance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 4,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 4
+    },
+    {
+      "rule_id": "RULE-104",
+      "category": "Privacy",
+      "subcategory": "Unauthorized Data Sharing",
+      "conditions": "customer_type == 'VIP' AND category == 'Privacy' AND subcategory == 'Unauthorized Data Sharing'",
+      "department": "Compliance",
+      "urgency": "Critical",
+      "priority": "P0",
+      "policy_id": "POL-PRV-01",
+      "policy_section": "2.3",
+      "escalation_required": true,
+      "escalation_level": "Compliance Review",
+      "required_actions": [
+        "Verify customer identity and privacy record against POL-PRV-01 \u00a72.3.",
+        "Execute standard unauthorized data sharing diagnostic checklist for Compliance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 4,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 4
+    },
+    {
+      "rule_id": "RULE-105",
+      "category": "Privacy",
+      "subcategory": "Unauthorized Data Sharing",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Privacy' AND subcategory == 'Unauthorized Data Sharing'",
+      "department": "Compliance",
+      "urgency": "Critical",
+      "priority": "P0",
+      "policy_id": "POL-PRV-01",
+      "policy_section": "2.3",
+      "escalation_required": true,
+      "escalation_level": "Compliance Review",
+      "required_actions": [
+        "Verify customer identity and privacy record against POL-PRV-01 \u00a72.3.",
+        "Execute standard unauthorized data sharing diagnostic checklist for Compliance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 4,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 4
+    },
+    {
+      "rule_id": "RULE-106",
+      "category": "Privacy",
+      "subcategory": "Consent Violation",
+      "conditions": "customer_type == 'Standard' AND category == 'Privacy' AND subcategory == 'Consent Violation'",
+      "department": "Compliance",
+      "urgency": "Critical",
+      "priority": "P0",
+      "policy_id": "POL-PRV-01",
+      "policy_section": "2.3",
+      "escalation_required": true,
+      "escalation_level": "Compliance Review",
+      "required_actions": [
+        "Verify customer identity and privacy record against POL-PRV-01 \u00a72.3.",
+        "Execute standard consent violation diagnostic checklist for Compliance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 4,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 4
+    },
+    {
+      "rule_id": "RULE-107",
+      "category": "Privacy",
+      "subcategory": "Consent Violation",
+      "conditions": "customer_type == 'VIP' AND category == 'Privacy' AND subcategory == 'Consent Violation'",
+      "department": "Compliance",
+      "urgency": "Critical",
+      "priority": "P0",
+      "policy_id": "POL-PRV-01",
+      "policy_section": "2.3",
+      "escalation_required": true,
+      "escalation_level": "Compliance Review",
+      "required_actions": [
+        "Verify customer identity and privacy record against POL-PRV-01 \u00a72.3.",
+        "Execute standard consent violation diagnostic checklist for Compliance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 4,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 4
+    },
+    {
+      "rule_id": "RULE-108",
+      "category": "Privacy",
+      "subcategory": "Consent Violation",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Privacy' AND subcategory == 'Consent Violation'",
+      "department": "Compliance",
+      "urgency": "Critical",
+      "priority": "P0",
+      "policy_id": "POL-PRV-01",
+      "policy_section": "2.3",
+      "escalation_required": true,
+      "escalation_level": "Compliance Review",
+      "required_actions": [
+        "Verify customer identity and privacy record against POL-PRV-01 \u00a72.3.",
+        "Execute standard consent violation diagnostic checklist for Compliance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 4,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 4
+    },
+    {
+      "rule_id": "RULE-109",
+      "category": "Safety",
+      "subcategory": "Overheating Hazard",
+      "conditions": "customer_type == 'Standard' AND category == 'Safety' AND subcategory == 'Overheating Hazard'",
+      "department": "Safety",
+      "urgency": "Critical",
+      "priority": "P0",
+      "policy_id": "POL-SAF-01",
+      "policy_section": "1.0",
+      "escalation_required": true,
+      "escalation_level": "Critical Management Escalation",
+      "required_actions": [
+        "Verify customer identity and safety record against POL-SAF-01 \u00a71.0.",
+        "Execute standard overheating hazard diagnostic checklist for Safety.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 4,
+      "refund_eligible": true,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 100.0,
+      "sla_hours": 4
+    },
+    {
+      "rule_id": "RULE-110",
+      "category": "Safety",
+      "subcategory": "Overheating Hazard",
+      "conditions": "customer_type == 'VIP' AND category == 'Safety' AND subcategory == 'Overheating Hazard'",
+      "department": "Safety",
+      "urgency": "Critical",
+      "priority": "P0",
+      "policy_id": "POL-SAF-01",
+      "policy_section": "1.0",
+      "escalation_required": true,
+      "escalation_level": "Critical Management Escalation",
+      "required_actions": [
+        "Verify customer identity and safety record against POL-SAF-01 \u00a71.0.",
+        "Execute standard overheating hazard diagnostic checklist for Safety.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 4,
+      "refund_eligible": true,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 150.0,
+      "sla_hours": 4
+    },
+    {
+      "rule_id": "RULE-111",
+      "category": "Safety",
+      "subcategory": "Overheating Hazard",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Safety' AND subcategory == 'Overheating Hazard'",
+      "department": "Safety",
+      "urgency": "Critical",
+      "priority": "P0",
+      "policy_id": "POL-SAF-01",
+      "policy_section": "1.0",
+      "escalation_required": true,
+      "escalation_level": "Critical Management Escalation",
+      "required_actions": [
+        "Verify customer identity and safety record against POL-SAF-01 \u00a71.0.",
+        "Execute standard overheating hazard diagnostic checklist for Safety.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 4,
+      "refund_eligible": true,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 150.0,
+      "sla_hours": 4
+    },
+    {
+      "rule_id": "RULE-112",
+      "category": "Safety",
+      "subcategory": "Smoke or Fire Risk",
+      "conditions": "customer_type == 'Standard' AND category == 'Safety' AND subcategory == 'Smoke or Fire Risk'",
+      "department": "Safety",
+      "urgency": "Critical",
+      "priority": "P0",
+      "policy_id": "POL-SAF-01",
+      "policy_section": "1.0",
+      "escalation_required": true,
+      "escalation_level": "Critical Management Escalation",
+      "required_actions": [
+        "Verify customer identity and safety record against POL-SAF-01 \u00a71.0.",
+        "Execute standard smoke or fire risk diagnostic checklist for Safety.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 4,
+      "refund_eligible": true,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 100.0,
+      "sla_hours": 4
+    },
+    {
+      "rule_id": "RULE-113",
+      "category": "Safety",
+      "subcategory": "Smoke or Fire Risk",
+      "conditions": "customer_type == 'VIP' AND category == 'Safety' AND subcategory == 'Smoke or Fire Risk'",
+      "department": "Safety",
+      "urgency": "Critical",
+      "priority": "P0",
+      "policy_id": "POL-SAF-01",
+      "policy_section": "1.0",
+      "escalation_required": true,
+      "escalation_level": "Critical Management Escalation",
+      "required_actions": [
+        "Verify customer identity and safety record against POL-SAF-01 \u00a71.0.",
+        "Execute standard smoke or fire risk diagnostic checklist for Safety.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 4,
+      "refund_eligible": true,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 150.0,
+      "sla_hours": 4
+    },
+    {
+      "rule_id": "RULE-114",
+      "category": "Safety",
+      "subcategory": "Smoke or Fire Risk",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Safety' AND subcategory == 'Smoke or Fire Risk'",
+      "department": "Safety",
+      "urgency": "Critical",
+      "priority": "P0",
+      "policy_id": "POL-SAF-01",
+      "policy_section": "1.0",
+      "escalation_required": true,
+      "escalation_level": "Critical Management Escalation",
+      "required_actions": [
+        "Verify customer identity and safety record against POL-SAF-01 \u00a71.0.",
+        "Execute standard smoke or fire risk diagnostic checklist for Safety.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 4,
+      "refund_eligible": true,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 150.0,
+      "sla_hours": 4
+    },
+    {
+      "rule_id": "RULE-115",
+      "category": "Safety",
+      "subcategory": "Electrical Shock",
+      "conditions": "customer_type == 'Standard' AND category == 'Safety' AND subcategory == 'Electrical Shock'",
+      "department": "Safety",
+      "urgency": "Critical",
+      "priority": "P0",
+      "policy_id": "POL-SAF-01",
+      "policy_section": "1.0",
+      "escalation_required": true,
+      "escalation_level": "Critical Management Escalation",
+      "required_actions": [
+        "Verify customer identity and safety record against POL-SAF-01 \u00a71.0.",
+        "Execute standard electrical shock diagnostic checklist for Safety.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 4,
+      "refund_eligible": true,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 100.0,
+      "sla_hours": 4
+    },
+    {
+      "rule_id": "RULE-116",
+      "category": "Safety",
+      "subcategory": "Electrical Shock",
+      "conditions": "customer_type == 'VIP' AND category == 'Safety' AND subcategory == 'Electrical Shock'",
+      "department": "Safety",
+      "urgency": "Critical",
+      "priority": "P0",
+      "policy_id": "POL-SAF-01",
+      "policy_section": "1.0",
+      "escalation_required": true,
+      "escalation_level": "Critical Management Escalation",
+      "required_actions": [
+        "Verify customer identity and safety record against POL-SAF-01 \u00a71.0.",
+        "Execute standard electrical shock diagnostic checklist for Safety.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 4,
+      "refund_eligible": true,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 150.0,
+      "sla_hours": 4
+    },
+    {
+      "rule_id": "RULE-117",
+      "category": "Safety",
+      "subcategory": "Electrical Shock",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Safety' AND subcategory == 'Electrical Shock'",
+      "department": "Safety",
+      "urgency": "Critical",
+      "priority": "P0",
+      "policy_id": "POL-SAF-01",
+      "policy_section": "1.0",
+      "escalation_required": true,
+      "escalation_level": "Critical Management Escalation",
+      "required_actions": [
+        "Verify customer identity and safety record against POL-SAF-01 \u00a71.0.",
+        "Execute standard electrical shock diagnostic checklist for Safety.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 4,
+      "refund_eligible": true,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 150.0,
+      "sla_hours": 4
+    },
+    {
+      "rule_id": "RULE-118",
+      "category": "Safety",
+      "subcategory": "Smart Lock Entrapment",
+      "conditions": "customer_type == 'Standard' AND category == 'Safety' AND subcategory == 'Smart Lock Entrapment'",
+      "department": "Safety",
+      "urgency": "Critical",
+      "priority": "P0",
+      "policy_id": "POL-SAF-01",
+      "policy_section": "1.0",
+      "escalation_required": true,
+      "escalation_level": "Critical Management Escalation",
+      "required_actions": [
+        "Verify customer identity and safety record against POL-SAF-01 \u00a71.0.",
+        "Execute standard smart lock entrapment diagnostic checklist for Safety.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 4,
+      "refund_eligible": true,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 100.0,
+      "sla_hours": 4
+    },
+    {
+      "rule_id": "RULE-119",
+      "category": "Safety",
+      "subcategory": "Smart Lock Entrapment",
+      "conditions": "customer_type == 'VIP' AND category == 'Safety' AND subcategory == 'Smart Lock Entrapment'",
+      "department": "Safety",
+      "urgency": "Critical",
+      "priority": "P0",
+      "policy_id": "POL-SAF-01",
+      "policy_section": "1.0",
+      "escalation_required": true,
+      "escalation_level": "Critical Management Escalation",
+      "required_actions": [
+        "Verify customer identity and safety record against POL-SAF-01 \u00a71.0.",
+        "Execute standard smart lock entrapment diagnostic checklist for Safety.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 4,
+      "refund_eligible": true,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 150.0,
+      "sla_hours": 4
+    },
+    {
+      "rule_id": "RULE-120",
+      "category": "Safety",
+      "subcategory": "Smart Lock Entrapment",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Safety' AND subcategory == 'Smart Lock Entrapment'",
+      "department": "Safety",
+      "urgency": "Critical",
+      "priority": "P0",
+      "policy_id": "POL-SAF-01",
+      "policy_section": "1.0",
+      "escalation_required": true,
+      "escalation_level": "Critical Management Escalation",
+      "required_actions": [
+        "Verify customer identity and safety record against POL-SAF-01 \u00a71.0.",
+        "Execute standard smart lock entrapment diagnostic checklist for Safety.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 4,
+      "refund_eligible": true,
+      "replacement_eligible": true,
+      "compensation_allowed": true,
+      "max_compensation_usd": 150.0,
+      "sla_hours": 4
+    },
+    {
+      "rule_id": "RULE-121",
+      "category": "Service",
+      "subcategory": "Slow Response",
+      "conditions": "customer_type == 'Standard' AND category == 'Service' AND subcategory == 'Slow Response'",
+      "department": "Support",
+      "urgency": "Medium",
+      "priority": "P2",
+      "policy_id": "POL-SVC-01",
+      "policy_section": "3.2",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and service record against POL-SVC-01 \u00a73.2.",
+        "Execute standard slow response diagnostic checklist for Support.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": false,
+      "follow_up_hours": 24,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": true,
+      "max_compensation_usd": 15.0,
+      "sla_hours": 36
+    },
+    {
+      "rule_id": "RULE-122",
+      "category": "Service",
+      "subcategory": "Slow Response",
+      "conditions": "customer_type == 'VIP' AND category == 'Service' AND subcategory == 'Slow Response'",
+      "department": "Support",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-SVC-01",
+      "policy_section": "3.2",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and service record against POL-SVC-01 \u00a73.2.",
+        "Execute standard slow response diagnostic checklist for Support.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": true,
+      "max_compensation_usd": 22.5,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-123",
+      "category": "Service",
+      "subcategory": "Slow Response",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Service' AND subcategory == 'Slow Response'",
+      "department": "Support",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-SVC-01",
+      "policy_section": "3.2",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and service record against POL-SVC-01 \u00a73.2.",
+        "Execute standard slow response diagnostic checklist for Support.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": true,
+      "max_compensation_usd": 22.5,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-124",
+      "category": "Service",
+      "subcategory": "Unresolved Follow-Up",
+      "conditions": "customer_type == 'Standard' AND category == 'Service' AND subcategory == 'Unresolved Follow-Up'",
+      "department": "Support",
+      "urgency": "Medium",
+      "priority": "P2",
+      "policy_id": "POL-SVC-01",
+      "policy_section": "3.2",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and service record against POL-SVC-01 \u00a73.2.",
+        "Execute standard unresolved follow-up diagnostic checklist for Support.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": false,
+      "follow_up_hours": 24,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": true,
+      "max_compensation_usd": 15.0,
+      "sla_hours": 36
+    },
+    {
+      "rule_id": "RULE-125",
+      "category": "Service",
+      "subcategory": "Unresolved Follow-Up",
+      "conditions": "customer_type == 'VIP' AND category == 'Service' AND subcategory == 'Unresolved Follow-Up'",
+      "department": "Support",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-SVC-01",
+      "policy_section": "3.2",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and service record against POL-SVC-01 \u00a73.2.",
+        "Execute standard unresolved follow-up diagnostic checklist for Support.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": true,
+      "max_compensation_usd": 22.5,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-126",
+      "category": "Service",
+      "subcategory": "Unresolved Follow-Up",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Service' AND subcategory == 'Unresolved Follow-Up'",
+      "department": "Support",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-SVC-01",
+      "policy_section": "3.2",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and service record against POL-SVC-01 \u00a73.2.",
+        "Execute standard unresolved follow-up diagnostic checklist for Support.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": true,
+      "max_compensation_usd": 22.5,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-127",
+      "category": "Service",
+      "subcategory": "Installation Issue",
+      "conditions": "customer_type == 'Standard' AND category == 'Service' AND subcategory == 'Installation Issue'",
+      "department": "Support",
+      "urgency": "Medium",
+      "priority": "P2",
+      "policy_id": "POL-SVC-01",
+      "policy_section": "3.2",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and service record against POL-SVC-01 \u00a73.2.",
+        "Execute standard installation issue diagnostic checklist for Support.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": false,
+      "follow_up_hours": 24,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": true,
+      "max_compensation_usd": 15.0,
+      "sla_hours": 36
+    },
+    {
+      "rule_id": "RULE-128",
+      "category": "Service",
+      "subcategory": "Installation Issue",
+      "conditions": "customer_type == 'VIP' AND category == 'Service' AND subcategory == 'Installation Issue'",
+      "department": "Support",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-SVC-01",
+      "policy_section": "3.2",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and service record against POL-SVC-01 \u00a73.2.",
+        "Execute standard installation issue diagnostic checklist for Support.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": true,
+      "max_compensation_usd": 22.5,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-129",
+      "category": "Service",
+      "subcategory": "Installation Issue",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Service' AND subcategory == 'Installation Issue'",
+      "department": "Support",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-SVC-01",
+      "policy_section": "3.2",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and service record against POL-SVC-01 \u00a73.2.",
+        "Execute standard installation issue diagnostic checklist for Support.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": true,
+      "max_compensation_usd": 22.5,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-130",
+      "category": "Service",
+      "subcategory": "Callback Missed",
+      "conditions": "customer_type == 'Standard' AND category == 'Service' AND subcategory == 'Callback Missed'",
+      "department": "Support",
+      "urgency": "Medium",
+      "priority": "P2",
+      "policy_id": "POL-SVC-01",
+      "policy_section": "3.2",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and service record against POL-SVC-01 \u00a73.2.",
+        "Execute standard callback missed diagnostic checklist for Support.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": false,
+      "follow_up_hours": 24,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": true,
+      "max_compensation_usd": 15.0,
+      "sla_hours": 36
+    },
+    {
+      "rule_id": "RULE-131",
+      "category": "Service",
+      "subcategory": "Callback Missed",
+      "conditions": "customer_type == 'VIP' AND category == 'Service' AND subcategory == 'Callback Missed'",
+      "department": "Support",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-SVC-01",
+      "policy_section": "3.2",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and service record against POL-SVC-01 \u00a73.2.",
+        "Execute standard callback missed diagnostic checklist for Support.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": true,
+      "max_compensation_usd": 22.5,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-132",
+      "category": "Service",
+      "subcategory": "Callback Missed",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Service' AND subcategory == 'Callback Missed'",
+      "department": "Support",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-SVC-01",
+      "policy_section": "3.2",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and service record against POL-SVC-01 \u00a73.2.",
+        "Execute standard callback missed diagnostic checklist for Support.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": true,
+      "max_compensation_usd": 22.5,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-133",
+      "category": "Staff Behavior",
+      "subcategory": "Rude Representative",
+      "conditions": "customer_type == 'Standard' AND category == 'Staff Behavior' AND subcategory == 'Rude Representative'",
+      "department": "Management Escalations",
+      "urgency": "Medium",
+      "priority": "P2",
+      "policy_id": "POL-STF-01",
+      "policy_section": "1.2",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and staff behavior record against POL-STF-01 \u00a71.2.",
+        "Execute standard rude representative diagnostic checklist for Management Escalations.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": false,
+      "follow_up_hours": 24,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": true,
+      "max_compensation_usd": 25.0,
+      "sla_hours": 36
+    },
+    {
+      "rule_id": "RULE-134",
+      "category": "Staff Behavior",
+      "subcategory": "Rude Representative",
+      "conditions": "customer_type == 'VIP' AND category == 'Staff Behavior' AND subcategory == 'Rude Representative'",
+      "department": "Management Escalations",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-STF-01",
+      "policy_section": "1.2",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and staff behavior record against POL-STF-01 \u00a71.2.",
+        "Execute standard rude representative diagnostic checklist for Management Escalations.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": true,
+      "max_compensation_usd": 37.5,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-135",
+      "category": "Staff Behavior",
+      "subcategory": "Rude Representative",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Staff Behavior' AND subcategory == 'Rude Representative'",
+      "department": "Management Escalations",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-STF-01",
+      "policy_section": "1.2",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and staff behavior record against POL-STF-01 \u00a71.2.",
+        "Execute standard rude representative diagnostic checklist for Management Escalations.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": true,
+      "max_compensation_usd": 37.5,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-136",
+      "category": "Staff Behavior",
+      "subcategory": "Misleading Information",
+      "conditions": "customer_type == 'Standard' AND category == 'Staff Behavior' AND subcategory == 'Misleading Information'",
+      "department": "Management Escalations",
+      "urgency": "Medium",
+      "priority": "P2",
+      "policy_id": "POL-STF-01",
+      "policy_section": "1.2",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and staff behavior record against POL-STF-01 \u00a71.2.",
+        "Execute standard misleading information diagnostic checklist for Management Escalations.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": false,
+      "follow_up_hours": 24,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": true,
+      "max_compensation_usd": 25.0,
+      "sla_hours": 36
+    },
+    {
+      "rule_id": "RULE-137",
+      "category": "Staff Behavior",
+      "subcategory": "Misleading Information",
+      "conditions": "customer_type == 'VIP' AND category == 'Staff Behavior' AND subcategory == 'Misleading Information'",
+      "department": "Management Escalations",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-STF-01",
+      "policy_section": "1.2",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and staff behavior record against POL-STF-01 \u00a71.2.",
+        "Execute standard misleading information diagnostic checklist for Management Escalations.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": true,
+      "max_compensation_usd": 37.5,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-138",
+      "category": "Staff Behavior",
+      "subcategory": "Misleading Information",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Staff Behavior' AND subcategory == 'Misleading Information'",
+      "department": "Management Escalations",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-STF-01",
+      "policy_section": "1.2",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and staff behavior record against POL-STF-01 \u00a71.2.",
+        "Execute standard misleading information diagnostic checklist for Management Escalations.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": true,
+      "max_compensation_usd": 37.5,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-139",
+      "category": "Staff Behavior",
+      "subcategory": "Unprofessional Conduct",
+      "conditions": "customer_type == 'Standard' AND category == 'Staff Behavior' AND subcategory == 'Unprofessional Conduct'",
+      "department": "Management Escalations",
+      "urgency": "Medium",
+      "priority": "P2",
+      "policy_id": "POL-STF-01",
+      "policy_section": "1.2",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and staff behavior record against POL-STF-01 \u00a71.2.",
+        "Execute standard unprofessional conduct diagnostic checklist for Management Escalations.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": false,
+      "follow_up_hours": 24,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": true,
+      "max_compensation_usd": 25.0,
+      "sla_hours": 36
+    },
+    {
+      "rule_id": "RULE-140",
+      "category": "Staff Behavior",
+      "subcategory": "Unprofessional Conduct",
+      "conditions": "customer_type == 'VIP' AND category == 'Staff Behavior' AND subcategory == 'Unprofessional Conduct'",
+      "department": "Management Escalations",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-STF-01",
+      "policy_section": "1.2",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and staff behavior record against POL-STF-01 \u00a71.2.",
+        "Execute standard unprofessional conduct diagnostic checklist for Management Escalations.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": true,
+      "max_compensation_usd": 37.5,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-141",
+      "category": "Staff Behavior",
+      "subcategory": "Unprofessional Conduct",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Staff Behavior' AND subcategory == 'Unprofessional Conduct'",
+      "department": "Management Escalations",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-STF-01",
+      "policy_section": "1.2",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and staff behavior record against POL-STF-01 \u00a71.2.",
+        "Execute standard unprofessional conduct diagnostic checklist for Management Escalations.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": false,
+      "replacement_eligible": false,
+      "compensation_allowed": true,
+      "max_compensation_usd": 37.5,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-142",
+      "category": "Subscription",
+      "subcategory": "Plan Downgrade Issue",
+      "conditions": "customer_type == 'Standard' AND category == 'Subscription' AND subcategory == 'Plan Downgrade Issue'",
+      "department": "Finance",
+      "urgency": "Medium",
+      "priority": "P2",
+      "policy_id": "POL-SUB-01",
+      "policy_section": "2.4",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and subscription record against POL-SUB-01 \u00a72.4.",
+        "Execute standard plan downgrade issue diagnostic checklist for Finance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": false,
+      "follow_up_hours": 24,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 36
+    },
+    {
+      "rule_id": "RULE-143",
+      "category": "Subscription",
+      "subcategory": "Plan Downgrade Issue",
+      "conditions": "customer_type == 'VIP' AND category == 'Subscription' AND subcategory == 'Plan Downgrade Issue'",
+      "department": "Finance",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-SUB-01",
+      "policy_section": "2.4",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and subscription record against POL-SUB-01 \u00a72.4.",
+        "Execute standard plan downgrade issue diagnostic checklist for Finance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-144",
+      "category": "Subscription",
+      "subcategory": "Plan Downgrade Issue",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Subscription' AND subcategory == 'Plan Downgrade Issue'",
+      "department": "Finance",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-SUB-01",
+      "policy_section": "2.4",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and subscription record against POL-SUB-01 \u00a72.4.",
+        "Execute standard plan downgrade issue diagnostic checklist for Finance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-145",
+      "category": "Subscription",
+      "subcategory": "Auto-Renewal Dispute",
+      "conditions": "customer_type == 'Standard' AND category == 'Subscription' AND subcategory == 'Auto-Renewal Dispute'",
+      "department": "Finance",
+      "urgency": "Medium",
+      "priority": "P2",
+      "policy_id": "POL-SUB-01",
+      "policy_section": "2.4",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and subscription record against POL-SUB-01 \u00a72.4.",
+        "Execute standard auto-renewal dispute diagnostic checklist for Finance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": false,
+      "follow_up_hours": 24,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 36
+    },
+    {
+      "rule_id": "RULE-146",
+      "category": "Subscription",
+      "subcategory": "Auto-Renewal Dispute",
+      "conditions": "customer_type == 'VIP' AND category == 'Subscription' AND subcategory == 'Auto-Renewal Dispute'",
+      "department": "Finance",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-SUB-01",
+      "policy_section": "2.4",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and subscription record against POL-SUB-01 \u00a72.4.",
+        "Execute standard auto-renewal dispute diagnostic checklist for Finance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-147",
+      "category": "Subscription",
+      "subcategory": "Auto-Renewal Dispute",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Subscription' AND subcategory == 'Auto-Renewal Dispute'",
+      "department": "Finance",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-SUB-01",
+      "policy_section": "2.4",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and subscription record against POL-SUB-01 \u00a72.4.",
+        "Execute standard auto-renewal dispute diagnostic checklist for Finance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-148",
+      "category": "Subscription",
+      "subcategory": "Cloud Storage Quota Error",
+      "conditions": "customer_type == 'Standard' AND category == 'Subscription' AND subcategory == 'Cloud Storage Quota Error'",
+      "department": "Finance",
+      "urgency": "Medium",
+      "priority": "P2",
+      "policy_id": "POL-SUB-01",
+      "policy_section": "2.4",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and subscription record against POL-SUB-01 \u00a72.4.",
+        "Execute standard cloud storage quota error diagnostic checklist for Finance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": false,
+      "follow_up_hours": 24,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 36
+    },
+    {
+      "rule_id": "RULE-149",
+      "category": "Subscription",
+      "subcategory": "Cloud Storage Quota Error",
+      "conditions": "customer_type == 'VIP' AND category == 'Subscription' AND subcategory == 'Cloud Storage Quota Error'",
+      "department": "Finance",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-SUB-01",
+      "policy_section": "2.4",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and subscription record against POL-SUB-01 \u00a72.4.",
+        "Execute standard cloud storage quota error diagnostic checklist for Finance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-150",
+      "category": "Subscription",
+      "subcategory": "Cloud Storage Quota Error",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Subscription' AND subcategory == 'Cloud Storage Quota Error'",
+      "department": "Finance",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-SUB-01",
+      "policy_section": "2.4",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and subscription record against POL-SUB-01 \u00a72.4.",
+        "Execute standard cloud storage quota error diagnostic checklist for Finance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-151",
+      "category": "Subscription",
+      "subcategory": "Cancellation Failed",
+      "conditions": "customer_type == 'Standard' AND category == 'Subscription' AND subcategory == 'Cancellation Failed'",
+      "department": "Finance",
+      "urgency": "Medium",
+      "priority": "P2",
+      "policy_id": "POL-SUB-01",
+      "policy_section": "2.4",
+      "escalation_required": false,
+      "escalation_level": "No Escalation",
+      "required_actions": [
+        "Verify customer identity and subscription record against POL-SUB-01 \u00a72.4.",
+        "Execute standard cancellation failed diagnostic checklist for Finance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": false,
+      "follow_up_hours": 24,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 36
+    },
+    {
+      "rule_id": "RULE-152",
+      "category": "Subscription",
+      "subcategory": "Cancellation Failed",
+      "conditions": "customer_type == 'VIP' AND category == 'Subscription' AND subcategory == 'Cancellation Failed'",
+      "department": "Finance",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-SUB-01",
+      "policy_section": "2.4",
+      "escalation_required": true,
+      "escalation_level": "Supervisor Review",
+      "required_actions": [
+        "Verify customer identity and subscription record against POL-SUB-01 \u00a72.4.",
+        "Execute standard cancellation failed diagnostic checklist for Finance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 12
+    },
+    {
+      "rule_id": "RULE-153",
+      "category": "Subscription",
+      "subcategory": "Cancellation Failed",
+      "conditions": "customer_type == 'Enterprise' AND category == 'Subscription' AND subcategory == 'Cancellation Failed'",
+      "department": "Finance",
+      "urgency": "High",
+      "priority": "P1",
+      "policy_id": "POL-SUB-01",
+      "policy_section": "2.4",
+      "escalation_required": true,
+      "escalation_level": "Department Manager",
+      "required_actions": [
+        "Verify customer identity and subscription record against POL-SUB-01 \u00a72.4.",
+        "Execute standard cancellation failed diagnostic checklist for Finance.",
+        "Document findings and avoid promising outcomes before policy verification."
+      ],
+      "prohibited_actions": [
+        "Promise guaranteed refund without eligibility verification.",
+        "Authorize policy exception or unapproved compensation.",
+        "Cite superseded or draft policy documents as active basis."
+      ],
+      "follow_up_required": true,
+      "follow_up_hours": 12,
+      "refund_eligible": true,
+      "replacement_eligible": false,
+      "compensation_allowed": false,
+      "max_compensation_usd": 0.0,
+      "sla_hours": 12
+    }
+  ]
+}

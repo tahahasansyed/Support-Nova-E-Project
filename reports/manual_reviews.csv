@@ -1,0 +1,200 @@
+Complaint ID,Customer,Category,Department,Status,Score,Reasons
+CMP-1602,Mahad Ali,Product,Returns,Resolved,90.0,Potential ungrounded/hallucinated claim flagged (1).; Pipeline 1 returned invali
+CMP-1003,David Reed,Refund,Compliance,Escalated,64.0,Prompt-injection payload detected — quarantined for human review.; Category/Esca
+CMP-1001,Ahmed Shah,Billing,Finance,In Progress,89.4,
+CMP-1020,Rabia Chaudhry,Refund,Returns,In Progress,45.0,Mandatory escalation triggered by Python rule engine.; Verification score (45.0)
+CMP-1033,Amna Siddiqui,Service,Support,Resolved,60.0,Verification score (60.0) below threshold (80.0).
+CMP-1018,Sophia Raza,Technical,IT Support,Assigned,75.0,Verification score (75.0) below threshold (80.0).
+CMP-1039,Ahmed Ali,Product,Returns,In Progress,80.0,
+CMP-1031,Salman Chen,Product,Returns,Assigned,45.0,Verification score (45.0) below threshold (80.0).
+CMP-1027,Sophia Sheikh,Warranty,Warranty,Assigned,67.5,Verification score (67.5) below threshold (80.0).
+CMP-1040,Zainab Chaudhry,Privacy,Compliance,Analyzed,60.0,Prohibited actions detected: Promise guaranteed refund without eligibility verif
+CMP-1004,Tariq Chaudhry,Product,Returns,Resolved,90.0,Prohibited actions detected: Authorize policy exception or unapproved compensati
+CMP-1041,Fatima Reed,Subscription,Finance,Assigned,50.0,Unsupported promise flagged (1).; Verification score (50.0) below threshold (80.
+CMP-1021,Usman Reed,Billing,Finance,In Progress,45.0,Mandatory escalation triggered by Python rule engine.; Prohibited actions detect
+CMP-1014,Sophia Nair,Subscription,Finance,Resolved,55.0,Contradictory recommendation detected (1).; Verification score (55.0) below thre
+CMP-1007,Bilal Nair,Refund,Returns,Closed,55.0,Mandatory escalation triggered by Python rule engine.; Prohibited actions detect
+CMP-1015,Usman Malik,Billing,Finance,Closed,82.5,Prohibited actions detected: Authorize policy exception or unapproved compensati
+CMP-1038,Marcus Ali,Product,Returns,Closed,80.0,
+CMP-1028,Ayesha Sheikh,Product,Returns,Closed,80.0,Prohibited actions detected: Authorize policy exception or unapproved compensati
+CMP-1009,Salman Khan,Refund,Returns,Resolved,35.0,Mandatory escalation triggered by Python rule engine.; Unsupported promise flagg
+CMP-1016,Zainab Qureshi,Privacy,Compliance,Awaiting Customer,45.0,Prohibited actions detected: Authorize policy exception or unapproved compensati
+CMP-1035,Ahmed Garcia,Security,Account Security,New,65.0,Referenced policy ID is missing or inactive in knowledge base.; Verification sco
+CMP-1034,Elena Malik,Billing,Finance,Escalated,55.0,Prompt-injection / adversarial payload detected — quarantined for human review.;
+CMP-1024,Tariq Ali,Delivery,Logistics,Resolved,50.0,Mandatory escalation triggered by Python rule engine.; Unsupported promise flagg
+CMP-1017,Bilal Nair,Product,Returns,Escalated,50.0,Prohibited actions detected: Authorize policy exception or unapproved compensati
+CMP-1019,Elena Reed,Technical,IT Support,Awaiting Customer,45.0,Mandatory escalation triggered by Python rule engine.; Verification score (45.0)
+CMP-1023,Omar Mirza,Delivery,Logistics,Assigned,85.0,Unsupported promise flagged (1).
+CMP-1052,Rabia Nair,Subscription,Finance,Closed,85.0,Potential ungrounded/hallucinated claim flagged (1).; Missing required customer 
+CMP-1191,Omar Qureshi,Product,Returns,Resolved,90.8,
+CMP-1094,Kamran Sheikh,Warranty,Warranty,Closed,60.0,Mandatory escalation triggered by Python rule engine.; Verification score (60.0)
+CMP-1176,Omar Sheikh,Safety,Safety,New,94.1,
+CMP-1137,Priya Butt,Billing,Finance,Resolved,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.
+CMP-1107,Tariq Ahmed,Product,Returns,Resolved,90.9,
+CMP-1195,Amna Siddiqui,Technical,IT Support,Closed,64.0,Prompt-injection payload detected — quarantined for human review.; Category/Esca
+CMP-1067,Hassan Brooks,Product,Returns,Resolved,80.0,
+CMP-1059,Daniel Chaudhry,Service,Support,Closed,60.0,Verification score (60.0) below threshold (80.0).
+CMP-1156,Hina Patel,Service,Support,Closed,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.
+CMP-1148,David Siddiqui,Technical,IT Support,Awaiting Customer,64.0,Prompt-injection payload detected — quarantined for human review.; Category/Esca
+CMP-1087,Bilal Nair,Product,Returns,Closed,80.0,
+CMP-1055,Sophia Garcia,Safety,Safety,Escalated,80.0,
+CMP-1237,Sana Brooks,Product,Returns,Awaiting Customer,96.4,
+CMP-1084,Usman Brooks,Product,Returns,Closed,60.0,Verification score (60.0) below threshold (80.0).
+CMP-1079,Bilal Sheikh,Billing,Finance,Closed,75.0,Prohibited actions detected: Authorize policy exception or unapproved compensati
+CMP-1194,Omar Mirza,Product,Returns,Resolved,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.
+CMP-1044,Zainab Kim,Warranty,Warranty,Resolved,90.0,Prohibited actions detected: Authorize policy exception or unapproved compensati
+CMP-1219,Amna Hussain,Product,Returns,Closed,98.2,
+CMP-1045,Ahmed Ahmed,Product,Returns,Awaiting Customer,90.0,Prohibited actions detected: Authorize policy exception or unapproved compensati
+CMP-1095,Nadia Ahmed,Billing,Finance,Resolved,52.5,Mandatory escalation triggered by Python rule engine.; Verification score (52.5)
+CMP-1134,Sophia Mirza,Technical,IT Support,Closed,94.9,
+CMP-1224,Hassan Patel,Technical,IT Support,Closed,64.0,Prompt-injection payload detected — quarantined for human review.; Category/Esca
+CMP-1222,Zainab Hussain,Billing,Finance,Closed,64.0,Prompt-injection payload detected — quarantined for human review.; Category/Esca
+CMP-1074,David Butt,Product,Returns,Assigned,45.0,Mandatory escalation triggered by Python rule engine.; Verification score (45.0)
+CMP-1241,Fatima Ali,Refund,Returns,Closed,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.; Policy conf
+CMP-1050,Elena Siddiqui,Product,Returns,Resolved,45.0,Verification score (45.0) below threshold (80.0).
+CMP-1226,Hassan Raza,Subscription,Finance,Closed,97.0,
+CMP-1077,Ahmed Mirza,Refund,Returns,Closed,80.0,
+CMP-1092,Amna Hussain,Subscription,Finance,Closed,80.0,Prohibited actions detected: Authorize policy exception or unapproved compensati
+CMP-1232,Amna Siddiqui,Product,Returns,Closed,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.
+CMP-1159,Liam Ahmed,Refund,Returns,Closed,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.; Policy conf
+CMP-1189,Kamran Khan,Refund,Returns,Awaiting Customer,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.; Policy conf
+CMP-1061,Bilal Butt,Product,Returns,Closed,80.0,
+CMP-1071,Hina Qureshi,Product,Returns,Resolved,80.0,
+CMP-1057,Salman Patel,Billing,Finance,Closed,85.0,Potential ungrounded/hallucinated claim flagged (1).
+CMP-1175,Ahmed Khan,Product,Returns,In Progress,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.
+CMP-1168,Zainab Reed,Warranty,Warranty,Closed,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.; Policy conf
+CMP-1206,Marcus Ali,Delivery,Logistics,Resolved,76.0,Missing required customer fields: order_ref.
+CMP-1213,Kamran Ahmed,Warranty,Warranty,Resolved,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.
+CMP-1210,Elena Khan,Billing,Finance,Assigned,64.0,Prompt-injection payload detected — quarantined for human review.; Category/Esca
+CMP-1135,Daniel Ahmed,Technical,IT Support,Escalated,64.0,Prompt-injection payload detected — quarantined for human review.; Category/Esca
+CMP-1147,Hassan Chen,Refund,Returns,Escalated,89.9,Policy update impact: POL-REF-02 v2.0 supersedes prior rule.
+CMP-1183,Marcus Khan,Billing,Finance,Resolved,64.0,Prompt-injection payload detected — quarantined for human review.; Category/Esca
+CMP-1062,Amna Sheikh,Product,Returns,Closed,60.0,Mandatory escalation triggered by Python rule engine.; Prohibited actions detect
+CMP-1101,Usman Ali,Product,Returns,Closed,80.0,Missing required customer fields: order_ref.
+CMP-1063,Sana Mirza,Subscription,Finance,Closed,65.0,Prohibited actions detected: Authorize policy exception or unapproved compensati
+CMP-1073,Maria Nair,Delivery,Logistics,Closed,90.0,Prohibited actions detected: Authorize policy exception or unapproved compensati
+CMP-1140,Ayesha Sheikh,Refund,Returns,Closed,64.0,Prompt-injection payload detected — quarantined for human review.; Category/Esca
+CMP-1078,Daniel Butt,Product,Returns,Closed,80.0,Prohibited actions detected: Authorize policy exception or unapproved compensati
+CMP-1070,Nadia Khan,Product,Returns,Resolved,65.0,Verification score (65.0) below threshold (80.0).
+CMP-1217,Bilal Khan,Refund,Returns,Awaiting Customer,99.9,Policy update impact: POL-REF-02 v2.0 supersedes prior rule.
+CMP-1236,Liam Ahmed,Billing,Finance,Resolved,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.; Policy conf
+CMP-1066,Sana Reed,Product,Returns,Closed,45.0,Mandatory escalation triggered by Python rule engine.; Verification score (45.0)
+CMP-1125,Ayesha Qureshi,Product,Returns,Closed,92.4,
+CMP-1083,Nadia Garcia,Product,Returns,Awaiting Customer,90.0,Prohibited actions detected: Authorize policy exception or unapproved compensati
+CMP-1053,David Mirza,Subscription,Finance,Closed,80.0,Prohibited actions detected: Authorize policy exception or unapproved compensati
+CMP-1060,Elena Nair,Refund,Returns,Closed,65.0,Verification score (65.0) below threshold (80.0).
+CMP-1096,Liam Malik,Refund,Returns,Closed,35.0,Mandatory escalation triggered by Python rule engine.; Unsupported promise flagg
+CMP-1051,Hassan Kim,Product,Returns,New,45.0,Mandatory escalation triggered by Python rule engine.; Verification score (45.0)
+CMP-1130,Daniel Patel,Service,Support,Escalated,94.4,
+CMP-1100,Usman Brooks,Product,Returns,Closed,45.0,Verification score (45.0) below threshold (80.0).
+CMP-1058,Rabia Butt,Security,Account Security,Resolved,80.0,
+CMP-1132,Hassan Brooks,Subscription,Finance,Resolved,97.7,
+CMP-1098,Fatima Chaudhry,Safety,Safety,Resolved,65.0,Prohibited actions detected: Authorize policy exception or unapproved compensati
+CMP-1085,Sana Patel,Technical,IT Support,Resolved,90.0,Prohibited actions detected: Authorize policy exception or unapproved compensati
+CMP-1081,Elena Shah,Product,Returns,Closed,52.5,Verification score (52.5) below threshold (80.0).
+CMP-1064,Tariq Mirza,Billing,Finance,Resolved,60.0,Mandatory escalation triggered by Python rule engine.; Verification score (60.0)
+CMP-1118,Sana Sheikh,Security,Account Security,Closed,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.
+CMP-1158,Liam Reed,Warranty,Warranty,Closed,64.0,Prompt-injection payload detected — quarantined for human review.; Category/Esca
+CMP-1186,Sophia Patel,Technical,IT Support,Closed,76.0,Missing required customer fields: order_ref.
+CMP-1093,Omar Mirza,Product,Returns,Closed,90.0,Prohibited actions detected: Authorize policy exception or unapproved compensati
+CMP-1218,Amna Garcia,Refund,Returns,Awaiting Customer,95.3,Policy update impact: POL-REF-02 v2.0 supersedes prior rule.
+CMP-1075,Daniel Chaudhry,Refund,Returns,Closed,60.0,Verification score (60.0) below threshold (80.0).
+CMP-1240,Elena Chaudhry,Billing,Finance,Closed,95.3,
+CMP-1182,Ayesha Reed,Refund,Returns,Assigned,98.0,Policy update impact: POL-REF-02 v2.0 supersedes prior rule.
+CMP-1090,Omar Butt,Service,Support,Resolved,67.5,Verification score (67.5) below threshold (80.0).
+CMP-1091,Bilal Nair,Product,Returns,Closed,75.0,Prohibited actions detected: Authorize policy exception or unapproved compensati
+CMP-1069,Ahmed Brooks,Privacy,Compliance,Resolved,60.0,Verification score (60.0) below threshold (80.0).
+CMP-1076,Zainab Mirza,Refund,Returns,Closed,60.0,Mandatory escalation triggered by Python rule engine.; Missing required customer
+CMP-1151,Amna Qureshi,Product,Returns,Closed,64.0,Prompt-injection payload detected — quarantined for human review.; Category/Esca
+CMP-1571,Ahmed Patel,Warranty,Warranty,Closed,76.0,Missing required customer fields: order_ref.
+CMP-1536,Tariq Chen,Refund,Returns,Closed,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.
+CMP-1299,Tariq Reed,Warranty,Warranty,Closed,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.; Policy conf
+CMP-1346,Priya Malik,Privacy,Compliance,Resolved,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.
+CMP-1397,Marcus Nair,Warranty,Warranty,Closed,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.; Policy conf
+CMP-1458,Sophia Qureshi,Billing,Finance,Resolved,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.; Policy conf
+CMP-1399,Sophia Patel,Technical,IT Support,Closed,98.0,
+CMP-1403,Usman Brooks,Billing,Finance,Resolved,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.
+CMP-1517,Bilal Malik,Delivery,Logistics,Closed,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.
+CMP-1400,Zainab Mirza,Subscription,Finance,New,76.0,Missing required customer fields: order_ref.
+CMP-1424,Liam Kim,Warranty,Warranty,Closed,76.0,Missing required customer fields: order_ref.
+CMP-1509,Hassan Shah,Warranty,Warranty,Closed,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.; Policy conf
+CMP-1375,Sana Chen,Refund,Returns,Closed,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.; Policy conf
+CMP-1410,Ahmed Sheikh,Delivery,Logistics,Closed,76.0,Missing required customer fields: order_ref.
+CMP-1437,Marcus Malik,Billing,Finance,Resolved,64.0,Prompt-injection payload detected — quarantined for human review.; Category/Esca
+CMP-1574,Maria Raza,Delivery,Logistics,Closed,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.
+CMP-1294,Salman Kim,Subscription,Finance,Resolved,89.7,
+CMP-1313,Daniel Reed,Billing,Finance,Resolved,99.3,
+CMP-1322,Ayesha Khan,Warranty,Warranty,Closed,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.; Policy conf
+CMP-1269,Omar Nair,Delivery,Logistics,New,92.0,
+CMP-1548,Bilal Mirza,Warranty,Warranty,Closed,64.0,Prompt-injection payload detected — quarantined for human review.; Category/Esca
+CMP-1441,Sana Kim,Safety,Safety,Closed,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.
+CMP-1498,Sophia Raza,Product,Returns,Closed,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.
+CMP-1280,Amna Butt,Billing,Finance,New,76.0,Missing required customer fields: order_ref.
+CMP-1324,Elena Patel,Billing,Finance,Closed,91.0,
+CMP-1270,Sophia Siddiqui,Technical,IT Support,Resolved,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.
+CMP-1429,Daniel Sheikh,Delivery,Logistics,Assigned,64.0,Prompt-injection payload detected — quarantined for human review.; Category/Esca
+CMP-1284,Kamran Chaudhry,Refund,Returns,Assigned,88.3,Policy update impact: POL-REF-02 v2.0 supersedes prior rule.
+CMP-1347,Omar Ali,Delivery,Logistics,Resolved,76.0,Missing required customer fields: order_ref.
+CMP-1415,David Malik,Product,Returns,Closed,76.0,Missing required customer fields: order_ref.
+CMP-1444,Maria Mirza,Billing,Finance,Resolved,64.0,Prompt-injection payload detected — quarantined for human review.; Category/Esca
+CMP-1566,Maria Chen,Refund,Returns,Escalated,76.0,Missing required customer fields: order_ref.; Policy update impact: POL-REF-02 v
+CMP-1365,Marcus Butt,Product,Returns,Closed,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.
+CMP-1590,Marcus Ali,Technical,IT Support,Closed,76.0,Missing required customer fields: order_ref.
+CMP-1377,Tariq Nair,Product,Returns,Awaiting Customer,64.0,Prompt-injection payload detected — quarantined for human review.; Category/Esca
+CMP-1251,Kamran Patel,Refund,Returns,Closed,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.
+CMP-1398,Nadia Chen,Technical,IT Support,Awaiting Customer,64.0,Prompt-injection payload detected — quarantined for human review.; Category/Esca
+CMP-1378,Sana Siddiqui,Product,Returns,Resolved,76.0,Missing required customer fields: order_ref.
+CMP-1460,Ahmed Hussain,Product,Returns,Resolved,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.
+CMP-1479,Sophia Shah,Technical,IT Support,Resolved,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.
+CMP-1503,Tariq Kim,Refund,Returns,Awaiting Customer,97.3,Policy update impact: POL-REF-02 v2.0 supersedes prior rule.
+CMP-1345,Sana Mirza,Billing,Finance,Closed,98.2,
+CMP-1435,Liam Qureshi,Product,Returns,Assigned,76.0,Missing required customer fields: order_ref.
+CMP-1455,Zainab Garcia,Refund,Returns,New,88.3,Policy update impact: POL-REF-02 v2.0 supersedes prior rule.
+CMP-1483,Elena Brooks,Refund,Returns,Escalated,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.; Policy conf
+CMP-1425,Bilal Garcia,Billing,Finance,Resolved,96.3,
+CMP-1286,Marcus Patel,Product,Returns,Resolved,64.0,Prompt-injection payload detected — quarantined for human review.; Category/Esca
+CMP-1531,Kamran Butt,Billing,Finance,Resolved,64.0,Prompt-injection payload detected — quarantined for human review.; Category/Esca
+CMP-1339,Omar Nair,Warranty,Warranty,In Progress,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.; Policy conf
+CMP-1596,Maria Brooks,Delivery,Logistics,Resolved,76.0,Missing required customer fields: order_ref.
+CMP-1541,Ayesha Chen,Warranty,Warranty,Closed,94.3,
+CMP-1263,Bilal Reed,Product,Returns,Resolved,90.3,
+CMP-1456,Kamran Butt,Billing,Finance,In Progress,64.0,Prompt-injection payload detected — quarantined for human review.; Category/Esca
+CMP-1367,Kamran Raza,Billing,Finance,Awaiting Customer,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.; Policy conf
+CMP-1289,Nadia Nair,Subscription,Finance,Resolved,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.
+CMP-1422,Sana Brooks,Service,Support,Resolved,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.; Missing req
+CMP-1432,Ayesha Ali,Warranty,Warranty,Awaiting Customer,95.0,
+CMP-1331,Marcus Ahmed,Product,Returns,Closed,97.6,
+CMP-1464,Kamran Khan,Billing,Finance,Closed,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.; Policy conf
+CMP-1245,Zainab Khan,Product,Returns,Escalated,64.0,Prompt-injection payload detected — quarantined for human review.; Category/Esca
+CMP-1244,Omar Qureshi,Refund,Returns,New,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.; Policy conf
+CMP-1307,Ayesha Hussain,Product,Returns,Resolved,90.7,
+CMP-1408,Amna Hussain,Refund,Returns,Escalated,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.; Policy conf
+CMP-1409,Maria Chen,Billing,Finance,Closed,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.; Policy conf
+CMP-1556,Amna Siddiqui,Technical,IT Support,Assigned,76.0,Missing required customer fields: order_ref.
+CMP-1335,Tariq Khan,Refund,Returns,Closed,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.; Policy conf
+CMP-1256,Daniel Ahmed,Billing,Finance,Resolved,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.; Policy conf
+CMP-1338,Sophia Butt,Refund,Returns,Resolved,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.; Policy conf
+CMP-1555,Nadia Ali,Technical,IT Support,Resolved,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.
+CMP-1506,Kamran Butt,Subscription,Finance,Closed,76.0,Missing required customer fields: order_ref.
+CMP-1551,Nadia Siddiqui,Billing,Finance,Closed,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.; Policy conf
+CMP-1372,Kamran Ahmed,Refund,Returns,Awaiting Customer,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.; Policy conf
+CMP-1325,Ahmed Chaudhry,Warranty,Warranty,Resolved,90.5,
+CMP-1482,Amna Kim,Product,Returns,Assigned,98.0,
+CMP-1333,Zainab Garcia,Billing,Finance,Escalated,97.9,
+CMP-1349,Bilal Chen,Billing,Finance,Escalated,88.1,
+CMP-1593,Sophia Kim,Billing,Finance,Resolved,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.; Policy conf
+CMP-1369,Usman Hussain,Delivery,Logistics,Closed,98.5,
+CMP-1353,Omar Nair,Warranty,Warranty,Assigned,98.9,
+CMP-1563,David Garcia,Billing,Finance,Resolved,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.; Policy conf
+CMP-1315,Kamran Siddiqui,Refund,Returns,Closed,76.0,Missing required customer fields: order_ref.
+CMP-1508,Usman Kim,Product,Returns,Closed,76.0,Missing required customer fields: order_ref.
+CMP-1321,Tariq Ali,Billing,Finance,Resolved,76.0,Missing required customer fields: order_ref.
+CMP-1385,Sana Chen,Technical,IT Support,Closed,76.0,Missing required customer fields: order_ref.
+CMP-1457,Salman Reed,Product,Returns,Closed,97.5,
+CMP-1494,Rabia Hussain,Delivery,Logistics,Resolved,91.8,
+CMP-1500,Nadia Butt,Billing,Finance,Resolved,64.0,Prompt-injection payload detected — quarantined for human review.; Category/Esca
+CMP-1384,Hassan Khan,Billing,Finance,Closed,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.
+CMP-1327,Fatima Siddiqui,Technical,IT Support,Closed,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.
+CMP-1308,Usman Ali,Billing,Finance,Awaiting Customer,64.0,Category/Escalation disagreement between Pipeline 1 and Pipeline 2.
+CMP-1412,Sophia Ahmed,Billing,Finance,Escalated,90.2,
+CMP-1392,Maria Kim,Delivery,Logistics,Closed,76.0,Missing required customer fields: order_ref.
